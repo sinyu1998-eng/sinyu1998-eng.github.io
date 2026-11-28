@@ -8,7 +8,7 @@
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const STATUS = { new: "新需求", contacted: "已联系", planned: "已排期", confirmed: "已成行", closed: "已关闭" };
-  const SOURCE = { assistant: "官网助手", qr: "扫码预约", youtube: "YouTube", facebook: "Facebook" };
+  const SOURCE = { assistant: "官网助手", qr: "扫码预约", youtube: "YouTube", facebook: "Facebook", inbound: "来华接待", founder: "中国创业者" };
   const REGION = { beijing: "北京", jiangnan: "江南", guangdong: "广东", zhejiang: "浙江/义乌", jingdezhen: "景德镇", sichuan: "四川", silkroad: "丝路", unsure: "待定" };
   const GROUP = { guides: "导游 / 接待", experiences: "文化体验", suppliers: "供应商 / 市场", logistics: "后勤保障", partners: "合作方" };
   const LANG = { en: "EN", zh: "中文", pt: "PT", ar: "عربي" };

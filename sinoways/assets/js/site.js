@@ -145,7 +145,7 @@
           links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
         });
       }, { rootMargin: "-35% 0px -60% 0px" });
-      ["experiences", "sourcing", "guides", "journeys", "events", "films", "how"].forEach((id) => {
+      ["who", "experiences", "sourcing", "guides", "journeys", "events", "films", "how"].forEach((id) => {
         const s = document.getElementById(id); if (s) obs.observe(s);
       });
     }
