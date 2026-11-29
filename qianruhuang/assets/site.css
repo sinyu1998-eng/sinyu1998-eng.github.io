@@ -71,6 +71,19 @@ h3{font-family:var(--serif);font-size:19px;font-weight:600}
 .fact .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 .fact .v{font-size:15px;margin-top:5px}
 
+/* international exchange feature */
+.exchange{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:30px;margin-top:32px;align-items:center}
+.exchange .photo{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper2)}
+.exchange .photo img{width:100%;height:100%;max-height:360px;object-fit:cover;display:block}
+.exchange .photo figcaption{font-family:var(--mono);font-size:10px;color:var(--faint);padding:9px 12px;letter-spacing:.04em}
+.exchange .ex-badge{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:5px 12px;margin-bottom:18px}
+.exchange h3{font-family:var(--serif);font-size:clamp(20px,2.6vw,26px);font-weight:600;line-height:1.35}
+.exchange .ex-en{font-family:var(--serif);font-size:15px;color:var(--muted);margin-top:4px;font-style:italic}
+.exchange .ex-desc{font-size:14px;color:var(--muted);line-height:1.75;margin-top:16px}
+.exchange .ex-meta{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px}
+.exchange .ex-link{display:inline-flex;align-items:center;gap:6px;margin-top:20px;font-size:13px;color:var(--accent);border-bottom:1px solid var(--accent);padding-bottom:3px}
+@media(max-width:720px){.exchange{grid-template-columns:1fr;gap:22px}.exchange .photo img{max-height:300px}}
+
 /* list rows */
 .rows{margin-top:32px}
 .row{display:grid;grid-template-columns:110px 1fr auto;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
