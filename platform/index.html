@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>万物法则 · SellerPilot OS — 外贸角色网络经营操作系统</title>
+<meta name="description" content="万物法则 SellerPilot OS：把中国货和想买中国货的人接成一张能自动运转的角色网络。确定性规则管钱、AI 管语言，每一单算得清、追得到、可验证。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0E14'/%3E%3Cpath d='M9 23 L16 7 L16 23 Z' fill='%23C8A45D'/%3E%3Cpath d='M17 11 L24 23 L17 23 Z' fill='%23F7F5F0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-lang="zh">
+<a class="skip" href="#main">跳到正文</a>
+
+<!-- 顶部栏 -->
+<header class="topbar">
+  <div class="brand" id="brandHome">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 24 L16 6 L16 24 Z" fill="#C8A45D"/><path d="M17.5 10 L25 24 L17.5 24 Z" fill="currentColor"/></svg>
+    <span class="brand-name">万物法则 <i>SellerPilot OS</i></span>
+  </div>
+  <nav class="topnav" id="topnav" aria-label="主导航"></nav>
+  <div class="topbar-right">
+    <span class="sys-state"><span class="dot"></span><span data-zh="系统就绪" data-en="System ready">系统就绪</span></span>
+    <button class="lang-toggle" id="langToggle" aria-label="切换语言">中 / EN</button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 各视图由 app.js 渲染注入 -->
+  <div id="view" class="view"></div>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="f-brand">万物法则 · SellerPilot OS</div>
+    <div class="f-note" data-zh="法律主体：浙江青釉轩雅服饰有限责任公司 · 一张网，从一个人的一个角色开始" data-en="Legal entity: Zhejiang Qingyou Xuan Ya Apparel Co., Ltd. · One network, starting with one person, one role">法律主体：浙江青釉轩雅服饰有限责任公司 · 一张网，从一个人的一个角色开始</div>
+    <div class="f-links">
+      <a href="https://sellerpilot-os.47-79-34-141.sslip.io/" target="_blank" rel="noopener">OS 实时站点 ↗</a>
+      <a href="https://margueritesbury.com" target="_blank" rel="noopener">margueritesbury.com ↗</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

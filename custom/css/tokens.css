@@ -1,0 +1,28 @@
+/* ============================================================
+ * tokens.css — 设计令牌
+ * 职责：配色、字体、间距、圆角只在这里定义，改风格只改这里。
+ * 沿用 Marguerite & Asbury 的米纸雅致调：Jost 无衬线 + Gilda 衬线。
+ * ============================================================ */
+@font-face { font-family: "Jost"; src: url("../fonts/jost.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Gilda Display"; src: url("../fonts/gilda.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  --ink: #161616;
+  --ink-2: #4a4a48;
+  --ink-3: #8a8780;
+  --paper: #ffffff;
+  --band: #f2efe7;
+  --sand: #e9e4d8;
+  --line: #e4e0d6;
+  --sage: #6f7f63;      /*  OEM/ODM 主强调：沉稳鼠尾草绿  */
+  --sage-d: #56674c;
+  --accent: #e8857f;
+  --dark: #14160f;
+
+  --sans: "Jost", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --serif: "Gilda Display", "Songti SC", "Noto Serif SC", Georgia, serif;
+
+  --wrap: 1200px;
+  --radius: 4px;
+  --shadow: 0 10px 40px rgba(20, 22, 15, .06);
+}
