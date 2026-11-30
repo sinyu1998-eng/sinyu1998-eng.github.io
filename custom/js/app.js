@@ -11,7 +11,7 @@
 
   /* ---------- 顶部：公告 / 导航 / 语言下拉 ---------- */
   function headerHTML() {
-    const navKeys = ['custom', 'model', 'categories', 'process', 'capability', 'rfq', 'faq'];
+    const navKeys = ['custom', 'model', 'categories', 'collection', 'process', 'capability', 'rfq', 'faq'];
     const links = navKeys.map(k =>
       `<a href="#${k}" class="nav-link" data-nav="${k}">${esc(t('nav.' + k))}</a>`
     ).join('');
@@ -139,6 +139,128 @@
           <div class="cat-grid">${cards}</div>
         </div>
       </section>`;
+  }
+
+  /* ---------- Popular 热门滚动带（智能产品） ---------- */
+  function popularHTML() {
+    const cards = D.TOYS.map((toy, i) => `
+      <article class="pop-card">
+        <a href="#collection" class="pop-link" aria-label="${esc(t(toy.nameKey))}">
+          <div class="pop-img"><img src="${esc(toy.img)}" alt="${esc(t(toy.nameKey))}" /></div>
+          <div class="pop-body">
+            <div class="pop-name">${esc(t(toy.nameKey))}</div>
+            <div class="pop-price">¥${toy.tierDomestic[0]}<span> / ${esc(t('popular.startAt'))}</span></div>
+            <div class="pop-moq">MOQ ${esc(toy.moq)} · ${esc(t('popular.moqShort'))}</div>
+          </div>
+        </a>
+      </article>`).join('');
+    return `
+      <section class="popular" id="popular">
+        <div class="wrap popular-head">
+          <div>
+            <div class="kicker">${esc(t('popular.kicker'))}</div>
+            <h2 class="title serif">${esc(t('popular.title'))}</h2>
+          </div>
+          <div class="popular-arrows">
+            <button type="button" id="popPrev" aria-label="prev">←</button>
+            <button type="button" id="popNext" aria-label="next">→</button>
+          </div>
+        </div>
+        <div class="popular-track" id="popularTrack">
+          <div class="popular-row">${cards}${cards}</div>
+        </div>
+      </section>`;
+  }
+
+  /* ---------- AI 玩具商品线（可直接下单） ---------- */
+  function collectionHTML() {
+    const cards = D.TOYS.map((toy, i) => {
+      const tiers = toy.tierQty.map((q, j) => {
+        const dom = '¥' + toy.tierDomestic[j];
+        const fob = toy.fobOnRequest ? esc(t('toys.fobOnRequest')) : '¥' + toy.tierFob[j];
+        return `<div class="tier-col${j === toy.tierQty.length - 1 ? ' best' : ''}">
+          <div class="tier-qty">${esc(q)}</div>
+          <div class="tier-dom">${dom}</div>
+          <div class="tier-fob">${fob}</div>
+        </div>`;
+      }).join('');
+      const opts = toy.tierQty.map((q, j) =>
+        `<option value="${j}">${esc(q)} · ${toy.tierDomestic[j]}</option>`
+      ).join('');
+      const sample = toy.sampleFee ? esc(t('toys.sample')) + ' ¥' + toy.sampleFee : '—';
+      return `
+        <article class="toy-card" data-toy="${i}">
+          <div class="toy-img"><img src="${esc(toy.img)}" alt="${esc(t(toy.nameKey))}" loading="lazy" /></div>
+          <div class="toy-body">
+            <h3 class="toy-name">${esc(t(toy.nameKey))}</h3>
+            <p class="toy-desc">${esc(t(toy.textKey + '.desc'))}</p>
+            <div class="tier-table">
+              <div class="tier-head">
+                <span>${esc(t('toys.moqHead'))}</span>
+                <span>${esc(t('toys.domesticHead'))}</span>
+                <span>FOB</span>
+              </div>
+              <div class="tier-row">${tiers}</div>
+            </div>
+            <div class="toy-meta">
+              <span>MOQ ${esc(toy.moq)}</span>
+              <span>${esc(t('toys.leadtime'))}</span>
+              <span>${sample}</span>
+            </div>
+            <div class="toy-buy">
+              <select class="toy-tier" aria-label="${esc(t('toys.tierSelect'))}">${opts}</select>
+              <button type="button" class="btn btn-sm toy-add" data-toy="${i}">${esc(t('toys.addBtn'))}</button>
+            </div>
+          </div>
+        </article>`;
+    }).join('');
+
+    const mods = D.MODULES.map((m, i) => `
+      <article class="module-card">
+        <div class="module-img"><img src="${esc(m.img)}" alt="${esc(t(m.nameKey))}" loading="lazy" /></div>
+        <div class="module-body">
+          <div class="module-tier">${esc(m.tier)}</div>
+          <h4>${esc(t(m.nameKey))}</h4>
+          <p>${esc(t(m.textKey + '.desc'))}</p>
+          <div class="module-price">
+            <span>WiFi <strong>¥${m.wifi}</strong></span>
+            <span>4G <strong>¥${m.fourG}</strong></span>
+          </div>
+        </div>
+      </article>`).join('');
+
+    return `
+      <section class="block collection" id="collection">
+        <div class="wrap">
+          <div class="sec-head center">
+            <div class="kicker">${esc(t('toys.kicker'))}</div>
+            <h2 class="title serif">${esc(t('toys.title'))}</h2>
+            <p class="sec-intro">${esc(t('toys.intro'))}</p>
+          </div>
+          <div class="toy-grid">${cards}</div>
+          <div class="toys-foot">
+            <span class="toy-cert">${esc(t('toys.cert'))}</span>
+            <span class="toy-note">${esc(t('toys.note'))}</span>
+          </div>
+        </div>
+      </section>
+      <section class="block" id="modules">
+        <div class="wrap">
+          <div class="sec-head center">
+            <div class="kicker">${esc(t('modules.kicker'))}</div>
+            <h2 class="title serif">${esc(t('modules.title'))}</h2>
+            <p class="sec-intro">${esc(t('modules.intro'))}</p>
+          </div>
+          <div class="module-grid">${mods}</div>
+          <p class="model-note">${esc(t('modules.note'))}</p>
+        </div>
+      </section>
+      <div class="basket-bar" id="basketBar" hidden>
+        <span class="basket-count" id="basketCount"></span>
+        <span class="basket-hint">${esc(t('basket.hint'))}</span>
+        <button type="button" class="btn btn-sm btn-ghost" id="basketClear">${esc(t('basket.clear'))}</button>
+        <button type="button" class="btn btn-sm" id="basketGo">${esc(t('basket.go'))}</button>
+      </div>`;
   }
 
   /* ---------- 流程 ---------- */
@@ -306,7 +428,7 @@
     $('#site-header').innerHTML = headerHTML();
     $('#app').innerHTML = [
       heroHTML(), customHTML(), modelHTML(), categoriesHTML(),
-      processHTML(), capabilityHTML(), rfqHTML(), faqHTML(), ctaHTML()
+      popularHTML(), collectionHTML(), processHTML(), capabilityHTML(), rfqHTML(), faqHTML(), ctaHTML()
     ].join('');
     $('#site-footer').innerHTML = footerHTML();
     bindEvents();
@@ -333,6 +455,17 @@
       });
     });
 
+    $$('.toy-add').forEach(btn => btn.addEventListener('click', onToyAdd));
+    const popTrack = $('#popularTrack');
+    const popPrev = $('#popPrev'), popNext = $('#popNext');
+    if (popTrack && popPrev && popNext) {
+      popPrev.addEventListener('click', () => popTrack.scrollBy({ left: -320, behavior: 'smooth' }));
+      popNext.addEventListener('click', () => popTrack.scrollBy({ left: 320, behavior: 'smooth' }));
+    }
+    const bc = $('#basketClear'); if (bc) bc.addEventListener('click', clearBasket);
+    const bg = $('#basketGo'); if (bg) bg.addEventListener('click', goBasket);
+    updateBasketBar();
+
     const form = $('#rfqForm');
     if (form) form.addEventListener('submit', onRFQSubmit);
 
@@ -346,13 +479,83 @@
   }
 
   function updateActiveNav() {
-    const secs = ['custom', 'model', 'categories', 'process', 'capability', 'rfq', 'faq'];
+    const secs = ['custom', 'model', 'categories', 'collection', 'process', 'capability', 'rfq', 'faq'];
     let active = '';
     for (const id of secs) {
       const el = document.getElementById(id);
       if (el && el.getBoundingClientRect().top <= 160) active = id;
     }
     $$('.nav-link').forEach(a => a.classList.toggle('on', a.getAttribute('data-nav') === active));
+  }
+
+  /* ---------- 询价下单篮（localStorage 持久化） ---------- */
+  const BASKET_KEY = 'ma_oem_basket_v1';
+
+  function loadBasket() {
+    try { return JSON.parse(localStorage.getItem(BASKET_KEY)) || []; }
+    catch (e) { return []; }
+  }
+  function saveBasket(list) {
+    try { localStorage.setItem(BASKET_KEY, JSON.stringify(list)); } catch (e) { /* noop */ }
+  }
+
+  function onToyAdd(e) {
+    const i = Number(e.currentTarget.getAttribute('data-toy'));
+    const card = document.querySelector(`.toy-card[data-toy="${i}"]`);
+    const tierIdx = Number((card.querySelector('.toy-tier') || {}).value || 0);
+    const toy = D.TOYS[i];
+    const list = loadBasket();
+    list.push({
+      name: t(toy.nameKey),
+      qty: toy.tierQty[tierIdx],
+      unit: toy.tierDomestic[tierIdx],
+      fob: toy.fobOnRequest ? null : toy.tierFob[tierIdx]
+    });
+    saveBasket(list);
+    updateBasketBar();
+    const btn = e.currentTarget;
+    const orig = btn.textContent;
+    btn.textContent = t('toys.added');
+    btn.classList.add('ok');
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove('ok'); }, 1400);
+  }
+
+  function updateBasketBar() {
+    const bar = $('#basketBar');
+    if (!bar) return;
+    const list = loadBasket();
+    bar.hidden = list.length === 0;
+    $('#basketCount').textContent = t('basket.count').replace('{n}', String(list.length));
+  }
+
+  function clearBasket() {
+    saveBasket([]);
+    updateBasketBar();
+  }
+
+  function goBasket() {
+    const list = loadBasket();
+    if (!list.length) return;
+    const lines = list.map(x =>
+      `${x.name} × ${x.qty} @ ¥${x.unit}${x.fob ? ` (FOB ¥${x.fob})` : ''}`
+    ).join('\n');
+    const total = list.reduce((s, x) => s + x.unit, 0);
+    const text = `${t('basket.orderTitle')}\n${lines}\n${t('basket.lineCount').replace('{n}', String(list.length))} · ${t('basket.refTotal').replace('{c}', '¥' + total)}`;
+    const form = $('#rfqForm');
+    if (form) {
+      const ta = form.elements.message;
+      if (ta) ta.value = text;
+      const sel = form.elements.category;
+      if (sel) {
+        const opt = Array.prototype.slice.call(sel.options).find(o => /AI/.test(o.value));
+        if (opt) sel.value = opt.value;
+      }
+      const qtyEl = form.elements.qty;
+      if (qtyEl && !qtyEl.value) qtyEl.value = String(list.length);
+    }
+    clearBasket();
+    const rfq = document.getElementById('rfq');
+    if (rfq) rfq.scrollIntoView({ behavior: 'smooth' });
   }
 
   /* ---------- RFQ ---------- */

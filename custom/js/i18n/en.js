@@ -6,7 +6,7 @@ window.I18N.en = {
   quote: 'Get a quote',
   nav: {
     custom: 'Why custom', model: 'OEM / ODM', categories: 'Categories',
-    process: 'How it works', capability: 'Why us', rfq: 'Quote', faq: 'FAQ'
+    popular: 'Popular', collection: 'AI Toys', process: 'How it works', capability: 'Why us', rfq: 'Quote', faq: 'FAQ'
   },
   hero: {
     kicker: 'MADE TO ORDER · FOR EVERYONE',
@@ -61,8 +61,13 @@ window.I18N.en = {
       { n: 'Hair & accessories', d: 'Claws, scrunchies, scarves, jewellery' },
       { n: 'Bags', d: 'Totes, leather minis, woven baskets' },
       { n: 'Home & kitchen', d: 'Table linen, dinnerware, candles, small appliances' },
-      { n: 'Tea & lifestyle', d: 'Tea, gongfu sets, incense, vegan goods' }
+      { n: 'Tea & lifestyle', d: 'Tea, gongfu sets, incense, vegan goods' },
+      { n: 'Smart products', d: 'AI plush toys, voice modules, 80+ languages' }
     ]
+  },
+  popular: {
+    kicker: 'TRENDING NOW', title: 'Popular — smart companions',
+    startAt: 'start', moqShort: 'made to order'
   },
   process: {
     kicker: 'HOW IT WORKS',
@@ -71,22 +76,22 @@ window.I18N.en = {
     steps: [
       { n: 'Inquiry', d: 'You share category, quantity, budget, target price' },
       { n: 'Spec', d: 'Lock style, fabric, sizing and workmanship' },
-      { n: 'Quotation', d: 'A six-cost ledger gives the floor price and quote' },
+      { n: 'Quotation', d: 'Rule-based, itemised quote you can verify' },
       { n: 'Sampling', d: 'Sample made, feel and fit confirmed' },
       { n: 'Confirmation', d: 'Confirm sample, quantity, lead time; sign' },
       { n: 'Production', d: 'Production tracked, milestones auto-alerted' },
       { n: 'QC & inspection', d: 'Pre-ship QC with recomputable receipts' },
-      { n: 'Delivery', d: 'Global freight and warehouses, delivered' }
+      { n: 'Delivery', d: 'Sample approved, production tracked, shipped' }
     ]
   },
   capability: {
     kicker: 'WHY WORK WITH US',
     title: 'A network that gets cheaper as it grows.',
     items: [
-      { n: 'Yiwu supply chain', d: 'Yiwu manufacturing and global freight — wide choice, fast response, controlled cost.' },
+      { n: 'Yiwu supply chain', d: 'Yiwu manufacturing base and flexible sourcing — wide choice, fast response, controlled cost.' },
       { n: 'Everyone takes a role', d: 'Factories, traders, buyers, guides, forwarders, inspectors — 10 roles on one network, paid by contribution.' },
       { n: 'Carol, one-sentence styling', d: 'Tell Carol the occasion and budget; one sentence styles a whole look into the cart.' },
-      { n: 'Deterministic cost ledger', d: 'A six-item ledger calculates the floor price item by item — traceable rules, no guesswork.' },
+      { n: 'Deterministic pricing rules', d: 'Pricing follows fixed, traceable rules — you can recompute every number instead of trusting it.' },
       { n: 'Verifiable fact layer', d: 'Hash chain + EAS + OTS timestamps — QC and fulfilment leave recomputable receipts.' },
       { n: 'Low MOQ · flexible payment', d: 'Flexible MOQ to test first; standard settlement or on-chain USDC, both with signed receipts.' }
     ]
@@ -104,7 +109,7 @@ window.I18N.en = {
     },
     categoryOptions: [
       "Women's & kids' wear", "Men's wear", 'Hair & accessories', 'Bags',
-      'Home & kitchen', 'Tea & lifestyle', 'Other'
+      'Home & kitchen', 'Tea & lifestyle', 'AI toys & modules', 'Other'
     ],
     submit: 'Generate spec sheet',
     note: 'Front-end demo: it builds a spec sheet and opens your mail client; nothing is stored on a server. Production intake needs a backend endpoint.',
@@ -115,15 +120,57 @@ window.I18N.en = {
     errRequired: 'Please fill in name, email and category.',
     errEmail: 'That email address does not look right.'
   },
-  faq: {
-    kicker: 'GOOD TO KNOW', title: 'Before you start',
+  toys: {
+    kicker: 'POPKUKU × MARGUERITE & ASBURY',
+    title: 'AI plush toys — order from the shelf, or customise yours',
+    intro: 'A ready-to-ship AI toy line from our supply-chain partner: touch-responsive expressions, self-play growth mode, 80+ languages, LLM token included, 3C / CE-EN71 / RoHS certified. Tiered prices drop as quantity grows — start from one carton.',
+    domesticHead: 'Domestic ¥',
+    moqHead: 'Qty (pcs)',
+    fobOnRequest: 'on request',
+    tierSelect: 'Choose quantity tier',
+    addBtn: 'Add to order list',
+    added: 'Added ✓',
+    leadtime: 'Lead time 3–7 days',
+    sample: 'Sample',
+    cert: 'Certified: 3C (battery cell) · CE-EN71 · RoHS · CE',
+    note: 'Prices are ex-works supply prices in CNY, valid 30 days, excluding plush-tooling for new moulds. Retail channel price control applies to resellers. Final terms per signed contract.',
     items: [
+      { name: 'AI Scruffy Cat', desc: 'Touch it and it shows eight expressions. Soft, clingy and healing — a companion that always answers. 2.4G WiFi, international edition.' },
+      { name: 'AI Curious Cat', desc: 'The little workaholic of the shelf: touch-triggered expressions, always busy, always cute. 2.4G WiFi, international edition.' },
+      { name: 'AI Scruffy Dog', desc: 'Self-play growth mode: wags its tail, whimpers and pretends to sleep when ignored; stars in its eyes when happy. The richest interaction of the line.' },
+      { name: 'AI Bingboo (WiFi)', desc: 'A round companion with its own moods — naps, snores, and wakes when you pat its head. WiFi version.' },
+      { name: 'AI Bingboo (4G roaming)', desc: 'Same Bingboo, with a 4G module including 3 years of data — no pairing needed, works anywhere. For gifting and travel retail.' },
+      { name: 'AI Scruffy Cat (screenless)', desc: 'The entry version without the display: full voice AI, multilingual dialogue, best unit price. Ideal for large giveaways and IP bundling.' }
+    ]
+  },
+  modules: {
+    kicker: 'OEM · BUILD YOUR OWN IP',
+    title: 'AI voice modules — the engine inside the plush',
+    intro: 'The same module our toys run on, open for your own IP. Bring a plush shell, a mascot, or a whole product idea: pick a tier, we handle firmware, voice and OTA. Custom wake words, white-label mini-programs and agent personalisation are free from 3,000 units.',
+    note: 'Module prices are bare-board CNY prices, excluding plush shell, packaging and mould fees. 4G versions include 3 years of data. LLM token costs are included. Domestic LLMs (Qwen / Doubao / DeepSeek) and international (ChatGPT / Grok) supported; OTA upgrades standard.',
+    items: [
+      { name: 'G4 Value module', desc: 'ESP32-C3, capacitive touch, 1000mAh, AI voice with LLM token included, OTA. The cost-effective base for giveaways and entry IP.' },
+      { name: 'G5 Flagship module', desc: 'ESP32-S3 plus dual dynamic eyes (0.85"/1.28") with expression animations — the most chosen tier for IP plush and premium gifts.' },
+      { name: 'G6 Crown module', desc: 'G5 plus NFC tap-to-connect, gyroscope motion sensing and haptic feedback. Up to 12h talk, 72h standby — for limited editions.' }
+    ]
+  },
+  basket: {
+    hint: 'Items stay in this browser until you send them',
+    count: '{n} item(s) in your order list',
+    clear: 'Clear',
+    go: 'Place order',
+    orderTitle: 'Order list — AI toys',
+    lineCount: '{n} line(s)',
+    refTotal: 'reference subtotal {c} (first-tier unit prices)'
+  },
+  faq: {
+    kicker: 'GOOD TO KNOW', title: 'Before you start',    items: [
       { q: 'What is the minimum order quantity?', a: 'It depends on category and workmanship, typically from 100 units. We can start with samples so you validate before scaling.' },
       { q: 'How long does sampling take, and does it cost?', a: 'Standard styles take about 7–14 days. Sample fees follow actual materials and labour, and can be credited against the order.' },
       { q: 'Why does buying more make it cheaper?', a: 'Every order leaves a reusable template. The more that template is reused, the more the development cost is split — so the price drops for everyone.' },
       { q: 'Will my design and template be protected?', a: 'Yes. Your design and template are used only for your order and are never shown to others. We can sign an NDA first if you prefer.' },
-      { q: 'How do you quote and calculate cost?', a: 'We price from a six-cost ledger: floor price first, then quote. Rules and figures are traceable, not guessed.' },
-      { q: 'What payment methods and shipping do you support?', a: 'Standard wire settlement or on-chain USDC with a verifiable signed receipt. We ship worldwide via global freight and overseas warehouses.' }
+      { q: 'How do you quote and calculate cost?', a: 'Quotes are rule-based and itemised: every cost line is traceable, so you can verify the numbers instead of trusting them.' },
+      { q: 'What payment methods and shipping do you support?', a: 'Wire settlement, or on-chain USDC with a verifiable signed receipt. We ship worldwide and help you choose the routing that fits your market.' }
     ]
   },
   cta: {
