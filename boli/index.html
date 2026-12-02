@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>柏丽集团 × 青袖科技 · AI 数字员工官网</title>
+<style>
+:root{
+  --navy:#0e1c33; --navy2:#16294a; --gold:#c9a45c; --gold2:#e2c088;
+  --ink:#1c2b3a; --muted:#5a6b80; --bg:#f6f7f9; --card:#ffffff;
+  --line:#e3e7ee; --green:#2e8b6e; --ok:#3d9a75;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(14,28,51,.96);backdrop-filter:blur(8px)}
+.navin{max-width:1120px;margin:0 auto;padding:0 20px;height:58px;display:flex;align-items:center;justify-content:space-between}
+.brand{color:#fff;font-weight:700;font-size:16px;letter-spacing:.5px}
+.brand b{color:var(--gold2);font-weight:700}
+.navlinks{display:flex;gap:22px}
+.navlinks a{color:#c6d2e4;font-size:13.5px}
+.navlinks a:hover{color:#fff}
+@media(max-width:760px){.navlinks{display:none}}
+
+/* hero */
+header.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#1d3a63 100%);color:#fff;padding:76px 0 66px}
+.hero .kicker{color:var(--gold2);font-size:14px;letter-spacing:3px;margin-bottom:14px}
+.hero h1{font-size:40px;line-height:1.3;font-weight:800;max-width:760px}
+.hero h1 span{color:var(--gold2)}
+.hero p.sub{margin-top:18px;font-size:16.5px;color:#b9c7dc;max-width:680px}
+.hero .stats{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.hstat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px 20px;min-width:150px}
+.hstat b{display:block;font-size:24px;color:#fff}
+.hstat span{font-size:12.5px;color:#a9b8ce}
+@media(max-width:760px){.hero h1{font-size:28px}.hero{padding:52px 0 46px}}
+
+/* section base */
+section{padding:64px 0}
+.sec-tag{color:var(--gold);font-size:13px;letter-spacing:2.5px;font-weight:700;margin-bottom:10px}
+h2{font-size:28px;font-weight:800;color:var(--navy);line-height:1.35}
+.sec-sub{color:var(--muted);margin-top:10px;max-width:720px}
+.sec-head{margin-bottom:34px}
+
+/* pain */
+.pains{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;border-top:4px solid #c25b4e}
+.pain h3{font-size:18px;color:var(--navy);margin-bottom:8px}
+.pain p{font-size:14px;color:var(--muted)}
+.pain .ans{margin-top:12px;font-size:13.5px;color:var(--green);font-weight:600}
+@media(max-width:760px){.pains{grid-template-columns:1fr}}
+
+/* stages */
+.stage{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:18px;overflow:hidden}
+.stage-head{display:flex;align-items:center;gap:14px;padding:18px 22px;background:#f0f3f8}
+.stage-num{width:38px;height:38px;border-radius:10px;background:var(--navy);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;flex-shrink:0}
+.stage-head h3{font-size:17.5px;color:var(--navy)}
+.stage-head .from{margin-left:auto;font-size:12px;color:var(--muted);max-width:340px;text-align:right}
+@media(max-width:760px){.stage-head{flex-wrap:wrap}.stage-head .from{text-align:left;width:100%;margin-left:52px}}
+.stage-body{padding:20px 22px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.stage-body{grid-template-columns:1fr}}
+.scol h4{font-size:13.5px;color:var(--gold);letter-spacing:1px;margin-bottom:10px;font-weight:700}
+.scol ul{list-style:none}
+.scol li{font-size:14px;padding:6px 0 6px 18px;position:relative;color:var(--ink)}
+.scol li::before{content:"";position:absolute;left:0;top:14px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+
+/* glasses */
+.glasses{background:linear-gradient(135deg,#121f38,#1d3a63);color:#fff;border-radius:16px;padding:36px 34px}
+.glasses h2{color:#fff}
+.glasses .sec-sub{color:#b9c7dc}
+.ggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.gcard{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:18px}
+.gcard b{display:block;font-size:15px;color:var(--gold2);margin-bottom:8px}
+.gcard span{font-size:13px;color:#c6d2e4;line-height:1.6}
+@media(max-width:980px){.ggrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.ggrid{grid-template-columns:1fr}}
+
+/* efficiency */
+.ks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center}
+.kpi b{display:block;font-size:22px;color:var(--navy)}
+.kpi span{font-size:12.5px;color:var(--muted)}
+@media(max-width:760px){.ks{grid-template-columns:1fr 1fr}}
+.quotewarn{margin-top:26px;background:#fff8ec;border:1px solid #ecd9b0;border-radius:12px;padding:16px 20px;font-size:13.5px;color:#7a5b1e}
+
+/* why */
+.whys{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.why{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.why b{display:block;color:var(--navy);font-size:16px;margin-bottom:8px}
+.why p{font-size:13.5px;color:var(--muted)}
+@media(max-width:760px){.whys{grid-template-columns:1fr}}
+
+/* cta */
+.cta{background:var(--navy);color:#fff;border-radius:16px;padding:40px 34px;text-align:center}
+.cta h2{color:#fff}
+.cta p{color:#b9c7dc;margin-top:10px}
+.cta .btn{display:inline-block;margin-top:22px;background:var(--gold);color:#1c1608;font-weight:700;padding:13px 34px;border-radius:10px;font-size:15px}
+.cta .lite{display:block;margin-top:14px;font-size:12.5px;color:#8fa0ba}
+
+footer{background:#0a1526;color:#7f90aa;padding:26px 0;font-size:12.5px;text-align:center}
+footer b{color:#c6d2e4}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <div class="brand">柏丽集团 × 青袖科技 <b>AI 数字员工</b></div>
+    <div class="navlinks">
+      <a href="#pain">现状诊断</a>
+      <a href="#plan">三阶段方案</a>
+      <a href="#glasses">AI 眼镜</a>
+      <a href="#eff">人效引擎</a>
+      <a href="#why">为什么是我们</a>
+      <a href="#cta">开始试点</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">BERKER · 高定大家居 · 全流程 AI 提效</div>
+    <h1>让 150 个展厅、95 个代理商<br>像一家公司一样<span>高效运转</span></h1>
+    <p class="sub">总部上海 · 全国 150 展厅 · 95 代理商 · 纯进口橱柜浴柜 + 合资工厂门墙柜一体化 + 全屋定制。我们不替你换系统、换人，我们把 AI 装进你现有的流程里：获客、跟进、设计、安装、售后，每个环节看得见、可复盘。</p>
+    <div class="stats">
+      <div class="hstat"><b>3 阶段</b><span>获客跟进 → 安装质管 → 售后复购</span></div>
+      <div class="hstat"><b>150+95</b><span>展厅 + 代理商统一管理</span></div>
+      <div class="hstat"><b>6 周</b><span>10 店试点拿数据</span></div>
+      <div class="hstat"><b>0 换人</b><span>不裁员，先提效后优化</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- 现状诊断 -->
+<section id="pain">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">01 现状诊断</div>
+      <h2>两个真问题：内销不够，人效不高</h2>
+      <p class="sec-sub">杨总在对接群里说得非常清楚：第一阶段解决代理商获客、商务跟进、设计跟进的管理；代理商自身的管理体系还处于初期。我们把它拆成两个可度量的根因。</p>
+    </div>
+    <div class="pains">
+      <div class="pain">
+        <h3>① 内销不足：客流分散、转化漏斗看不见</h3>
+        <p>高定客单高、决策周期长，客户散在 150 个展厅、私域和异业推荐里。总部看不到每个店的进店量、留资率、跟进及时率——内销提不上去，先是因为漏斗漏了。</p>
+        <div class="ans">→ AI 方案：门店线索自动回传 + 私信 24h AI 承接 + 异业导流登记，先把漏斗补全</div>
+      </div>
+      <div class="pain">
+        <h3>② 人效不高：好店长靠个人，新人靠摸索</h3>
+        <p>接待话术不统一、需求靠人记、设计师等需求、总部 CRM 只有结果没有过程。一个人的功效上限，决定了一家店的产出上限。</p>
+        <div class="ans">→ AI 方案：接待对话自动质检评分 + SOP 话术库 + AI 陪练，把 best practice 变成标准动作</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 三阶段方案 -->
+<section id="plan" style="background:#eef1f6">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">02 三阶段方案</div>
+      <h2>完全按杨总规划的三阶段落地</h2>
+      <p class="sec-sub">不是我们发明路线，是把杨总群里说的三阶段变成可执行、可验收的工程。</p>
+    </div>
+
+    <div class="stage">
+      <div class="stage-head"><div class="stage-num">1</div><h3>获客 · 商务跟进 · 设计跟进管理</h3><div class="from">杨总原话：解决各代理商痛点，用 AI 解决获客、商务跟进、设计跟进的管理</div></div>
+      <div class="stage-body">
+        <div class="scol"><h4>AI 接管</h4>
+          <ul>
+            <li>四获客通道数字化：门店留资 / 新媒体私信 24h 承接 / 社区运营 SOP / 异业导流登记分佣</li>
+            <li>AI 商务助手：接待对话自动生成客户档案，预算、风格偏好结构化入 CRM</li>
+            <li>跟进不丢单：每日跟进清单自动推送，超时未跟进自动标红上报</li>
+            <li>设计衔接：客户需求直接流转设计师，省掉二次沟通</li>
+          </ul>
+        </div>
+        <div class="scol"><h4>验收指标</h4>
+          <ul>
+            <li>展厅 CRM 覆盖率 100%（每一条进店线索都有主）</li>
+            <li>私信 / 询价响应时间 &lt; 5 分钟</li>
+            <li>内容产能 ×5（案例库自动生成三平台内容）</li>
+            <li>渠道来源 100% 可归因，异业分佣自动核算</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-head"><div class="stage-num">2</div><h3>现场安装进度与质量管理</h3><div class="from">杨总原话：享用 AI 技术解决现场安装进度、质量的管理</div></div>
+      <div class="stage-body">
+        <div class="scol"><h4>AI 接管</h4>
+          <ul>
+            <li>AI 眼镜第一视角：安装现场打胶、封边、收口抓拍，AI 按德系标准判定</li>
+            <li>节点自动跟踪：测量、出图、下单、到货、安装五节点，延期自动预警</li>
+            <li>自动交付报告：每单安装完成即生成图文报告回传总部与客户</li>
+            <li>代理商质管体系从初期直接进入标准化（不给代理加人，加工具）</li>
+          </ul>
+        </div>
+        <div class="scol"><h4>验收指标</h4>
+          <ul>
+            <li>安装节点可视化率 100%</li>
+            <li>质量报告自动生成率 100%，纠纷责任可追溯</li>
+            <li>延期预警提前 ≥ 3 天</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-head"><div class="stage-num">3</div><h3>售后维护 · 常年跟进 · 复购</h3><div class="from">杨总原话：对交付后的客户进行售后维护，持续常年的跟进</div></div>
+      <div class="stage-body">
+        <div class="scol"><h4>AI 接管</h4>
+          <ul>
+            <li>客户终身档案：安装记录、图纸、保修期全部沉淀，报修一句话调取</li>
+            <li>AI 年度回访：交付周年、保养提醒、新品推荐自动触达</li>
+            <li>老带新激励：转介绍登记 + 分佣透明可见</li>
+            <li>售后数据反哺设计端：高频问题进 SOP，少犯错</li>
+          </ul>
+        </div>
+        <div class="scol"><h4>验收指标</h4>
+          <ul>
+            <li>报修响应 &lt; 2 小时，定责时间从"天"到"分钟"</li>
+            <li>老客户年触达率 100%</li>
+            <li>老带新成交占比进入月度看板</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI 眼镜 -->
+<section id="glasses">
+  <div class="wrap">
+    <div class="glasses">
+      <div class="sec-tag">03 硬件抓手</div>
+      <h2>AI 眼镜：把标准戴在头上</h2>
+      <p class="sec-sub">流程标准化最难的不是写 SOP，是执行。AI 眼镜是唯一能把 SOP、质检、培训同时落地的硬件。</p>
+      <div class="ggrid">
+        <div class="gcard"><b>展厅接待</b><span>4 麦克风无感采集对话 + HUD 实时提示标准话术，新人即战力</span></div>
+        <div class="gcard"><b>安装质检</b><span>第一视角抓拍打胶封边，AI 按德系标准出判定与报告</span></div>
+        <div class="gcard"><b>工厂巡检</b><span>口述异常自动转结构化工单，对接合资工厂现有体系</span></div>
+        <div class="gcard"><b>员工训练</b><span>高分接待片段脱敏成教学素材 + AI 模拟客户陪练</span></div>
+      </div>
+      <p style="margin-top:22px;font-size:13px;color:#8fa0ba">合规承诺：不做表情与情绪识别、不存原始影像，仅提取文字与质检分数；员工上岗前书面告知并签署同意。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 人效引擎 -->
+<section id="eff" style="background:#eef1f6">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">04 人效引擎</div>
+      <h2>每个人的功效，AI 来算，不用人报</h2>
+      <p class="sec-sub">杨总核心诉求是"人效低"。我们不靠填表，靠监听到的真实数据给四维分。</p>
+    </div>
+    <div class="ks">
+      <div class="kpi"><b>量</b><span>线索数 · 接待数<br>自动统计</span></div>
+      <div class="kpi"><b>质</b><span>接待质检分<br>定位到句</span></div>
+      <div class="kpi"><b>果</b><span>转化率 · 客单<br>全链路归因</span></div>
+      <div class="kpi"><b>纪</b><span>跟进及时率<br>SOP 执行率</span></div>
+    </div>
+    <div class="quotewarn">⚠ 内部沟通注意：人员结构优化属敏感目标，仅在决策层口头沟通，官网与书面材料一律不出现具体数字——本站已按此原则处理。AI 先证明提效，优化动作由管理层基于数据自主决策。</div>
+  </div>
+</section>
+
+<!-- 为什么是我们 -->
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">05 为什么是我们</div>
+      <h2>三件事，别人凑不齐</h2>
+    </div>
+    <div class="whys">
+      <div class="why"><b>① 系统眼镜一体</b><p>CRM + 监听 + AI 眼镜一套数据底座，柏丽德禄共用，以后加品牌不加价。</p></div>
+      <div class="why"><b>② 6 周见数据</b><p>10 展厅试点，先打通线索回传与质检评分，数据不达预期只花一个试点的钱。</p></div>
+      <div class="why"><b>③ 懂出海也懂内销</b><p>我们服务外贸工厂与高端定制的 AI 落地，方法论一样：流程数字化 → AI 接管 → 数据复盘。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <h2>下一步：10 展厅试点，6 周拿数据</h2>
+      <p>第一周交付：柏丽德禄两线 SOP 标准库框架 + 员工监听合规告知书 + CRM 数据对接清单。</p>
+      <a class="btn" href="mailto:hello@qingxiu.tech">预约现场演示（含 AI 眼镜试戴）</a>
+      <span class="lite">杭州青袖科技有限公司 · 本站为柏丽集团定制服务页</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><b>杭州青袖科技有限公司</b> · AI 数字员工 · 外贸副驾 / OEM-ODM 定制 / 账号营销<br>本页面为客户定制演示，数据以实地盘点为准。</div>
+</footer>
+
+</body>
+</html>
