@@ -3,42 +3,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>raumplus 德禄 · AI 获客与经营系统方案 — 万物法则 × 青袖科技</title>
-<meta name="description" content="为 raumplus 德禄定制的 AI 获客方案：门店、新媒体、社区运营、异业导流四大通道 + AI CRM + 组织提效。">
+<title>raumplus 德禄 · 全流程 AI 监听监控与复盘系统 — 万物法则 × 青袖科技</title>
+<meta name="description" content="为 raumplus 德禄定制：获客→接待→设计→工程师→工厂交付全流程监听监控、员工功效评估、AI 培训与复盘管理。">
 <style>
-:root{--bg:#f6f4ef;--card:#fffdf8;--ink:#191713;--sub:#6b665e;--line:#e3ddd0;--acc:#2e4a3d;--gold:#a8763e;--goldbg:#f4ead9}
+:root{--bg:#f6f4ef;--card:#fffdf8;--ink:#191713;--sub:#6b665e;--line:#e3ddd0;--acc:#2e4a3d;--gold:#a8763e;--goldbg:#f4ead9;--red:#a33a2a}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;font-size:15px}
 .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
 header{padding:56px 0 34px;text-align:center;background:linear-gradient(180deg,#1d2f27,#2e4a3d);color:#f4f0e6}
 header .brand{font-size:11px;letter-spacing:.35em;color:#c9b995;font-weight:700}
-header h1{font-size:33px;font-weight:900;margin:14px 0 8px;letter-spacing:.02em}
-header .lead{font-size:14.5px;color:#d8d2c2;max-width:660px;margin:0 auto}
+header h1{font-size:31px;font-weight:900;margin:14px 0 8px}
+header .lead{font-size:14.5px;color:#d8d2c2;max-width:700px;margin:0 auto}
 header .foot{margin-top:16px;font-size:12px;color:#a9b8ac}
 main{padding:8px 0}
-section{padding:44px 0 4px}
-h2{font-size:22px;font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:10px}
-h2 .no{font-size:11px;font-weight:800;color:#fff;background:var(--acc);border-radius:4px;padding:3px 9px;letter-spacing:.05em}
+section{padding:42px 0 4px}
+h2{font-size:22px;font-weight:800;margin-bottom:4px}
+h2 .no{font-size:11px;font-weight:800;color:#fff;background:var(--acc);border-radius:4px;padding:3px 9px;letter-spacing:.05em;margin-right:10px;vertical-align:3px}
 .sub{color:var(--sub);font-size:13.5px;margin-bottom:18px}
 .grid{display:grid;gap:14px}
 .g2{grid-template-columns:repeat(2,1fr)}
 .g3{grid-template-columns:repeat(3,1fr)}
-.g4{grid-template-columns:repeat(4,1fr)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
 .card h3{font-size:15.5px;font-weight:800;margin-bottom:7px}
 .card p{font-size:13px;color:var(--sub);margin-bottom:6px}
 .card p:last-child{margin-bottom:0}
 .card .tag{display:inline-block;font-size:11px;font-weight:700;color:var(--acc);background:#e9efe9;border-radius:999px;padding:2px 10px;margin-bottom:9px}
-.kv{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
-.kv .k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
-.kv b{font-size:22px;font-weight:900;color:var(--acc);display:block}
-.kv span{font-size:12px;color:var(--sub)}
-/* 通道 */
-.chan{border-left:4px solid var(--acc);position:relative}
-.chan .num{position:absolute;top:16px;right:18px;font-size:34px;font-weight:900;color:#e8e2d4;line-height:1}
-.chan ul{margin:8px 0 0 18px;font-size:13px;color:var(--sub)}
-.chan li{margin-bottom:5px}
-.chan .kpi{margin-top:10px;font-size:12px;color:var(--gold);font-weight:700;background:var(--goldbg);border-radius:8px;padding:7px 11px;display:inline-block}
+/* 流程链 */
+.flow{display:flex;gap:0;align-items:stretch;flex-wrap:wrap;margin-top:14px}
+.fnode{flex:1;min-width:170px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;position:relative;margin-right:34px;margin-bottom:12px}
+.fnode:last-child{margin-right:0}
+.fnode:after{content:"→";position:absolute;right:-26px;top:42%;font-size:20px;color:var(--gold);font-weight:900}
+.fnode:last-child:after{content:""}
+.fnode .st{font-size:11px;font-weight:800;color:var(--gold);letter-spacing:.05em}
+.fnode h3{font-size:15px;font-weight:800;margin:3px 0 6px}
+.fnode p{font-size:12.5px;color:var(--sub);margin-bottom:4px}
+.fnode p:last-child{margin-bottom:0}
+.fnode .ai{margin-top:8px;font-size:12px;color:var(--acc);font-weight:700;background:#e9efe9;border-radius:8px;padding:6px 10px}
+@media(max-width:900px){.fnode:after{content:"";}}
+/* 监听点 */
+.listen{border-left:4px solid var(--gold)}
+.listen ul{margin:8px 0 0 18px;font-size:13px;color:var(--sub)}
+.listen li{margin-bottom:5px}
+.kpi{margin-top:10px;font-size:12px;color:var(--gold);font-weight:700;background:var(--goldbg);border-radius:8px;padding:7px 11px;display:inline-block}
 /* 表格 */
 .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px;min-width:560px}
@@ -55,184 +61,223 @@ tr:last-child td{border-bottom:none}
 /* 脚本 */
 .script{background:#1d2f27;color:#e8e2d2;border-radius:14px;padding:24px;font-size:14px}
 .script h3{color:#c9b995;font-size:15px;font-weight:800;margin-bottom:12px}
-.script p{margin-bottom:10px}
 .script .say{border-left:3px solid var(--gold);padding-left:14px;margin-bottom:14px}
-.script .hint{font-size:12px;color:#8fa396}
+.script .hint{font-size:12px;color:#8fa396;margin-top:4px}
 .warn{background:#f9ece8;border:1px solid #e8cdc5;border-radius:10px;padding:13px 16px;font-size:13px;color:#6d3a2e;margin-top:14px}
-footer{margin-top:48px;border-top:1px solid var(--line);padding:26px 0 42px;text-align:center;font-size:12px;color:var(--sub)}
+.note{background:#fbf6ea;border:1px solid #e8dcc0;border-radius:10px;padding:13px 16px;font-size:13px;color:#5d5237;margin-top:14px}
+footer{margin-top:46px;border-top:1px solid var(--line);padding:26px 0 42px;text-align:center;font-size:12px;color:var(--sub)}
 footer b{color:var(--ink)}
-@media(max-width:820px){.g3,.g4{grid-template-columns:repeat(2,1fr)}.kv{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}header h1{font-size:25px}header{padding:40px 0 26px}}
+@media(max-width:820px){.g2,.g3{grid-template-columns:1fr}}
+@media(max-width:560px){header h1{font-size:24px}header{padding:40px 0 26px}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <div class="brand">万物法则 × 青袖科技 · 客户专属方案</div>
-    <h1>raumplus 德禄 · AI 获客与经营系统</h1>
-    <p class="lead">四路获客装上 AI 引擎，CRM 全部重做，组织从"人盯人"走向"AI 承接重复劳动、人做高价值决策"。</p>
-    <p class="foot">为本方案演示定制 · 数据来源 raumplus.cn 实拍 + 客户口述 · 2026-12-02</p>
+    <div class="brand">万物法则 × 青袖科技 · 客户专属方案 V2</div>
+    <h1>raumplus 德禄 · 全流程监听监控与复盘系统</h1>
+    <p class="lead">获客 → 接待 → 设计 → 工程师 → 工厂交付：每个环节都有 AI 监听点。流程标准化、员工有功效分、新人有 AI 陪练、老板有每日复盘。</p>
+    <p class="foot">V2 · 按客户最新需求（流程标准化 / 员工培训 / 功效评估 / 全环节监控复盘）重构 · 2026-12-02</p>
   </div>
 </header>
 
 <main class="wrap">
 
 <section>
-  <h2><span class="no">01</span>客户快照</h2>
-  <p class="sub">以下全部来自 raumplus.cn 公开信息与客户沟通，未做推测。</p>
+  <h2><span class="no">01</span>客户快照与需求确认</h2>
   <div class="grid g2">
     <div class="card">
-      <span class="tag">品牌</span>
-      <h3>raumplus 德禄 · 德国高端定制</h3>
-      <p>「德国匠心 品质生活」，产品系统五大线：柜系统、门系统、隔断系统、智能家居、办公系统；覆盖家庭与商用空间场景。</p>
-      <p>官网具备：全国展厅查找、全球案例（国际/国内）、天猫商城、招商加盟、企业 CRM 入口；社媒矩阵：抖音、小红书、好好住、微信、微博。</p>
+      <span class="tag">经营底盘</span>
+      <h3>raumplus 德禄 · 两公司一张网</h3>
+      <p>上海公司：海外高端定制品牌国内运营，约 300 人；杭州公司：海外品牌国内代理、上海公司大股东；约 150 个展厅分销。产品系统：柜/门/隔断/智能家居/办公五大线。</p>
+      <p>官网已具备展厅查找、天猫、社媒矩阵（抖音/小红书/好好住/微博）与企业 CRM 入口。</p>
     </div>
     <div class="card">
-      <span class="tag">经营主体（客户口述）</span>
-      <h3>两条业务线 · 一张分销网</h3>
-      <p><b>上海公司</b>：海外高端定制品牌（raumplus）的国内运营，约 300 人团队。</p>
-      <p><b>杭州公司</b>：海外品牌的国内代理业务，是上海公司的大股东。</p>
-      <p><b>分销网络</b>：约 150 个展厅做分销。</p>
+      <span class="tag">本次需求（客户口述）</span>
+      <h3>三个词：标准化 · 功效 · 复盘</h3>
+      <p>① <b>流程标准化</b>：获客→接待→设计→工程师→工厂交付，全链路写成可检查的标准。</p>
+      <p>② <b>员工功效</b>：AI 判断营销人员功效，记录门店人员数量、需求、质量、接待专业度。</p>
+      <p>③ <b>训练与复盘</b>：员工内部训练系统化；所有环节监听、监控、复盘管理。</p>
     </div>
-  </div>
-  <div class="kv">
-    <div class="k"><b>5</b><span>大产品系统</span></div>
-    <div class="k"><b>150</b><span>展厅分销网络</span></div>
-    <div class="k"><b>5</b><span>个社媒渠道</span></div>
-    <div class="k"><b>1</b><span>套待重做的 CRM</span></div>
   </div>
 </section>
 
 <section>
-  <h2><span class="no">02</span>现状与目标</h2>
-  <div class="grid g2">
-    <div class="card">
-      <span class="tag">现状</span>
-      <h3>四路获客各自为战</h3>
-      <p>门店靠导购个人能力；新媒体是发内容不是做生意；社区运营基本没有系统；上下游设计师和兄弟企业的转介绍全凭人情和微信记录。</p>
-      <p>CRM 是老一代系统：客户进了表，跟进靠记忆，150 展厅的数据回不来。</p>
+  <h2><span class="no">02</span>全流程链：五个节点，五个监听点</h2>
+  <p class="sub">每个节点写清三件事：AI 记录什么、AI 判断什么、复盘时看什么。</p>
+  <div class="flow">
+    <div class="fnode">
+      <div class="st">节点 1</div>
+      <h3>获客</h3>
+      <p>营销人员 / 渠道 / 展厅引流</p>
+      <div class="ai">AI 记录：线索来源、数量、留资率、渠道成本</div>
     </div>
-    <div class="card">
-      <span class="tag">目标（与客户对齐）</span>
-      <h3>四路获客 × AI CRM × 组织提效</h3>
-      <p>① 用 AI 系统加强门店、新媒体（含直销）、社区运营、上下游导流四条获客通道。</p>
-      <p>② 现有 CRM 用 AI 全部重做一遍。</p>
-      <p>③ 组织提效：AI 数字员工承接一线重复劳动，把约 300 人的团队逐步聚焦到约 50 人的高价值核心（<b>此为内部目标，仅限决策层沟通</b>）。</p>
+    <div class="fnode">
+      <div class="st">节点 2</div>
+      <h3>接待</h3>
+      <p>门店 / 展厅面对面</p>
+      <div class="ai">AI 记录：进店人数、需求、专业度评分</div>
+    </div>
+    <div class="fnode">
+      <div class="st">节点 3</div>
+      <h3>设计</h3>
+      <p>设计师出方案</p>
+      <div class="ai">AI 记录：出图时效、方案匹配度、改稿次数</div>
+    </div>
+    <div class="fnode">
+      <div class="st">节点 4</div>
+      <h3>工程师</h3>
+      <p>深化 / 报价 / 订单</p>
+      <div class="ai">AI 记录：报价时效、口径一致性、错误率</div>
+    </div>
+    <div class="fnode">
+      <div class="st">节点 5</div>
+      <h3>工厂交付</h3>
+      <p>生产 / 物流 / 安装</p>
+      <div class="ai">AI 记录：交付节点、延期预警、安装质量</div>
     </div>
   </div>
-  <div class="warn"><b>口径提醒：</b>本页含客户内部经营目标，链接请只在决策层沟通中使用，勿公开转发或用于任何宣传。</div>
 </section>
 
 <section>
-  <h2><span class="no">03</span>四大获客通道 · AI 怎么接管</h2>
-  <p class="sub">每条通道：现状痛点 → AI 系统做什么 → 产出什么。均为模块化交付，可单条先跑。</p>
+  <h2><span class="no">03</span>接待环节的 AI 监听（重点展开）</h2>
+  <p class="sub">客户点名要的四项数据：人员数量、需求、质量、接待专业度——全部落在这一节。</p>
   <div class="grid" style="grid-template-columns:1fr">
-    <div class="card chan">
-      <div class="num">1</div>
-      <h3>门店 / 展厅获客 → AI 导购 + 线索回传</h3>
-      <p>150 个展厅，每个店都是获客入口，但客户信息散落在导购手机里。</p>
+    <div class="card listen">
+      <h3>① 人员数量：客流自动统计</h3>
       <ul>
-        <li><b>AI 导购助手</b>：扫码进入，按户型/预算/风格对话，直接产出初步方案与报价区间，留资进 CRM</li>
-        <li><b>客户登记自动化</b>：进店登记、量房预约、到店轨迹全部结构化回传总部</li>
-        <li><b>展厅经营看板</b>：150 店排名，哪店转化高、哪店缺跟进，一眼可见</li>
+        <li>进店人数、时段分布、新老客占比自动记录（计数统计，<b>不做人脸识别、不存原始影像</b>）</li>
+        <li>与成交数据打通：算出每店"进店→留资→量房→成交"的真实漏斗</li>
       </ul>
-      <span class="kpi">关键指标：进店留资率 ↑、量房转化率 ↑、CRM 客户覆盖率 = 100%</span>
+      <span class="kpi">看板指标：日/周进店量、留资率、各时段客流热力</span>
     </div>
-    <div class="card chan">
-      <div class="num">2</div>
-      <h3>新媒体（含直销）→ AI 内容工厂 + 私信承接</h3>
-      <p>抖音、小红书、好好住、微博、天猫都在做，但内容靠人肉、私信没人接、直播没有体系。</p>
+    <div class="card listen">
+      <h3>② 需求：对话自动结构化</h3>
       <ul>
-        <li><b>AI 内容工厂</b>：把全球案例库自动改写成抖音/小红书/好好住三套口吻的图文视频脚本，一天出一周量</li>
-        <li><b>私信/评论 AI 承接</b>：24 小时内回复、判断意向强度、强线索直接推 CRM 并派给最近的展厅</li>
-        <li><b>直播/短视频 SOP</b>：脚本、话术、留资钩子标准化，主播照着跑</li>
-        <li><b>直销闭环</b>：内容 → 私信 → 留资 → 量房 → 成交，全链路进 CRM 可归因</li>
+        <li>接待对话（扫码登记 / 导购录入 / 会话记录）由 AI 提取：户型、面积、预算区间、风格偏好、关注点、异议</li>
+        <li>生成结构化客户档案，直接传给设计师，设计师不用再问一遍</li>
       </ul>
-      <span class="kpi">关键指标：周内容产量 ×5、私信响应时长 &lt; 5 分钟、线索归因率 100%</span>
+      <span class="kpi">看板指标：需求完整率、档案传递设计师时效</span>
     </div>
-    <div class="card chan">
-      <div class="num">3</div>
-      <h3>社区运营 → AI 社群引擎</h3>
-      <p>高定客户的决策周期长，小区业主群、装修论坛、好好住社区是天然的种草场，但没人有精力运营。</p>
+    <div class="card listen">
+      <h3>③ 接待专业度：AI 质检打分</h3>
       <ul>
-        <li><b>AI 社群运营 SOP</b>：业主群日常内容、答疑、案例播报由 AI 按日历执行，人只做关键节点</li>
-        <li><b>案例种草库</b>：真实案例自动生成"业主视角"笔记，持续投放社区</li>
-        <li><b>活动日历</b>：量房节、样板间开放日、老带新活动，AI 排期+物料+报名收集</li>
+        <li>按标准 SOP 检查每段接待：是否问清需求、产品知识是否讲对、报价口径是否一致、有没有承诺做不到的事</li>
+        <li>每段对话出分 + 扣分点定位（哪句说错了、哪个环节漏了）</li>
       </ul>
-      <span class="kpi">关键指标：社群月活 ↑、老带新成交数、单客获客成本 ↓</span>
+      <span class="kpi">看板指标：人均专业度分、低分对话数、SOP 完成率</span>
     </div>
-    <div class="card chan">
-      <div class="num">4</div>
-      <h3>上下游兄弟企业导流 → 异业联盟系统</h3>
-      <p>设计师、装修公司、软装、建材、地产精装的转介绍全靠人情，没有登记、没有分成、没有追溯。</p>
+    <div class="card listen">
+      <h3>④ 质量：服务过程留痕</h3>
       <ul>
-        <li><b>转介绍登记系统</b>：伙伴一条链接/码提交线索，自动进 CRM，归属永久锁定</li>
-        <li><b>分佣自动核算</b>：成交后按规则自动算佣、出账、通知，账目透明才能长期合作</li>
-        <li><b>异业联盟小程序</b>：伙伴能查自己线索的进展和佣金，看得见钱才愿意推</li>
-        <li><b>AI 匹配</b>：按楼盘、户型、风格把线索推给最匹配的展厅与设计师</li>
+        <li>接待时长、响应速度、承诺事项兑现情况自动比对</li>
+        <li>客户离店后 AI 触达回访，收集满意度，回灌到该员工的专业度评分</li>
       </ul>
-      <span class="kpi">关键指标：异业线索数/月、转介绍成交占比、伙伴复推率</span>
+      <span class="kpi">看板指标：满意度、承诺兑现率、投诉率</span>
     </div>
   </div>
+  <div class="warn"><b>员工监控合规红线（务必先做）：</b>对内监听涉及《个人信息保护法》——上线前向员工<b>书面告知</b>采集范围与用途（仅用于培训与绩效）、取得同意；客流统计只存计数不存影像；录音/对话记录设定留存期限；绩效结果仅用于管理不对外。这一步不过，系统不上。</div>
 </section>
 
 <section>
-  <h2><span class="no">04</span>CRM 用 AI 全部重做</h2>
-  <p class="sub">不是换软件，是把 CRM 从"记录表格"升级为"会自己干活的系统"。</p>
+  <h2><span class="no">04</span>员工功效：AI 给每个营销人员打分</h2>
+  <p class="sub">功效分不是拍脑袋，是四个维度的客观数据合成。</p>
   <div class="tblwrap">
   <table>
-    <tr><th style="width:24%">模块</th><th>老 CRM 的问题</th><th>AI 重做后</th></tr>
-    <tr><td><b>客户记忆</b></td><td>沟通记录散在微信，人走了客户就丢了</td><td>每次沟通自动生成结构化客户档案：户型、预算、偏好、异议、承诺，随时可查</td></tr>
-    <tr><td><b>跟进提醒</b></td><td>靠业务员自觉，大量线索死于"忘了"</td><td>AI 每天生成跟进清单：谁、该做什么、说什么，微信一键推送</td></tr>
-    <tr><td><b>报价与方案</b></td><td>每次人工做，慢且口径不一</td><td>按户型/柜体模块自动出初步方案与报价区间，展厅当场给客户</td></tr>
-    <tr><td><b>150 展厅数据</b></td><td>总部看不见门店真实经营</td><td>所有线索、跟进、成交自动回传，总部看板实时排名</td></tr>
-    <tr><td><b>异业/分销商</b></td><td>归属不清、分成靠谈</td><td>线索归属自动锁定，分佣自动核算，账目透明</td></tr>
+    <tr><th style="width:14%">维度</th><th style="width:34%">数据来源</th><th>说明</th></tr>
+    <tr><td><b>量</b></td><td>获客线索数、接待人数、留资数</td><td>AI 自动记录，无需人工填报</td></tr>
+    <tr><td><b>质</b></td><td>接待专业度质检分、需求完整率</td><td>每段对话出分，扣分点可定位到句</td></tr>
+    <tr><td><b>果</b></td><td>留资→量房→签单转化率、成交金额</td><td>全链路归因到人</td></tr>
+    <tr><td><b>纪</b></td><td>跟进及时率、SOP 完成度、承诺兑现</td><td>超时、漏做自动预警</td></tr>
   </table>
+  </div>
+  <div class="note" style="margin-top:14px"><b>产出三件东西：</b>① <b>每日功效日报</b>——每人四维分 + 与上周对比，微信自动推送本人；② <b>每周排名与诊断</b>——AI 指出每人最弱的一维和具体案例；③ <b>管理者看板</b>——150 店 / 全员排序，绩效面谈直接用数据说话。</div>
+</section>
+
+<section>
+  <h2><span class="no">05</span>员工训练：AI 三件套</h2>
+  <p class="sub">训练不靠开大会，靠系统每天跑。</p>
+  <div class="grid g3">
+    <div class="card">
+      <span class="tag">SOP 标准库</span>
+      <h3>把流程写成 AI 可检查的标准</h3>
+      <p>接待话术、需求清单、报价口径、设计输入标准、交付验收标准——全部入库。AI 质检的依据就是它，SOP 更新一次、全员立刻生效。</p>
+    </div>
+    <div class="card">
+      <span class="tag">AI 模拟客户陪练</span>
+      <h3>新人上岗前先过 AI 这一关</h3>
+      <p>AI 扮演"预算敏感的业主""比价的同行""投诉的安装客户"，新人练完自动评分：哪里说错、哪里漏问。通关才能上岗，不合格自动加练。</p>
+    </div>
+    <div class="card">
+      <span class="tag">真实对话复盘课</span>
+      <h3>用自己的对话学自己的短板</h3>
+      <p>每周 AI 从每个人的真实接待里挑出丢分片段，标出问题句、给出标准说法，配一节 5 分钟微课。练的正是他本周丢分的地方。</p>
+    </div>
   </div>
 </section>
 
 <section>
-  <h2><span class="no">05</span>组织提效路径（内部版）</h2>
-  <p class="sub">不是一次裁员，是让 AI 逐步接管重复劳动、人逐步上移到高价值环节。</p>
-  <div class="tblwrap">
-  <table>
-    <tr><th>阶段</th><th>团队规模</th><th>AI 接管什么</th><th>人聚焦什么</th></tr>
-    <tr><td><b>现在</b></td><td>约 300 人</td><td>—（盘点岗位与工时）</td><td>维持现状</td></tr>
-    <tr><td><b>第 1–3 月</b></td><td>约 180 人</td><td>内容生产、私信承接、数据录入、报表、初步报价</td><td>方案设计、量房、谈判、交付</td></tr>
-    <tr><td><b>第 4–6 月</b></td><td>约 90 人</td><td>社群运营、跟进提醒执行、分佣核算、展厅数据回传</td><td>大客户、渠道拓展、产品与服务体验</td></tr>
-    <tr><td><b>第 7–12 月</b></td><td>约 50 人</td><td>一线重复劳动全面由 AI + 流程承接</td><td>品牌、核心客户、组织与系统运营</td></tr>
-  </table>
+  <h2><span class="no">06</span>复盘管理：老板每天看什么</h2>
+  <div class="grid g3">
+    <div class="card">
+      <h3>全链路漏斗</h3>
+      <p>获客→接待→设计→签单→交付，每个环节转化率、卡点环节自动标红。卡在哪一环，看一眼就知道。</p>
+    </div>
+    <div class="card">
+      <h3>AI 每日复盘报告</h3>
+      <p>每天早上推送：昨日各店线索与接待量、低分对话 TOP3、超时跟进清单、交付延期预警、今日建议关注的三件事。</p>
+    </div>
+    <div class="card">
+      <h3>异常预警</h3>
+      <p>跟进超时、专业度连续低分、报价口径异常、交付延期风险——不等周会，异常当场推给责任人。</p>
+    </div>
   </div>
-  <div class="warn"><b>执行红线：</b>减员目标只能用于决策层内部沟通。落地时按"自然流失 + 转岗 + 绩效"渐进推进，避免舆论与劳动纠纷风险；涉及劳动合同变更请先过法务。</div>
 </section>
 
 <section>
-  <h2><span class="no">06</span>90 天落地路线</h2>
+  <h2><span class="no">07</span>CRM 与四大获客通道（承接 V1）</h2>
+  <p class="sub">流程监听产生的数据，正是获客系统和 CRM 的燃料——两套系统共用一个数据底座。</p>
+  <div class="grid g2">
+    <div class="card">
+      <span class="tag">AI CRM</span>
+      <h3>客户记忆 + 跟进清单 + 报价引擎</h3>
+      <p>监听环节产生的客户档案、专业度分、转化数据全部进 CRM；跟进提醒自动执行；150 展厅数据实时回传总部。</p>
+    </div>
+    <div class="card">
+      <span class="tag">四大获客通道</span>
+      <h3>门店 / 新媒体 / 社区 / 异业导流</h3>
+      <p>V1 方案的四通道不变；现在每条通道进来的线索都带"来源标签 + 接待质检分"，渠道优劣第一次可以算清楚。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">08</span>90 天落地路线（V2 修订）</h2>
   <div class="tl">
-    <div class="it"><div class="d">第 1–2 周</div><h3>盘点与打通</h3><p>梳理 150 展厅现状、CRM 数据导出、社媒账号盘点；确定先跑哪条通道（建议：门店线索回传 + 私信承接先行）。</p></div>
-    <div class="it"><div class="d">第 3–6 周</div><h3>第一刀：AI CRM 上线</h3><p>客户记忆 + 跟进提醒 + 线索回传三件事先跑起来，选 10 个展厅试点，拿到第一批对比数据。</p></div>
-    <div class="it"><div class="d">第 7–10 周</div><h3>第二刀：内容工厂 + 异业联盟</h3><p>内容工厂覆盖抖音/小红书/好好住；异业转介绍登记与分佣核算上线，第一批设计师伙伴进系统。</p></div>
-    <div class="it"><div class="d">第 11–13 周</div><h3>复盘放量</h3><p>用试点数据决定全量推广顺序；AI 社群引擎铺开；组织提效进入第 1 阶段执行。</p></div>
+    <div class="it"><div class="d">第 1–2 周</div><h3>SOP 入库 + 合规告知</h3><p>把现有流程写成标准库；员工监控合规告知与同意签署先行——红线不过，系统不上。</p></div>
+    <div class="it"><div class="d">第 3–6 周</div><h3>接待监听试点（10 店）</h3><p>客流统计 + 对话质检 + 功效日报跑起来，拿到第一份"进店→成交"真实漏斗与人员功效排名。</p></div>
+    <div class="it"><div class="d">第 7–10 周</div><h3>AI 陪练上线 + 设计/交付节点接入</h3><p>新人陪练考核上岗；设计出图时效、报价口径、交付延期预警接入看板。</p></div>
+    <div class="it"><div class="d">第 11–13 周</div><h3>复盘制度 + 全量推广</h3><p>AI 日报/周复盘进入管理例会；用试点数据决定 150 店推广顺序与组织提效节奏。</p></div>
   </div>
 </section>
 
 <section>
-  <h2><span class="no">07</span>给杨总的 10 分钟讲解脚本</h2>
+  <h2><span class="no">09</span>给杨总的 10 分钟讲解脚本（V2）</h2>
   <div class="script">
-    <h3>照着说就行（可打印带去）</h3>
-    <div class="say"><p><b>开场（1 分钟）</b>："杨总，我不讲概念，就讲您生意里四件正在漏钱的事：店里客户信息在导购手机里、私信没人接、社群没人管、设计师转介绍没有账。今天这套系统就是把这四件事变成机器干、人验收。"</p></div>
-    <div class="say"><p><b>四通道（4 分钟）</b>：按 03 节四个卡片依次指过去讲，每个通道一句话痛点 + 一句话 AI 做什么 + 一个关键指标。重点讲<b>异业联盟</b>："设计师为什么愿意一直给您推客户？因为您这能看到钱，别人那看不到。"</p></div>
-    <div class="say"><p><b>CRM（2 分钟）</b>："您官网上就有企业 CRM 入口，说明您早就需要它。我们要做的是把 CRM 从表格变成员工——客户记忆自动长、跟进清单每天发、150 店数据自动回。"（演示：现场输入一条客户消息，看系统生成客户档案）</p></div>
-    <div class="say"><p><b>组织（2 分钟）</b>：先只讲原则——"AI 接管重复劳动，人上移到高价值环节"，<b>300→50 的数字只口头说，不给书面</b>；对方追问再展开 05 节的阶段表。</p></div>
-    <div class="say"><p><b>收口（1 分钟）</b>："第一步不用全上。选 10 个展厅 + 一条通道，6 周拿对比数据，值就放量，不值您只花了一个试点的钱。本周就可以定试点名单。"</p></div>
-    <p class="hint">提示：全程只讲"漏钱的事"和"数据验证"，不讲技术架构；对方是老板，关心的是钱和人。</p>
+    <h3>核心变化：从"获客"讲到"看得见每个人每个环节"</h3>
+    <div class="say"><p><b>开场（1 分钟）</b>："杨总，您要的其实是一句话——<b>每个环节都看得见、每个人都被客观打分</b>。我按您的流程走一遍：获客、接待、设计、工程师、交付，五个节点五个监听点，漏斗卡在哪、谁在丢分，系统每天告诉您。"</p></div>
+    <div class="say"><p><b>接待监听（3 分钟）</b>：指着 03 节四个卡片："进店几个人、什么需求、接待得专不专业、服务好不好——这四样现在全在导购脑子里，装完系统就在您的看板上。"<b>当场演示</b>：输入一段接待对话，看 AI 出专业度分和扣分句。</p></div>
+    <div class="say"><p><b>功效与培训（3 分钟）</b>："功效分四个维度：量、质、果、纪。员工每天收到自己的分，每周您收到排名。新人上岗先过 AI 陪练——AI 扮演最难缠的客户，练过才能见真客户。"</p></div>
+    <div class="say"><p><b>合规一句话（1 分钟）</b>："员工监控我先给您把丑话说在前面：上线前要书面告知员工、只用于培训和绩效、不做人脸识别。我们按这个标准执行，您没有劳动纠纷风险。"</p></div>
+    <div class="say"><p><b>收口（2 分钟）</b>："第一步不用全上：10 个店、6 周，拿到真实漏斗和功效排名——涨没涨、谁行谁不行，数据说话。本周定试点名单，下周系统进店。"</p></div>
+    <p class="hint">提示：对方要的是"监听监控复盘"，不是技术。全程用他的流程五节点说话；合规那句一定讲——这是专业度的加分项，也是他最怕的暗雷。</p>
   </div>
 </section>
 
 <footer>
   <p><b>万物法则</b> · 杭州青袖科技有限公司 · 本方案为演示页，正式合作以合同为准</p>
-  <p style="margin-top:5px">客户资料来源：raumplus.cn 公开信息（品牌、产品、渠道）+ 客户口述（业务线、展厅数、组织目标）· 2026-12-02</p>
+  <p style="margin-top:5px">客户资料来源：raumplus.cn 公开信息 + 客户口述需求（V2）· 2026-12-02</p>
 </footer>
 
 </main>
