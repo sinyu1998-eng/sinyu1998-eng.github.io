@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>柏丽集团 · AI 全流程监听监控与复盘合作方案 — 万物法则 × 青袖科技</title>
+<meta name="description" content="为柏丽集团（nobilia，旗下含德禄 raumplus）定制：获客→接待→设计→工程师→工厂交付全流程监听监控、AI 眼镜落地、员工功效评估、AI 培训与复盘管理。">
+<style>
+:root{--bg:#f6f4ef;--card:#fffdf8;--ink:#191713;--sub:#6b665e;--line:#e3ddd0;--acc:#2e4a3d;--gold:#a8763e;--goldbg:#f4ead9;--red:#a33a2a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;font-size:15px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+header{padding:56px 0 34px;text-align:center;background:linear-gradient(180deg,#1d2f27,#2e4a3d);color:#f4f0e6}
+header .brand{font-size:11px;letter-spacing:.35em;color:#c9b995;font-weight:700}
+header h1{font-size:31px;font-weight:900;margin:14px 0 8px}
+header .lead{font-size:14.5px;color:#d8d2c2;max-width:720px;margin:0 auto}
+header .foot{margin-top:16px;font-size:12px;color:#a9b8ac}
+main{padding:8px 0}
+section{padding:42px 0 4px}
+h2{font-size:22px;font-weight:800;margin-bottom:4px}
+h2 .no{font-size:11px;font-weight:800;color:#fff;background:var(--acc);border-radius:4px;padding:3px 9px;letter-spacing:.05em;margin-right:10px;vertical-align:3px}
+.sub{color:var(--sub);font-size:13.5px;margin-bottom:18px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{font-size:15.5px;font-weight:800;margin-bottom:7px}
+.card p{font-size:13px;color:var(--sub);margin-bottom:6px}
+.card p:last-child{margin-bottom:0}
+.card .tag{display:inline-block;font-size:11px;font-weight:700;color:var(--acc);background:#e9efe9;border-radius:999px;padding:2px 10px;margin-bottom:9px}
+.card.gold{border:1.5px solid var(--gold);background:#fffaf0}
+.card.gold .tag{color:var(--gold);background:var(--goldbg)}
+.flow{display:flex;gap:0;align-items:stretch;flex-wrap:wrap;margin-top:14px}
+.fnode{flex:1;min-width:170px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;position:relative;margin-right:34px;margin-bottom:12px}
+.fnode:last-child{margin-right:0}
+.fnode:after{content:"→";position:absolute;right:-26px;top:42%;font-size:20px;color:var(--gold);font-weight:900}
+.fnode:last-child:after{content:""}
+.fnode .st{font-size:11px;font-weight:800;color:var(--gold);letter-spacing:.05em}
+.fnode h3{font-size:15px;font-weight:800;margin:3px 0 6px}
+.fnode p{font-size:12.5px;color:var(--sub);margin-bottom:4px}
+.fnode .ai{margin-top:8px;font-size:12px;color:var(--acc);font-weight:700;background:#e9efe9;border-radius:8px;padding:6px 10px}
+.fnode .gl{margin-top:6px;font-size:12px;color:var(--gold);font-weight:700;background:var(--goldbg);border-radius:8px;padding:6px 10px}
+@media(max-width:900px){.fnode:after{content:"";}}
+.listen ul{margin:8px 0 0 18px;font-size:13px;color:var(--sub)}
+.listen li{margin-bottom:5px}
+.kpi{margin-top:10px;font-size:12px;color:var(--gold);font-weight:700;background:var(--goldbg);border-radius:8px;padding:7px 11px;display:inline-block}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px;min-width:560px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#efeae0;font-size:12.5px;font-weight:700;color:#4a453d}
+tr:last-child td{border-bottom:none}
+.tl{border-left:2px solid var(--line);padding-left:22px;margin-top:14px}
+.tl .it{position:relative;padding-bottom:20px}
+.tl .it:before{content:"";position:absolute;left:-29px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--gold);border:3px solid var(--bg)}
+.tl .d{font-size:11px;font-weight:800;color:var(--gold);letter-spacing:.05em}
+.tl h3{font-size:15px;font-weight:800;margin:2px 0 3px}
+.tl p{font-size:13px;color:var(--sub);margin:0}
+.script{background:#1d2f27;color:#e8e2d2;border-radius:14px;padding:24px;font-size:14px}
+.script h3{color:#c9b995;font-size:15px;font-weight:800;margin-bottom:12px}
+.script .say{border-left:3px solid var(--gold);padding-left:14px;margin-bottom:14px}
+.script .hint{font-size:12px;color:#8fa396;margin-top:4px}
+.warn{background:#f9ece8;border:1px solid #e8cdc5;border-radius:10px;padding:13px 16px;font-size:13px;color:#6d3a2e;margin-top:14px}
+.note{background:#fbf6ea;border:1px solid #e8dcc0;border-radius:10px;padding:13px 16px;font-size:13px;color:#5d5237;margin-top:14px}
+.src{font-size:11.5px;color:#a39c8e;margin-top:6px}
+footer{margin-top:46px;border-top:1px solid var(--line);padding:26px 0 42px;text-align:center;font-size:12px;color:var(--sub)}
+footer b{color:var(--ink)}
+@media(max-width:820px){.g2,.g3{grid-template-columns:1fr}}
+@media(max-width:560px){header h1{font-size:24px}header{padding:40px 0 26px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">万物法则 × 青袖科技 · 合作方案 V3</div>
+    <h1>柏丽集团 · AI 全流程监听监控与复盘系统</h1>
+    <p class="lead">柏丽（nobilia）旗下多品牌（含德禄 raumplus）共用一套底座：获客 → 接待 → 设计 → 工程师 → 工厂交付，五节点监听、AI 眼镜现场落地、员工功效与培训、每日复盘。</p>
+    <p class="foot">V3 · 主体升级为柏丽集团，德禄为其品牌之一 · AI 眼镜为硬件落地抓手 · 2026-12-02</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <h2><span class="no">01</span>客户快照（公开信息实拍）</h2>
+  <div class="grid g3">
+    <div class="card">
+      <span class="tag">集团（nobilia 官方）</span>
+      <h3>欧洲最大橱柜制造商</h3>
+      <p>1945 年创立于德国，员工 4,523，年销售额 16.59 亿欧元，出口约 90 个国家，德国市占率约 30%。ISO 9001/14001/50001、GS、Blue Angel、PEFC 等认证体系。</p>
+      <p class="src">来源：nobilia 官方英文站</p>
+    </div>
+    <div class="card">
+      <span class="tag">中国（柏丽中国官网）</span>
+      <h3>27 年中国经验 · 2000+ 团队</h3>
+      <p>柏丽大家居十类空间（整体厨房、定制系统、浴柜、客餐、睡眠、CAS 生活空间等）；70+ 城市、120+ 全国展厅、招商加盟、寻找展厅、企业服务体系。</p>
+      <p class="src">来源：nobiliachina.com</p>
+    </div>
+    <div class="card">
+      <span class="tag">制造底座</span>
+      <h3>无锡亚太超级工厂</h3>
+      <p>2 亿美元投资，占地 300 亩、建面 13.5 万㎡，Nobilia 全球第二大工业 4.0 旗舰项目：德国豪迈产线、封边打孔分拣全自动化、MES 给每块板件"身份证"全程可追溯、订单覆盖率 90%+。德禄（raumplus）与柏丽在此联合运营。</p>
+      <p class="src">来源：新浪家居 2026-05 工厂探访报道</p>
+    </div>
+  </div>
+  <div class="note"><b>口径说明：</b>官网显示 120+ 展厅，客户口述约 150 个分销展厅——以客户口径为准做规划，落地时以实地盘点数字为准。德禄 raumplus 为柏丽集团旗下品牌之一，本方案按集团主体设计，多品牌共用系统。</div>
+</section>
+
+<section>
+  <h2><span class="no">02</span>需求确认（客户口述）</h2>
+  <div class="grid g2">
+    <div class="card">
+      <span class="tag">客户要什么</span>
+      <h3>标准化 · 功效 · 监控 · 复盘</h3>
+      <p>① <b>流程标准化 + 员工培训</b>：获客→接待→设计→工程师→工厂交付，全链路写成可检查的标准并训练到位。</p>
+      <p>② <b>AI 判断营销人员功效</b>：记录门店人员数量、需求、质量、接待人员专业度。</p>
+      <p>③ <b>全环节监听监控与复盘管理</b>：所有环节看得见、可追溯、每天复盘。</p>
+    </div>
+    <div class="card gold">
+      <span class="tag">我们的答案</span>
+      <h3>一套数据底座 + AI 眼镜落地</h3>
+      <p>五节点流程监听（软件）+ <b>AI 眼镜（硬件）</b>：接待对话无感采集、HUD 实时话术提示、安装/巡检第一视角留证。软件看全局，眼镜管现场——这正是"监听监控"缺的最后一块：门店和产线的<b>现场</b>。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">03</span>全流程链：五节点 × AI 监听 × 眼镜落点</h2>
+  <p class="sub">每个节点：AI 记录什么（系统）+ 眼镜在现场做什么（硬件）。</p>
+  <div class="flow">
+    <div class="fnode">
+      <div class="st">节点 1</div>
+      <h3>获客</h3>
+      <p>营销 / 渠道 / 展厅引流</p>
+      <div class="ai">AI 记录：来源、数量、留资率、渠道成本</div>
+      <div class="gl">眼镜：名片/门头 2 秒建档进 CRM</div>
+    </div>
+    <div class="fnode">
+      <div class="st">节点 2</div>
+      <h3>接待</h3>
+      <p>展厅面对面</p>
+      <div class="ai">AI 记录：客流、需求、专业度评分</div>
+      <div class="gl">眼镜：4 麦克风无感录对话 + HUD 实时话术</div>
+    </div>
+    <div class="fnode">
+      <div class="st">节点 3</div>
+      <h3>设计</h3>
+      <p>设计师出方案</p>
+      <div class="ai">AI 记录：出图时效、需求匹配度、改稿次数</div>
+      <div class="gl">眼镜：量房第一视角全程留档</div>
+    </div>
+    <div class="fnode">
+      <div class="st">节点 4</div>
+      <h3>工程师</h3>
+      <p>深化 / 报价 / 订单</p>
+      <div class="ai">AI 记录：报价时效、口径一致性、错误率</div>
+      <div class="gl">眼镜：口述录入参数，双手不离图纸</div>
+    </div>
+    <div class="fnode">
+      <div class="st">节点 5</div>
+      <h3>工厂交付</h3>
+      <p>生产 / 物流 / 安装</p>
+      <div class="ai">AI 记录：交付节点、延期预警、质检结果</div>
+      <div class="gl">眼镜：封边打胶第一视角抓拍质检 + 巡检口述异常</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">04</span>AI 眼镜：为什么是它，怎么落地</h2>
+  <p class="sub">固定摄像头看的是"店"，眼镜看的是"人做的事"——监听监控真正缺的就是这一层。方案已有可跑的现场版 Demo（Rokid AIUI + 自研后端）。</p>
+  <div class="grid g2">
+    <div class="card gold">
+      <span class="tag">场景 1 · 展厅接待</span>
+      <h3>无感采集 + 实时话术提示</h3>
+      <p>眼镜腿 4 麦克风<b>无感采集</b>接待对话（客户与销售都无感，不像掏手机录音那样失礼）；AI 实时识别对话内容。</p>
+      <p><b>HUD 一行字提示</b>：SOP 标准话术推到销售眼前——该问的需求点、报价口径、不能承诺的红线。新人戴着眼镜就是带着"标准流程"上岗。</p>
+      <p class="kpi">专业度质检分自动生成 · SOP 完成率 ↑</p>
+    </div>
+    <div class="card gold">
+      <span class="tag">场景 2 · 安装与交付质检</span>
+      <h3>第一视角抓拍，标准可查</h3>
+      <p>安装师傅戴着眼镜干活的<b>第一视角画面</b>：打胶、封边、拼装、收口每个关键动作自动抓拍，AI 对照德系工艺标准判定合格与否，自动生成质检报告回传系统。</p>
+      <p>出问题可回溯到"哪一步、谁、什么时候"——责任清晰，复购和口碑都在这里。</p>
+      <p class="kpi">质检覆盖率 100% · 返工率 ↓ · 交付留证</p>
+    </div>
+    <div class="card gold">
+      <span class="tag">场景 3 · 工厂巡检</span>
+      <h3>口述异常，直达看板</h3>
+      <p>巡检人员眼镜口述："3 号线封边气泡，A 区第 4 工位"——语音自动转结构化工单，与<b>MES 板件身份证体系对接</b>（工厂已有 MES 基础），异常直达厂长看板。</p>
+      <p class="kpi">异常上报时长从天级到分钟级</p>
+    </div>
+    <div class="card gold">
+      <span class="tag">场景 4 · 员工训练</span>
+      <h3>优秀接待，直接变成教材</h3>
+      <p>专业度评分最高的接待对话，经员工授权后脱敏成<b>第一视角教学片段</b>；新人 AI 陪练 + 真实片段复盘课，学的就是自家展厅的真实场景。</p>
+      <p class="kpi">新人上岗周期 ↓ · 培训成本 ↓</p>
+    </div>
+  </div>
+  <div class="warn"><b>合规边界（眼镜方案的原生设计）：</b>不做人脸识别、不做客群众脸采集；只做对话采集与质检、名片/门头识别建档；员工端上线前书面告知 + 同意；影像按期留存、到期删除。眼镜是"听得清、看得见、判得准"，不是"监控谁"。</div>
+  <div class="note"><b>落地节奏（按已验证的路径）：</b>先用<b>手机 App 底座</b>跑通场景（零硬件成本、快），再用眼镜做体验升级——这个顺序不能反，先验证场景和留存，再放大硬件。</div>
+</section>
+
+<section>
+  <h2><span class="no">05</span>接待环节四项数据（系统层）</h2>
+  <div class="grid g2">
+    <div class="card listen">
+      <h3>① 人员数量</h3>
+      <ul><li>进店人数、时段分布、新老客占比自动统计（计数统计，不做人脸识别、不存影像）</li><li>与成交打通，算出每店真实漏斗</li></ul>
+    </div>
+    <div class="card listen">
+      <h3>② 需求</h3>
+      <ul><li>对话自动结构化：户型、面积、预算、风格、关注点、异议</li><li>档案直接传设计师，不用再问一遍</li></ul>
+    </div>
+    <div class="card listen">
+      <h3>③ 接待专业度</h3>
+      <ul><li>按 SOP 质检每段对话，出分 + 扣分定位到句</li><li>眼镜 HUD 话术提示 = 把标准流程戴在头上</li></ul>
+    </div>
+    <div class="card listen">
+      <h3>④ 质量</h3>
+      <ul><li>接待时长、响应速度、承诺兑现自动比对</li><li>离店 AI 回访，满意度回灌评分</li></ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">06</span>员工功效与 AI 训练</h2>
+  <div class="tblwrap">
+  <table>
+    <tr><th style="width:12%">维度</th><th style="width:34%">数据来源</th><th>说明</th></tr>
+    <tr><td><b>量</b></td><td>线索数、接待人数、留资数</td><td>AI 自动记录，无需人工填报</td></tr>
+    <tr><td><b>质</b></td><td>接待专业度质检分、需求完整率</td><td>眼镜无感采集 + AI 出分</td></tr>
+    <tr><td><b>果</b></td><td>留资→量房→签单转化率、成交金额</td><td>全链路归因到人、到店</td></tr>
+    <tr><td><b>纪</b></td><td>跟进及时率、SOP 完成度、承诺兑现</td><td>超时漏做自动预警</td></tr>
+  </table>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card">
+      <span class="tag">SOP 标准库</span>
+      <h3>流程写成可检查的标准</h3>
+      <p>接待话术、需求清单、报价口径、设计输入、交付验收标准入库；眼镜 HUD 提示和 AI 质检都用它，标准更新一次全员生效。</p>
+    </div>
+    <div class="card">
+      <span class="tag">AI 模拟客户陪练</span>
+      <h3>新人先过 AI 这一关</h3>
+      <p>AI 扮演"预算敏感业主""比价同行""投诉客户"，练完评分，通关才能上岗。练的是柏丽自家的产品口径。</p>
+    </div>
+    <div class="card">
+      <span class="tag">真实对话复盘课</span>
+      <h3>用自己的对话学短板</h3>
+      <p>每周挑出个人丢分片段，AI 标出问题句 + 标准说法 + 5 分钟微课；优秀片段（经授权脱敏）进教学库。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">07</span>复盘管理</h2>
+  <div class="grid g3">
+    <div class="card"><h3>全链路漏斗</h3><p>获客→接待→设计→签单→交付，每环节转化率自动算，卡点标红；多品牌（柏丽/德禄）分线可见、集团汇总可查。</p></div>
+    <div class="card"><h3>AI 每日复盘报告</h3><p>昨日各店线索与接待、低分对话 TOP3、超时跟进、交付延期预警、今日建议关注三件事，早上自动推送。</p></div>
+    <div class="card"><h3>异常预警</h3><p>跟进超时、专业度连续低分、报价口径异常、工厂巡检异常、交付延期——当场推责任人，不等周会。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">08</span>90 天落地路线</h2>
+  <div class="tl">
+    <div class="it"><div class="d">第 1–2 周</div><h3>SOP 入库 + 合规告知</h3><p>柏丽 + 德禄两条线各写一版流程标准库；员工监听合规告知与同意签署先行。</p></div>
+    <div class="it"><div class="d">第 3–6 周</div><h3>手机 App 底座试点（10 店）</h3><p>客流统计 + 对话质检 + 功效日报上线，拿到第一批真实漏斗与功效排名；后端已有可跑 Demo，改动集中在口径与看板。</p></div>
+    <div class="it"><div class="d">第 7–10 周</div><h3>AI 眼镜进场（1 店 + 1 条安装队）</h3><p>Rokid + AIUI 现场版装到眼镜：接待无感采集 + HUD 话术提示试运行；安装质检第一视角抓拍跑通；工厂巡检口述工单对接 MES。</p></div>
+    <div class="it"><div class="d">第 11–13 周</div><h3>复盘制度 + 放量决策</h3><p>AI 日报/周复盘进管理例会；用试点数据决定 120+ 展厅与安装网络的推广顺序、眼镜配发节奏。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">09</span>给杨总的 10 分钟讲解脚本（V3）</h2>
+  <div class="script">
+    <h3>这版多了两句话：集团共用底座 + 眼镜管现场</h3>
+    <div class="say"><p><b>开场（1 分钟）</b>："杨总，柏丽和德禄两条线、120 多个店、无锡工厂，您要的是每个环节看得见、每个人被客观打分。我按您的流程走一遍，再给您看一样东西——眼镜。"</p></div>
+    <div class="say"><p><b>五节点链（2 分钟）</b>：指着 03 节流程链讲："获客、接待、设计、工程师、交付，五个节点五个监听点，每个点上系统记什么、眼镜在现场干什么，都写在这。"</p></div>
+    <div class="say"><p><b>眼镜演示（3 分钟）——全场重点</b>：<b>当场戴上眼镜演示</b>："我现在跟您说话，眼镜在无感采集，一会儿系统里就有这段对话的质检分。"再放一段安装第一视角抓拍视频："封边合格不合格，AI 按德系标准判，报告自动回传。您工厂 MES 每块板有身份证，眼镜让每个人身上也有身份证。"</p></div>
+    <div class="say"><p><b>功效与培训（2 分钟）</b>："功效四维：量、质、果、纪。员工每天收自己的分，每周您收排名。HUD 把标准话术推到新人眼前——标准化不是贴在墙上，是戴在头上。"</p></div>
+    <div class="say"><p><b>合规一句话（1 分钟）</b>："不做人脸识别、只做对话质检和工艺抓拍、员工先书面告知。这条线我们不动，您没有劳动纠纷风险。"</p></div>
+    <div class="say"><p><b>收口（1 分钟）</b>："先 App 后眼镜：10 个店 + 1 条安装队，6 周拿真实漏斗和质检报告。系统底座一套，柏丽德禄共用，以后加品牌不加价。本周定试点名单。"</p></div>
+    <p class="hint">提示：柏丽集团层面最关心的是"多品牌一套体系 + 德系标准不折不扣落地"。眼镜演示是决定性动作，务必提前调试好。</p>
+  </div>
+</section>
+
+<footer>
+  <p><b>万物法则</b> · 杭州青袖科技有限公司 · 本方案为合作演示页，正式合作以合同为准</p>
+  <p style="margin-top:5px">集团与工厂数据来源：nobilia 官方站 / nobiliachina.com / 新浪家居 2026-05 无锡工厂报道；需求与展厅数为客户口述 · 2026-12-02</p>
+</footer>
+
+</main>
+</body>
+</html>
