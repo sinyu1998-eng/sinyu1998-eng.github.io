@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WANWU · Sourcing &amp; AI Operations from China — for overseas partners</title>
+<meta name="description" content="Hangzhou-based sourcing and operations partner for overseas brands. Live sites, an honest status update, and a 3-minute feedback form. Built by Carol Huang / Qingxiu Technology.">
+<meta property="og:title" content="WANWU · Your eyes and hands inside China's supply chain">
+<meta property="og:description" content="Sourcing, custom manufacturing and AI operations from Hangzhou. Everything here is live — click it, break it, tell me what's wrong.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sinyu1998-eng.github.io/intl/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f7f5f0'/%3E%3Crect x='9' y='9' width='14' height='14' fill='%23a5642f' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#f7f5f0; --card:#fffdf9; --ink:#14181a; --muted:#5e6662; --line:#e3ded3;
+  --green:#0d5546; --green-soft:#e8f0ec; --copper:#a5642f; --copper-soft:#f6ece1;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  --serif:ui-serif,Georgia,"Times New Roman",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+::selection{background:var(--green);color:#fff}
+
+/* nav */
+header.top{position:sticky;top:0;z-index:50;background:rgba(247,245,240,.92);backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.16em;font-size:14px;text-decoration:none}
+.brand i{width:9px;height:9px;background:var(--copper);display:block;border-radius:2px;transform:rotate(45deg)}
+.brand small{font-weight:500;letter-spacing:.04em;color:var(--muted);font-size:11px;text-transform:none}
+nav.links{display:flex;gap:20px;font-size:13px;color:var(--muted);overflow-x:auto;scrollbar-width:none}
+nav.links::-webkit-scrollbar{display:none}
+nav.links a{text-decoration:none;white-space:nowrap;padding:4px 0;border-bottom:1px solid transparent;transition:.15s}
+nav.links a:hover{color:var(--ink);border-color:var(--copper)}
+
+/* hero */
+.hero{padding:70px 0 56px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--copper);font-weight:700}
+h1{font-family:var(--serif);font-size:clamp(34px,5.4vw,64px);line-height:1.08;letter-spacing:-.02em;margin:20px 0 30px;max-width:11.9em}
+h1 em{font-style:normal;color:var(--green);border-bottom:3px solid var(--copper);padding-bottom:2px}
+.hero-grid{display:grid;grid-template-columns:1.6fr .8fr;gap:56px;align-items:end}
+.lead{font-size:17px;color:#3b4340;max-width:56ch}
+.lead b{color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:650;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:#fff;transition:.18s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(20,24,26,.16)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#c9c3b6}
+.btn.ghost:hover{border-color:var(--ink);box-shadow:none}
+.factcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 20px}
+.factcard h4{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;font-weight:700}
+.factcard dl{display:grid;grid-template-columns:auto 1fr;gap:9px 14px;font-size:13px}
+.factcard dt{color:var(--muted)}
+.factcard dd{text-align:right;font-weight:600}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:1px}
+
+/* sections */
+section{padding:64px 0;border-bottom:1px solid var(--line);scroll-margin-top:74px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:34px}
+.sec-num{font-family:var(--serif);font-size:13px;color:var(--copper);letter-spacing:.1em;padding-top:4px}
+h2{font-size:clamp(24px,3.4vw,33px);letter-spacing:-.01em;line-height:1.2}
+.sec-head p{color:var(--muted);font-size:14px;margin-left:auto;max-width:34ch;text-align:right}
+
+/* what we do */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 24px;display:flex;flex-direction:column}
+.card .tag{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:800;background:var(--green-soft);padding:4px 9px;border-radius:5px;align-self:flex-start}
+.card h3{font-size:19px;margin:15px 0 10px;letter-spacing:-.01em}
+.card ul{list-style:none;font-size:13.5px;color:#48514d;margin:4px 0 18px}
+.card li{position:relative;padding-left:15px;margin-bottom:7px}
+.card li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;background:var(--copper);border-radius:50%}
+.card .who{margin-top:auto;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.card .who b{color:var(--ink);font-weight:650}
+
+/* why */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.why p{font-size:15px;color:#3b4340;margin-bottom:14px}
+.pull{border-left:3px solid var(--copper);padding-left:18px;font-family:var(--serif);font-size:19px;line-height:1.5;color:var(--ink);margin:6px 0 18px}
+.nots{list-style:none;font-size:13.5px;color:#3b4340}
+.nots li{padding:11px 0 11px 26px;border-bottom:1px dashed var(--line);position:relative}
+.nots li:last-child{border-bottom:0}
+.nots li:before{content:"×";position:absolute;left:4px;top:10px;color:var(--copper);font-weight:700}
+
+/* status */
+.status{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.status div{background:var(--card);padding:20px 18px}
+.status h5{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:9px;font-weight:700}
+.status p{font-size:13.5px;font-weight:600;line-height:1.45}
+.status span{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:5px}
+.note{margin-top:15px;font-size:12.5px;color:var(--muted)}
+
+/* sites */
+.sites{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.site{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 17px;transition:.16s;position:relative}
+.site:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(20,24,26,.08);border-color:#cfc8b8}
+.site .row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.site h3{font-size:16px;letter-spacing:-.01em}
+.site .lang{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;padding:2px 6px;border-radius:4px;background:#eee9df;color:#7d7466}
+.site .lang.en{background:var(--green-soft);color:var(--green)}
+.site p{font-size:13px;color:var(--muted);padding-right:24px}
+.site .arrow{position:absolute;right:18px;bottom:16px;color:var(--copper);font-size:15px;opacity:.55;transition:.16s}
+.site:hover .arrow{opacity:1;transform:translateX(3px)}
+
+/* engage */
+.engage{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.eng{border:1px solid var(--line);border-radius:14px;padding:24px 22px;background:linear-gradient(180deg,#fffdf9,#faf7f0)}
+.eng .n{font-family:var(--serif);color:var(--copper);font-size:12px;letter-spacing:.1em}
+.eng h3{font-size:17px;margin:10px 0 8px}
+.eng p{font-size:13px;color:var(--muted);margin-bottom:12px}
+.eng ul{list-style:none;font-size:12.5px;color:#48514d}
+.eng li{margin-bottom:5px;padding-left:13px;position:relative}
+.eng li:before{content:"—";position:absolute;left:0;color:#b9b2a4}
+
+/* help */
+.help{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.help div{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:10px;padding:18px 20px}
+.help h4{font-size:14.5px;margin-bottom:5px}
+.help p{font-size:13px;color:var(--muted)}
+
+/* feedback */
+.fb{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.fb h3{font-size:20px;margin-bottom:8px}
+.fb .sub{font-size:13px;color:var(--muted);margin-bottom:22px}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:14px;font-family:inherit;color:var(--ink);background:#fff;outline:none;transition:.15s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(13,85,70,.09)}
+.field textarea{min-height:78px;resize:vertical}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:13px}
+.checks label{display:flex;gap:7px;align-items:flex-start;text-transform:none;letter-spacing:0;font-weight:500;color:#3b4340;font-size:13px;margin:0;cursor:pointer}
+.checks input{width:15px;height:15px;accent-color:var(--green);margin-top:3px;flex-shrink:0}
+.out{background:#fbf9f3;border:1px dashed #d6cfc0;border-radius:12px;padding:16px;font-size:12.5px;white-space:pre-wrap;color:#48514d;min-height:170px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.6;overflow-wrap:anywhere}
+.out:empty:before{content:"Fill in a few fields — your message is assembled here, ready to copy or send.";color:#a9a294;font-family:var(--sans)}
+.acts{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.acts button,.acts a{cursor:pointer;border-radius:999px;font-size:12.5px;font-weight:650;padding:10px 16px;border:1px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;font-family:inherit;transition:.15s}
+.acts button.alt,.acts a.alt{background:transparent;color:var(--ink);border-color:#c9c3b6}
+.acts button:hover,.acts a:hover{opacity:.88}
+.hint{font-size:11.5px;color:var(--muted);margin-top:10px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1.2fr 1fr;gap:44px;align-items:start}
+.big-mail{font-family:var(--serif);font-size:clamp(22px,3.4vw,34px);text-decoration:none;border-bottom:2px solid var(--copper);padding-bottom:3px;display:inline-block;margin:6px 0 18px;word-break:break-all}
+.legal{font-size:12.5px;color:var(--muted);line-height:1.8}
+.legal b{color:var(--ink)}
+footer{padding:34px 0 46px;font-size:12px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--muted);text-decoration:none;border-bottom:1px dotted #c3bcae}
+
+@media(max-width:900px){
+  .hero-grid,.why,.fb,.contact{grid-template-columns:1fr;gap:30px}
+  .cards,.engage{grid-template-columns:1fr}
+  .status{grid-template-columns:1fr 1fr}
+  .sec-head p{display:none}
+  .hero{padding:52px 0 44px}
+  section{padding:48px 0}
+}
+@media(max-width:640px){
+  .sites,.help,.checks{grid-template-columns:1fr}
+  nav.links{display:none}
+  .fb{padding:22px}
+  h1{max-width:none}
+  .status{grid-template-columns:1fr}
+}
+@media print{
+  header.top,nav.links,.cta,.acts,.hint{display:none}
+  body{background:#fff}
+  section{border:0;padding:24px 0}
+  .site,.card{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i>WANWU <small>Hangzhou, China</small></a>
+    <nav class="links">
+      <a href="#what">What we do</a>
+      <a href="#status">Where we are</a>
+      <a href="#sites">Live sites</a>
+      <a href="#work">Work with us</a>
+      <a href="#feedback">Feedback</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">B2B sourcing &amp; AI operations · Hangzhou, China</div>
+    <h1>Your eyes and hands inside <em>China's</em> supply chain.</h1>
+    <div class="hero-grid">
+      <div>
+        <p class="lead">I'm <b>Carol Huang</b>. We help overseas brands source, customise and ship from Chinese factories — and we build the AI systems that keep the work visible, from the first sample to the last container. <b>Everything on this page is live.</b> Click it, break it, and tell me what's wrong.</p>
+        <div class="cta">
+          <a class="btn" href="#sites">See the live sites &nbsp;→</a>
+          <a class="btn ghost" href="#feedback">Give feedback · 3 min</a>
+        </div>
+      </div>
+      <div class="factcard">
+        <h4>At a glance</h4>
+        <dl>
+          <dt>Based</dt><dd>Hangzhou, CN</dd>
+          <dt>Entity</dt><dd>Qingxiu Technology</dd>
+          <dt>Focus</dt><dd>Custom furniture · Retail AI</dd>
+          <dt>Markets</dt><dd>EU · US · ME · SEA</dd>
+          <dt>Stage</dt><dd><span class="dot"></span>Pilots, revenue</dd>
+          <dt>Reply time</dt><dd>&lt; 24 h</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="what">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2>What we actually do</h2>
+      <p>Three lines. Same team, same factories, same software stack.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">Sourcing</span>
+        <h3>Custom manufacturing, buyer-side</h3>
+        <ul>
+          <li>Factory scouting and vetting — Zhejiang, Guangdong, Jiangsu</li>
+          <li>Spec sheets, sampling rounds, cost breakdown by component</li>
+          <li>In-line and pre-shipment QC, third-party lab tests on request</li>
+          <li>Consolidation, export documents, freight and delivery windows</li>
+        </ul>
+        <div class="who">Runs under <b>Marguerite &amp; Asbury</b> — our made-to-order label.</div>
+      </div>
+      <div class="card">
+        <span class="tag">Operations AI</span>
+        <h3>Retail &amp; showroom intelligence</h3>
+        <ul>
+          <li>Capture and review of in-store client conversations</li>
+          <li>AI glasses for on-site measurement, client records, handover</li>
+          <li>One console: channels, contracts &amp; order tracking, CRM, finance, performance</li>
+          <li>Coaching loop — what was said, what was missed, what to rehearse</li>
+        </ul>
+        <div class="who">Pilot: a <b>German premium kitchen brand's</b> China operation.</div>
+      </div>
+      <div class="card">
+        <span class="tag">Software</span>
+        <h3>SellerPilot OS</h3>
+        <ul>
+          <li>Inbox → commitments extracted → follow-up scheduled</li>
+          <li>Replies drafted in your own tone, in English or Chinese</li>
+          <li>Quotation, PI and order status in one thread</li>
+          <li>Works on top of email, WhatsApp and WeChat</li>
+        </ul>
+        <div class="who">Closed beta — <b>free</b> for the first cohort of export teams.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2>Why this exists</h2>
+      <p>The gap is rarely the factory. It's the handoffs.</p>
+    </div>
+    <div class="why">
+      <div>
+        <p class="pull">China is not hard to buy from. It is hard to buy from <em>well</em>.</p>
+        <p>Most overseas buyers lose money in the gaps: a sample that doesn't match the spec sheet, a QC report written by the factory that made the defect, a deposit sent to a personal account, a promise made in a WeChat voice message that nobody wrote down.</p>
+        <p>We sit on the Chinese side of those handoffs. We know the factories, we speak the language, and we write everything down — spec, price, promise, date. Then we put software under it, so the next order doesn't depend on anyone's memory.</p>
+        <p>That is the whole thesis: <b>a physical sourcing team, with a software spine.</b></p>
+      </div>
+      <div>
+        <h4 style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px">What we are not</h4>
+        <ul class="nots">
+          <li>A marketplace. No listing fees, no lead-selling, no pay-to-rank.</li>
+          <li>A trading company that hides the factory. You get the factory name, the cost breakdown and the audit.</li>
+          <li>A software company pretending sourcing is a solved problem.</li>
+          <li>The cheapest quote. We are the one you can audit.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2>Where we are, honestly</h2>
+      <p>No vanity metrics. This is a small company in its first year of revenue.</p>
+    </div>
+    <div class="status">
+      <div><h5>Stage</h5><p>Early revenue<span>Bootstrapped, no VC round closed</span></p></div>
+      <div><h5>Live pilots</h5><p>2 clients<span>One signed, one in scoping</span></p></div>
+      <div><h5>Product</h5><p>Demo-ready<span>Real data, not mockups</span></p></div>
+      <div><h5>Team</h5><p>Hangzhou + partners<span>Founder, engineers, sourcing agents</span></p></div>
+    </div>
+    <p class="note">If something below looks unfinished, it probably is. I'd rather show you the real thing than a polished deck.</p>
+  </div>
+</section>
+
+<section id="sites">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2>Live sites — open them</h2>
+      <p>English pages first. The Chinese ones are client work; ask me and I'll walk you through.</p>
+    </div>
+    <div class="sites">
+      <a class="site" href="https://sinyu1998-eng.github.io/custom/" target="_blank" rel="noopener">
+        <div class="row"><h3>Marguerite &amp; Asbury</h3><span class="lang en">EN</span></div>
+        <p>Our made-to-order manufacturing label: how a custom order becomes a reusable template.</p>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="site" href="https://sinyu1998-eng.github.io/pilot/" target="_blank" rel="noopener">
+        <div class="row"><h3>SellerPilot</h3><span class="lang en">EN</span></div>
+        <p>The export AI copilot — inbox, commitments, follow-ups, replies in your tone.</p>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="site" href="https://sinyu1998-eng.github.io/company/" target="_blank" rel="noopener">
+        <div class="row"><h3>Company hub</h3><span class="lang">中文</span></div>
+        <p>Who we are, what we invoice under, the three business lines in one page.</p>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="site" href="https://sinyu1998-eng.github.io/platform/" target="_blank" rel="noopener">
+        <div class="row"><h3>Platform overview</h3><span class="lang">中文</span></div>
+        <p>The operating model behind SellerPilot: roles, orders, money in one network.</p>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="site" href="https://sinyu1998-eng.github.io/boli/workbench.html" target="_blank" rel="noopener">
+        <div class="row"><h3>Showroom workbench · demo</h3><span class="lang">中文</span></div>
+        <p>Six modules a store manager actually uses: channels, ERP, CRM, finance, performance.</p>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="site" href="https://sinyu1998-eng.github.io/boli/" target="_blank" rel="noopener">
+        <div class="row"><h3>Client site · premium kitchens</h3><span class="lang">中文</span></div>
+        <p>How we framed a full-chain AI management offer for a German brand's China network.</p>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="site" href="https://sinyu1998-eng.github.io/raumplus/" target="_blank" rel="noopener">
+        <div class="row"><h3>Store-network proposal</h3><span class="lang">中文</span></div>
+        <p>Five-node monitoring and review system for a 150-showroom distributor network.</p>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="site" href="https://sinyu1998-eng.github.io/sites/" target="_blank" rel="noopener">
+        <div class="row"><h3>Everything, indexed</h3><span class="lang">中文</span></div>
+        <p>All sites in one directory, grouped by business line.</p>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <h2>Three ways to work with us</h2>
+      <p>Start small. Most relationships start with one order or one store.</p>
+    </div>
+    <div class="engage">
+      <div class="eng">
+        <div class="n">01</div>
+        <h3>One project</h3>
+        <p>A single product, sourced and shipped. Fixed scope, fixed fee, no retainer.</p>
+        <ul>
+          <li>Brief → factory shortlist in 7 days</li>
+          <li>Samples and cost breakdown before you commit</li>
+          <li>You approve; we run production and QC</li>
+        </ul>
+      </div>
+      <div class="eng">
+        <div class="n">02</div>
+        <h3>Ongoing sourcing desk</h3>
+        <p>We act as your China office. Monthly retainer, order-based success fee.</p>
+        <ul>
+          <li>Dedicated agent, shared tracker</li>
+          <li>Supplier development and price benchmarking</li>
+          <li>QC, consolidation, documentation</li>
+        </ul>
+      </div>
+      <div class="eng">
+        <div class="n">03</div>
+        <h3>Software + operations</h3>
+        <p>For retail and showroom networks: deploy the console, train the floor, review weekly.</p>
+        <ul>
+          <li>Pilot on 1–3 stores, 8 weeks</li>
+          <li>Conversation capture, coaching, performance review</li>
+          <li>Scale only after the numbers move</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="help">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <h2>What I'd actually like from you</h2>
+      <p>Four concrete things. Any one of them is worth more than a compliment.</p>
+    </div>
+    <div class="help">
+      <div><h4>1. Break it, then tell me</h4><p>Open two sites, use the workbench demo, and tell me the first thing that felt unclear or unconvincing. One sentence is enough.</p></div>
+      <div><h4>2. An introduction</h4><p>If you know a brand, retailer, designer or contractor who buys from China, an intro is the single most useful thing you can give me.</p></div>
+      <div><h4>3. Try SellerPilot for 4 weeks</h4><p>Free. You forward your export inbox, it extracts commitments and drafts follow-ups. I'll set it up with you on a call.</p></div>
+      <div><h4>4. Local requirements</h4><p>Tell me what your country actually requires — import docs, product certification, labelling, payment terms. It changes how we quote.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="feedback">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <h2>Feedback · 3 minutes</h2>
+      <p>No form server, no tracking. Your answers stay in this box until you send them.</p>
+    </div>
+    <div class="fb">
+      <form id="fbform" onsubmit="return false">
+        <h3>Tell me what you think</h3>
+        <p class="sub">Fill what you can. The message assembles on the right.</p>
+        <div class="field">
+          <label for="fname">Name &amp; country</label>
+          <input id="fname" placeholder="e.g. Marco Bianchi, Italy" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="frole">What you do</label>
+          <select id="frole">
+            <option value="">Select…</option>
+            <option>Brand / retailer</option>
+            <option>Designer / architect</option>
+            <option>Importer / distributor</option>
+            <option>Contractor / project buyer</option>
+            <option>Software / AI</option>
+            <option>Investor</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>What would you actually use?</label>
+          <div class="checks">
+            <label><input type="checkbox" data-use="Sourcing / custom manufacturing">Sourcing</label>
+            <label><input type="checkbox" data-use="Showroom AI console">Showroom AI</label>
+            <label><input type="checkbox" data-use="SellerPilot (export copilot)">SellerPilot</label>
+            <label><input type="checkbox" data-use="Nothing yet / just looking">Just looking</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fprice">What would you expect to pay?</label>
+          <select id="fprice">
+            <option value="">Select…</option>
+            <option>Per project, fixed fee</option>
+            <option>% of order value</option>
+            <option>Monthly retainer</option>
+            <option>Software subscription</option>
+            <option>No idea — tell me</option>
+            <option>Not a buyer</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fnote">The one thing that's unclear or unconvincing</label>
+          <textarea id="fnote" placeholder="Be blunt. This is the most useful field on the page."></textarea>
+        </div>
+        <div class="field">
+          <label for="fmail">Email, if you're open to a 20-min call</label>
+          <input id="fmail" type="email" placeholder="you@company.com" autocomplete="email">
+        </div>
+      </form>
+      <div>
+        <h4 style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Your message</h4>
+        <div class="out" id="out"></div>
+        <div class="acts">
+          <button type="button" id="copybtn">Copy message</button>
+          <a class="alt" id="mailbtn" href="mailto:sinyu1998@gmail.com">Open in email</a>
+          <button type="button" class="alt" id="clearbtn">Clear</button>
+        </div>
+        <p class="hint" id="hint">Prefer WhatsApp or a call? Email me and we'll switch channel.</p>
+        <ol style="list-style:none;margin-top:18px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px">
+          <li style="margin-bottom:7px"><b style="color:var(--ink)">1.</b> Copy the message, or open it in your mail app.</li>
+          <li style="margin-bottom:7px"><b style="color:var(--ink)">2.</b> Send it. No account, no form database.</li>
+          <li><b style="color:var(--ink)">3.</b> I reply within 24 hours, usually the same day.</li>
+        </ol>
+        <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--line)">
+          <p style="font-size:13px;color:var(--muted);margin-bottom:10px">Know someone who buys from China? Send them this page.</p>
+          <div class="acts" style="margin-top:0">
+            <button type="button" id="sharebtn">Share this page</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">08</span>
+      <h2>Contact</h2>
+      <p>Direct line to the founder. No gatekeeping.</p>
+    </div>
+    <div class="contact">
+      <div>
+        <p style="font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700">Email</p>
+        <a class="big-mail" href="mailto:sinyu1998@gmail.com">sinyu1998@gmail.com</a>
+        <p style="font-size:14px;color:#3b4340;max-width:46ch">Tell me what you're trying to buy or build, and where you're stuck. I answer within a day, usually within a few hours (GMT+8).</p>
+        <div class="cta" style="margin-top:22px">
+          <a class="btn ghost" href="https://sinyu1998-eng.github.io/custom/" target="_blank" rel="noopener">Main site ↗</a>
+          <a class="btn ghost" href="#" onclick="window.print();return false">Save as PDF</a>
+        </div>
+      </div>
+      <div class="legal">
+        <b>Legal entity</b><br>
+        Hangzhou Qingxiu Technology Co., Ltd.<br>
+        杭州青袖科技有限公司<br>
+        Unified Social Credit Code: 91330110MAKRCGJ88C<br>
+        Registered in Hangzhou, Zhejiang, China<br><br>
+        <b>Operating brands</b><br>
+        WANWU · Marguerite &amp; Asbury · SellerPilot OS<br><br>
+        <span style="color:#8b8478">Invoices are issued by the Chinese entity. For EU/US suppliers we can quote FOB, CIF or DDP — tell me which you need.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Hangzhou Qingxiu Technology Co., Ltd. · Hangzhou, China</span>
+    <span><a href="guide.html" title="Internal">Internal notes</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var f=document.getElementById('fbform'), out=document.getElementById('out'),
+      mailbtn=document.getElementById('mailbtn'), hint=document.getElementById('hint');
+
+  function val(id){var el=document.getElementById(id);return el?el.value.trim():''}
+  function uses(){
+    return Array.prototype.map.call(document.querySelectorAll('[data-use]'),function(c){
+      return c.checked?c.getAttribute('data-use'):null;
+    }).filter(Boolean);
+  }
+  function build(){
+    var u=uses(), lines=[];
+    lines.push('FEEDBACK — WANWU / Qingxiu Technology');
+    lines.push('From: '+(val('fname')||'(not given)'));
+    if(val('frole')) lines.push('Role: '+val('frole'));
+    if(u.length) lines.push('Would use: '+u.join(', '));
+    if(val('fprice')) lines.push('Expected pricing: '+val('fprice'));
+    lines.push('');
+    lines.push('Unclear / unconvincing:');
+    lines.push(val('fnote')||'(nothing written)');
+    if(val('fmail')){
+      lines.push('');
+      lines.push('Open to a 20-min call: yes — '+val('fmail'));
+    }
+    return lines.join('\n');
+  }
+  function render(){
+    var t=build(), filled=val('fname')||val('fnote')||uses().length||val('fmail');
+    out.textContent = filled? t : '';
+    mailbtn.href='mailto:sinyu1998@gmail.com?subject='+encodeURIComponent('Feedback on WANWU site')+'&body='+encodeURIComponent(t);
+  }
+  f.addEventListener('input',render);
+  f.addEventListener('change',render);
+
+  document.getElementById('copybtn').addEventListener('click',function(){
+    var t=build(), btn=this;
+    var done=function(){btn.textContent='Copied ✓';hint.textContent='Pasted into an email or WhatsApp is perfect.';setTimeout(function(){btn.textContent='Copy message';},2200);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(done).catch(fallback);
+    } else fallback();
+    function fallback(){
+      var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');done();}catch(e){hint.textContent='Select the text above and copy manually.';}
+      document.body.removeChild(ta);
+    }
+  });
+
+  document.getElementById('clearbtn').addEventListener('click',function(){
+    f.reset();render();hint.textContent='Prefer WhatsApp or a call? Email me and we\'ll switch channel.';
+  });
+
+  document.getElementById('sharebtn').addEventListener('click',function(){
+    var url=location.href, title='WANWU — sourcing & AI operations from China', btn=this;
+    if(navigator.share){
+      navigator.share({title:title,text:'Live sites + honest status. Tell me what you think.',url:url}).catch(function(){});
+    }else if(navigator.clipboard){
+      navigator.clipboard.writeText(url).then(function(){btn.textContent='Link copied ✓';setTimeout(function(){btn.textContent='Share this page';},2000);});
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

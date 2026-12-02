@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>行动指南 · 公司主体 / 收汇 / 合规 / 找谁 — 万物法则</title>
+<meta name="description" content="给外国朋友分享项目前后，自己要先落地的六件事：主体、收汇、合规、合同、数据、找谁。含预算与 90 天时间表。">
+<style>
+:root{
+  --paper:#f7f5f0;--card:#fffdf9;--ink:#14181a;--muted:#5e6662;--line:#e3ded3;
+  --green:#0d5546;--green-soft:#e8f0ec;--copper:#a5642f;--red:#9b2f24;--red-soft:#f8ece9;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+  --serif:ui-serif,Georgia,"Songti SC",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.75;-webkit-font-smoothing:antialiased;font-size:15px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+a{color:var(--green)}
+::selection{background:var(--green);color:#fff}
+
+header.top{position:sticky;top:0;z-index:50;background:rgba(247,245,240,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:14px}
+.brand{font-weight:800;letter-spacing:.14em;font-size:13px;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:9px}
+.brand i{width:8px;height:8px;background:var(--copper);border-radius:2px;transform:rotate(45deg);display:block}
+.brand small{font-weight:500;letter-spacing:0;color:var(--muted);font-size:11px}
+nav.links{display:flex;gap:18px;font-size:12.5px;color:var(--muted);overflow-x:auto;scrollbar-width:none}
+nav.links::-webkit-scrollbar{display:none}
+nav.links a{color:var(--muted);text-decoration:none;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent}
+nav.links a:hover{color:var(--ink);border-color:var(--copper)}
+
+.hero{padding:56px 0 36px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--copper);font-weight:700}
+h1{font-size:clamp(26px,4.6vw,40px);line-height:1.25;margin:14px 0 14px;letter-spacing:-.01em}
+.lead{color:#3b4340;max-width:64ch}
+.warn{margin-top:20px;background:var(--red-soft);border:1px solid #e8d2cd;border-left:3px solid var(--red);border-radius:8px;padding:12px 16px;font-size:13px;color:#6b2a21}
+
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px}
+.sec-num{font-family:var(--serif);font-size:12px;color:var(--copper);letter-spacing:.1em;padding-top:3px}
+h2{font-size:clamp(20px,3vw,26px);letter-spacing:-.01em}
+.sec-head p{color:var(--muted);font-size:13px;margin-left:auto;max-width:32ch;text-align:right}
+h3{font-size:16px;margin:22px 0 10px}
+p{margin-bottom:12px}
+small.note{display:block;color:var(--muted);font-size:12px;margin-top:8px}
+
+.tldr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+.tldr div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.tldr h4{font-size:13px;color:var(--green);margin-bottom:6px;letter-spacing:.02em}
+.tldr p{font-size:13px;color:#3b4340;margin:0}
+
+table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 4px;background:var(--card)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f0ece2;font-size:11.5px;letter-spacing:.06em;color:#4b524e;font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td b{color:var(--ink)}
+.price{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.decision{display:grid;grid-template-columns:1fr;gap:10px}
+.dec{border:1px solid var(--line);border-radius:10px;padding:15px 17px;background:var(--card);display:grid;grid-template-columns:70px 1fr;gap:14px;align-items:start}
+.dec .k{font-size:11px;font-weight:800;letter-spacing:.08em;color:#fff;background:var(--green);border-radius:5px;text-align:center;padding:3px 0}
+.dec .k.no{background:#8c8578}
+.dec h4{font-size:14px;margin-bottom:3px}
+.dec p{font-size:13px;color:var(--muted);margin:0}
+
+ul.chk{list-style:none;font-size:13.5px}
+ul.chk li{position:relative;padding:8px 0 8px 24px;border-bottom:1px dashed var(--line);color:#3b4340}
+ul.chk li:last-child{border:0}
+ul.chk li:before{content:"";position:absolute;left:2px;top:15px;width:9px;height:9px;border:1.5px solid #b3ac9d;border-radius:2px}
+ul.chk li b{color:var(--ink)}
+ul.chk li em{font-style:normal;color:var(--red);font-weight:700;font-size:12px}
+
+.callout{background:var(--green-soft);border:1px solid #cfe0d9;border-radius:10px;padding:14px 17px;font-size:13px;color:#255a4c;margin:14px 0}
+.callout b{color:#0d5546}
+.danger{background:var(--red-soft);border-color:#e8d2cd;color:#6b2a21}
+.danger b{color:var(--red)}
+
+.who td:first-child{font-weight:700;white-space:nowrap}
+.tag{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:4px;background:#eee9df;color:#6f6759;font-weight:700;margin-left:6px}
+.tag.core{background:var(--green-soft);color:var(--green)}
+
+.timeline{position:relative;padding-left:22px;margin-top:8px}
+.timeline:before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.tl{position:relative;margin-bottom:16px}
+.tl:before{content:"";position:absolute;left:-20px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:2px solid var(--copper)}
+.tl h4{font-size:14px;margin-bottom:3px}
+.tl h4 span{color:var(--muted);font-weight:500;font-size:12px;margin-left:8px}
+.tl p{font-size:13px;color:var(--muted);margin:0}
+
+.copybox{position:relative;background:#fbf9f3;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:13px;white-space:pre-wrap;color:#3b4340;margin-bottom:10px;line-height:1.65}
+.copybox button{position:absolute;top:8px;right:8px;font-size:11px;padding:4px 10px;border-radius:999px;border:1px solid #c9c3b6;background:#fff;cursor:pointer;font-family:inherit;color:var(--ink)}
+.copybox button:hover{background:var(--green);color:#fff;border-color:var(--green)}
+
+footer{padding:30px 0 44px;font-size:12px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+@media(max-width:820px){
+  .tldr{grid-template-columns:1fr}
+  .sec-head p{display:none}
+  nav.links{display:none}
+  section{padding:34px 0}
+  body{font-size:14.5px}
+}
+@media print{header.top,nav.links,.copybox button{display:none}body{background:#fff}section{padding:20px 0;border:0}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><i></i>万物法则 <small>内部行动指南</small></a>
+    <nav class="links">
+      <a href="#tldr">结论</a>
+      <a href="#entity">主体</a>
+      <a href="#money">收汇</a>
+      <a href="#legal">合规</a>
+      <a href="#who">找谁</a>
+      <a href="#plan">90 天</a>
+      <a href="#msg">英文话术</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Internal · 不对外分享</div>
+    <h1>把项目递给外国朋友之前，你自己要先站住的六件事</h1>
+    <p class="lead">这页回答四个问题：<b>用哪个主体签</b>、<b>钱怎么收回来</b>、<b>哪些做法会踩线</b>、<b>每一类事该找谁</b>。放在一页里，按顺序做。</p>
+    <div class="warn">这不是法律意见，也不替代税务师。文中费用是 2026 年 12 月的公开市场区间，签约前请让对方出书面报价；法规以官方最新公布为准。</div>
+  </div>
+</div>
+
+<section id="tldr">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">00</span><h2>先看结论</h2><p>三件事，两周内能做完两件。</p></div>
+    <div class="tldr">
+      <div>
+        <h4>① 签约主体：先用中国公司</h4>
+        <p>杭州青袖已有营业执照。海外客户合同、发票、收款都用它，别用个人账户、别用朋友公司代收。香港公司等有稳定跨境流水再设。</p>
+      </div>
+      <div>
+        <h4>② 收款：走银行，不走人情</h4>
+        <p>货物贸易用对公外币账户 + 报关单；服务/佣金用服务贸易项下收汇。任何"对敲、地下钱庄、私人卡收美元"都是刑事红线。</p>
+      </div>
+      <div>
+        <h4>③ 合规：先做三份文件</h4>
+        <p>中英双语服务合同、隐私政策 + 门店录音告知书、OEM 商标授权书。这三份不到位，越大的客户越不敢签。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="entity">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2>要不要注册海外公司</h2><p>90% 的情况：暂时不要。</p></div>
+
+    <div class="decision">
+      <div class="dec">
+        <div class="k no">不必</div>
+        <div><h4>客户是海外品牌，但采购在中国、货从中国出</h4><p>中国主体直接签，收美元、报关出口、退税。加一个海外公司只会多一层审计、多一份税表，客户不会因此更信任你。</p></div>
+      </div>
+      <div class="dec">
+        <div class="k no">不必</div>
+        <div><h4>只是给对方做方案、做软件、做咨询</h4><p>跨境服务收入，中国主体开票收汇即可。技术出口合同金额较大时再做技术出口登记，不必为此设海外主体。</p></div>
+      </div>
+      <div class="dec">
+        <div class="k" style="background:var(--copper)">再议</div>
+        <div><h4>客户要求"必须和香港/新加坡公司签"，或要在当地雇人、开本地账户收平台款</h4><p>这时候海外主体是<b>准入条件</b>，不是优化项。香港优先（成本低、无本地董事要求、离岸豁免可申请）；新加坡适合要在东南亚落地团队的情况。</p></div>
+      </div>
+      <div class="dec">
+        <div class="k no">不要</div>
+        <div><h4>为了"显得国际化"、为了收 USDT、为了绕开外汇</h4><p>前两个是浪费钱，第三个是违法。理由不成立的时候，架构只会变成负担。</p></div>
+      </div>
+    </div>
+
+    <h3>三个选项的真实成本（2026 年 12 月）</h3>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>项目</th><th>香港私人有限公司</th><th>新加坡 Pte Ltd</th><th>美国 LLC（怀俄明/特拉华）</th></tr></thead>
+        <tbody>
+          <tr><td><b>政府规费</b></td><td class="price">HK$3,895（电子提交，含 1 年商业登记证）</td><td class="price">S$315（名称 S$15 + 注册 S$300）</td><td class="price">州费约 US$100–300</td></tr>
+          <tr><td><b>法定要求</b></td><td>1 名董事（无国籍限制）+ 香港公司秘书 + 本地注册地址</td><td><b>至少 1 名本地居民董事</b>（须由代理提供）+ 本地秘书 + 本地地址</td><td>注册代理 + 注册地址，无本地董事要求</td></tr>
+          <tr><td><b>首年总成本</b></td><td class="price">约 HK$12,000–19,000<br>（秘书/地址/开户协助另计）</td><td class="price">约 S$2,000–4,000<br>（含代理董事、秘书、地址）</td><td class="price">约 US$500–1,500</td></tr>
+          <tr><td><b>银行开户</b></td><td>难。传统银行要业务实质，通常先开数字银行/虚拟账户过渡</td><td>中。需 KYC，代理可协助预约</td><td>可远程（Mercury / Wise / Relay），但对中国税务居民有申报复杂度</td></tr>
+          <tr><td><b>税</b></td><td>利得税首 HK$200 万 8.25%，离岸利润可申请豁免（需证据链）</td><td>首 3 年部分免税，实际税负低；但有本地实质要求</td><td>穿透征税，中国税务居民仍需在中国申报</td></tr>
+          <tr><td><b>适合谁</b></td><td>跨境贸易、收外币、客户指定港资主体</td><td>要在东南亚设团队、拿当地资质</td><td>做美元 SaaS 收款、美国客户要求 W-9</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <small class="note">香港数字来源：公司注册处电子提交 HK$1,545 + 一年期商业登记证 HK$2,350（2026/27 年度，含 HK$150 征费）。新加坡：ACRA 名称 S$15 + 注册 S$300；本地董事服务市场价约 S$1,000–3,000/年。</small>
+
+    <div class="callout"><b>顺序建议：</b>先有 3–6 个月真实跨境流水 → 再设香港公司 → 再考虑新加坡。反过来做，你会先付一年的秘书费，然后发现没有流水可走。</div>
+  </div>
+</section>
+
+<section id="money">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>钱怎么收回来</h2><p>两条通道，别混用。</p></div>
+
+    <h3>通道 A：货物贸易（卖货、代采、OEM 订单）</h3>
+    <ul class="chk">
+      <li><b>对公外币账户</b>收汇，凭合同、发票、装箱单、报关单核销。客户付定金、尾款都走这里。</li>
+      <li>出口方式按实际选：<b>0110 一般贸易</b>（有票、可退税）、<b>1039 市场采购</b>（小商品、无票）、<b>9710/9810</b>（跨境电商 B2B / 海外仓）。</li>
+      <li>退税要三单一致：报关单、发票、收汇。单证不齐的订单，别承诺客户"能退税所以便宜"。</li>
+      <li><em>红线：</em>用个人卡收货款、用第三方公司代收、拆单规避额度 —— 都可能被认定虚构贸易背景。</li>
+    </ul>
+
+    <h3>通道 B：服务贸易（佣金、咨询、软件订阅）</h3>
+    <ul class="chk">
+      <li>凭<b>服务合同 + 发票</b>在银行办理收汇。单笔等值 5 万美元以上通常需办理税务备案，具体以银行要求为准。</li>
+      <li>佣金比例写进合同（常见 3%–8%，按品类），别只在微信里口头约定——员工离职、客户换人时这笔钱就没了。</li>
+      <li>跨境服务可能适用增值税零税率或免税，但<b>需要备案</b>，不是自动享受。让税务师做一次测算再报价。</li>
+      <li><em>红线：</em>把货款伪装成"咨询费"收进来，或把佣金留在境外不申报 —— 前者是骗汇，后者是偷税。</li>
+    </ul>
+
+    <div class="callout danger"><b>只记住一句：</b>所有钱进公司账户，所有合同留书面，所有承诺写进邮件。做不到这三条，前面所有方案都是空的。</div>
+  </div>
+</section>
+
+<section id="legal">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><h2>合规清单</h2><p>按"客户会问"的顺序排，不是按法律条文。</p></div>
+
+    <h3>① 合同与主体资格</h3>
+    <ul class="chk">
+      <li>中英双语<b>服务合同 / 采购合同</b>，管辖地、验收标准、违约、知识产权归属写清楚。</li>
+      <li>OEM 订单必须有<b>商标授权书</b>：客户授权你使用其商标生产，否则工厂和你都可能被查。</li>
+      <li>佣金类合作单独签<b>居间/代理协议</b>，写明排他期、客户归属、离职后佣金处理。</li>
+    </ul>
+
+    <h3>② 数据与隐私（这块最容易翻车）</h3>
+    <ul class="chk">
+      <li>门店<b>录音/录像</b>：中国《个人信息保护法》要求告知并取得<b>单独同意</b>；店内要张贴告知牌，员工要单独签知情同意。</li>
+      <li><b>AI 眼镜</b>拍摄：进店即拍在很多国家属高风险。默认规则——只在客户口头同意后开启，店内明示，不做人脸识别。</li>
+      <li>客户数据出境（欧洲客户 → 中国系统）：GDPR 要求合法传输机制（SCC），中国侧可能触发数据出境合规路径。<b>先做数据地图</b>：收什么、存哪、给谁。</li>
+      <li>网站必须有<b>隐私政策 + Cookie 提示</b>，留资表单要写明用途和保存期限。</li>
+    </ul>
+
+    <h3>③ 产品与出口</h3>
+    <ul class="chk">
+      <li>目的国认证：欧盟 <b>CE</b>、英国 <b>UKCA</b>、美国 <b>UL/CPSC</b>、中东 <b>SASO</b>。家具类重点看甲醛（CARB/E1）、阻燃、结构安全。</li>
+      <li>出口木制品看<b>熏蒸/ISPM 15</b>；含濒危木材看 CITES。</li>
+      <li>货运险 + 产品责任险。一张 50 万美元责任险的保单，比任何话术都能让海外客户安心。</li>
+    </ul>
+
+    <h3>④ 宣传与 AI 输出</h3>
+    <ul class="chk">
+      <li>中国《广告法》禁用"最、第一、国家级"等绝对化用语；对外英文页面同样避免 "best / No.1 / guaranteed"。</li>
+      <li>AI 生成的报价、方案要有人复核。对客户承诺的数字（交期、产能、认证）必须能落到书面。</li>
+      <li>不用客户 logo、案例、数据做宣传，除非拿到<b>书面授权</b>。</li>
+    </ul>
+
+    <h3>⑤ 知识产权（自己的）</h3>
+    <ul class="chk">
+      <li>商标：中国第 <b>9 / 35 / 42</b> 类先注册（软件、销售服务、技术服务），再考虑欧盟 EUIPO、美国 USPTO、马德里。</li>
+      <li>软件著作权登记：SellerPilot 的代码、UI 做登记，融资和维权都用得上。</li>
+      <li>域名用公司名义注册并实名，别放在个人名下——离职、纠纷时域名拿不回来。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="who">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2>每一类事该找谁</h2><p>先问对问题，再谈价格。</p></div>
+    <div class="tblwrap">
+      <table class="who">
+        <thead><tr><th>角色</th><th>解决什么</th><th>去哪找</th><th>预算（人民币）</th><th>第一次问什么</th></tr></thead>
+        <tbody>
+          <tr><td>涉外律师<span class="tag core">先找</span></td><td>跨境合同、佣金协议、IP 归属、海外主体架构</td><td>已有黄律师；补充一名懂 EU/US 合同的</td><td class="price">审合同 5,000–20,000 / 份</td><td>"这份合同在对方国家能不能执行？争议在哪打？"</td></tr>
+          <tr><td>税务师 / 会计师<span class="tag core">先找</span></td><td>跨境服务零税率备案、佣金税务处理、香港公司审计</td><td>本地所 + 香港持牌 CPA</td><td class="price">年度 8,000–30,000</td><td>"我这笔佣金按什么税目交？有没有备案能省？"</td></tr>
+          <tr><td>注册代理<span class="tag">要用再找</span></td><td>香港/新加坡公司注册、秘书、地址、开户预约</td><td>持牌 TCSP（港）/ CSP（新），查牌照号</td><td class="price">首年 8,000–20,000</td><td>"牌照号多少？秘书和地址续费多少？开户失败退不退？"</td></tr>
+          <tr><td>报关行 / 货代<span class="tag core">长期</span></td><td>报关、退税单证、海运/空运、DDP 落地</td><td>宁波/上海口岸，找做过同类品名的</td><td class="price">按票 300–800 + 运费</td><td>"我这个品名 HS 编码怎么归？退税率多少？"</td></tr>
+          <tr><td>银行 / 支付机构</td><td>外币账户、NRA/FT 账户、平台收款</td><td>中行/招行跨境金融部；Airwallex、PingPong、Wise</td><td class="price">开户 0–2,000；费率 0.3%–1%</td><td>"服务贸易收汇要哪些材料？单笔上限多少？"</td></tr>
+          <tr><td>检测认证</td><td>CE / UKCA / UL / SASO、甲醛与阻燃测试</td><td>SGS、TÜV、Intertek、BV</td><td class="price">单项 8,000–40,000</td><td>"这个产品进德国，最少要哪几份报告？"</td></tr>
+          <tr><td>数据合规顾问<span class="tag">有客户再找</span></td><td>PIPL / GDPR、门店录音告知、数据出境</td><td>律所数据合规团队</td><td class="price">首次体检 10,000–50,000</td><td>"我录店内对话，需要哪些同意文件？"</td></tr>
+          <tr><td>保险经纪</td><td>货运险、产品责任险、雇主责任险</td><td>明亚、大童等经纪</td><td class="price">按货值 0.1%–0.5%</td><td>"出口美国的家具，责任险最低保额多少够用？"</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">找人的顺序：<b>律师 → 税务师 → 报关行 → 银行</b>。前两个决定你能不能签，后两个决定你能不能收到钱。</div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">05</span><h2>90 天时间表</h2><p>并行推进，不要串行等。</p></div>
+    <div class="timeline">
+      <div class="tl"><h4>第 1–2 周 <span>先把通道打开</span></h4><p>确认中国主体资料齐全（执照、公章、开户许可）；开/激活外币账户；注册 Airwallex 或 PingPong 作备用通道；把 3 份核心合同发给律师。</p></div>
+      <div class="tl"><h4>第 3–4 周 <span>把"能收钱"变成"能合规收钱"</span></h4><p>办进出口权（海关备案、电子口岸、外汇名录登记，若尚未办）；和税务师确认服务贸易收汇的备案路径；定佣金比例与合同模板。</p></div>
+      <div class="tl"><h4>第 5–6 周 <span>对外门面</span></h4><p>英文站 + 隐私政策 + Cookie 提示上线；商标提交 9/35/42 类；域名迁到公司名下并实名；准备一页纸英文 company profile 与报价口径。</p></div>
+      <div class="tl"><h4>第 7–8 周 <span>客户侧合规</span></h4><p>门店录音/录像告知书 + 员工知情同意模板；AI 眼镜使用规范（何时开、谁同意、存多久）；数据处理协议（DPA）英文版。</p></div>
+      <div class="tl"><h4>第 9–10 周 <span>产品与保险</span></h4><p>主推品类的 CE/UKCA 报告清单确认；产品责任险询价；SGS/TÜV 建立联系人。</p></div>
+      <div class="tl"><h4>第 11–12 周 <span>复盘与升级</span></h4><p>看三个月流水：稳定超过等值 30 万美元/季，再启动香港公司；否则继续用中国主体，把钱花在样品和获客上。</p></div>
+    </div>
+
+    <h3>首年预算（保守估计）</h3>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>项目</th><th>金额（人民币）</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>律师（3 份合同 + 1 次架构咨询）</td><td class="price">15,000–40,000</td><td>中英双语，含修改两轮</td></tr>
+          <tr><td>税务师（年度 + 跨境备案）</td><td class="price">10,000–25,000</td><td>含一次零税率备案</td></tr>
+          <tr><td>商标（中国 3 类）</td><td class="price">1,500–3,000</td><td>官费 300/类 + 代理费</td></tr>
+          <tr><td>检测认证（1–2 个主推品类）</td><td class="price">20,000–60,000</td><td>按目的国要求浮动</td></tr>
+          <tr><td>产品责任险</td><td class="price">5,000–15,000</td><td>保额 50 万美元起</td></tr>
+          <tr><td>香港公司（第 11 周后才启动）</td><td class="price">12,000–20,000</td><td>首年，含秘书与地址</td></tr>
+          <tr><td><b>合计（不含香港）</b></td><td class="price"><b>约 5–14 万</b></td><td>可分季度投入，不必一次付清</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="msg">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">06</span><h2>发给外国朋友的三条英文消息</h2><p>点右上角复制，改一行就能发。</p></div>
+
+    <h3>① 第一次发（WhatsApp / LinkedIn / Email）</h3>
+    <div class="copybox" data-copy>Hi [Name] — I've put everything about our China operation on one page: what we do, the live sites, and an honest status update. No deck, no signup.
+
+https://sinyu1998-eng.github.io/intl/
+
+If you have three minutes, the feedback box at the bottom goes straight to me. And if any of it is unclear, tell me — that's more useful than a compliment.<button type="button">复制</button></div>
+
+    <h3>② 对方是做品牌 / 零售的</h3>
+    <div class="copybox" data-copy>Hi [Name] — two things you might find relevant.
+
+1) We source and customise furniture and home products from Chinese factories, buyer-side: factory vetting, sampling, QC, export docs. You get the factory name and the cost breakdown, not a black box.
+
+2) For retail networks we deploy an AI console: in-store conversation capture, coaching, and one dashboard across channels, contracts, CRM and finance. We're running a pilot with a German premium kitchen brand's China operation.
+
+Worth 20 minutes? I can show you the working demo, not slides.
+
+https://sinyu1998-eng.github.io/intl/<button type="button">复制</button></div>
+
+    <h3>③ 请对方介绍客户</h3>
+    <div class="copybox" data-copy>Hi [Name] — a small ask.
+
+If you know a brand, retailer or contractor who buys from China and keeps running into the same problems (samples that don't match the spec, QC reports written by the factory, promises that vanish), I'd be grateful for an introduction.
+
+I'll treat them well and I'll tell them exactly what we charge. Here's the one-pager so you can see what you'd be introducing:
+
+https://sinyu1998-eng.github.io/intl/<button type="button">复制</button></div>
+
+    <small class="note">域名替换提示：正式域名上线后，把上面的 github.io 链接换成正式域名，再做一次分享。</small>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>万物法则 · 杭州青袖科技有限公司 · 内部使用</span>
+    <span><a href="index.html">← 返回英文分享页</a></span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(box){
+  var btn=box.querySelector('button');
+  if(!btn) return;
+  btn.addEventListener('click',function(){
+    var text=box.textContent.replace(/复制|已复制/,'').trim();
+    var done=function(){btn.textContent='已复制';setTimeout(function(){btn.textContent='复制';},1800);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(fb);
+    }else fb();
+    function fb(){
+      var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');done();}catch(e){btn.textContent='请手动选择';}
+      document.body.removeChild(ta);
+    }
+  });
+});
+</script>
+</body>
+</html>
