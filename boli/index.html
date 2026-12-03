@@ -124,6 +124,31 @@ footer b{color:#c6d2e4}
 .demos a:hover{opacity:.88}
 @media(max-width:760px){.cgrid{grid-template-columns:1fr}.cgrid .qr img{width:120px;height:120px}}
 
+/* 客户经营系统闭环条 */
+.oscall{background:#fff;border-bottom:1px solid var(--line)}
+.oscall .wrap{padding-top:30px;padding-bottom:30px}
+.osc-hd{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.osc-hd h2{font-size:20px;color:var(--navy);font-weight:800}
+.osc-hd .go{font-size:13px;color:var(--blue);font-weight:700}
+.osc-hd .go:hover{text-decoration:underline}
+.osc-sub{font-size:13px;color:var(--muted);margin-bottom:16px;max-width:820px}
+.osc-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.osc-3 .blk{border-radius:10px;padding:11px 14px;color:#fff;font-size:12.5px}
+.osc-3 .blk b{display:block;font-size:14px;margin-bottom:2px}
+.osc-3 .a{background:linear-gradient(135deg,#2f6fb0,#244f83)}
+.osc-3 .b{background:linear-gradient(135deg,#b8862f,#8a6320)}
+.osc-3 .c{background:linear-gradient(135deg,#2e8b6e,#1f6a52)}
+.osc-links{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.osc-links a{display:flex;flex-direction:column;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 13px;transition:.15s;border-top:3px solid var(--blue)}
+.osc-links a.p{border-top-color:var(--gold)}
+.osc-links a.m{border-top-color:var(--green)}
+.osc-links a:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(28,43,58,.1)}
+.osc-links a b{font-size:13px;color:var(--navy)}
+.osc-links a span{font-size:11px;color:var(--muted);line-height:1.5}
+.osc-links a em{font-style:normal;font-size:10px;color:var(--gold);font-family:monospace;font-weight:700}
+@media(max-width:860px){.osc-3{grid-template-columns:1fr}.osc-links{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.osc-links{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -141,6 +166,7 @@ footer b{color:#c6d2e4}
       <a href="#trust">顾客决策机制</a>
       <a href="#why">为什么是我们</a>
       <a href="#cta">开始试点</a>
+      <a href="https://sinyu1998-eng.github.io/boli/os/" target="_blank" rel="noopener" style="color:var(--gold2);font-weight:700">客户经营系统 ↗</a>
     </div>
   </div>
 </nav>
@@ -158,6 +184,32 @@ footer b{color:#c6d2e4}
     </div>
   </div>
 </header>
+
+<!-- 客户经营系统闭环条 -->
+<div class="oscall">
+  <div class="wrap">
+    <div class="osc-hd">
+      <h2>把「获得 · 说服 · 管理客户」做成一条跑得通的闭环</h2>
+      <a class="go" href="https://sinyu1998-eng.github.io/boli/os/" target="_blank" rel="noopener">进入客户经营系统总台 →</a>
+    </div>
+    <p class="osc-sub">针对柏丽当前最痛的三件事，我们把品牌主页之外的整套流程和系统补齐：从门店与案例获客、线上预约与需求采集，到门店接待实时生成方案、接待后交付方案、持续跟进，最后统一沉淀到云帆客户管理台。点任一环节直接进入对应系统。</p>
+    <div class="osc-3">
+      <div class="blk a"><b>① 获得客户</b>品牌主页 → 门店与案例 → 预约到店 → 线上需求采集</div>
+      <div class="blk b"><b>② 说服客户</b>门店接待实时方案 → 方案交付 → Follow-up 跟进</div>
+      <div class="blk c"><b>③ 管理客户</b>客户档案/漏斗 → 云帆统一经营总台</div>
+    </div>
+    <div class="osc-links">
+      <a href="https://sinyu1998-eng.github.io/boli/os/stores.html" target="_blank" rel="noopener"><em>01</em><b>门店 · 案例</b><span>线下门店实景与真实案例库</span></a>
+      <a href="https://sinyu1998-eng.github.io/boli/os/booking.html" target="_blank" rel="noopener"><em>02</em><b>预约到店</b><span>提交即自动生成客户线索</span></a>
+      <a href="https://sinyu1998-eng.github.io/boli/os/survey.html" target="_blank" rel="noopener"><em>03</em><b>线上需求采集</b><span>真实 34 项大家居调研表</span></a>
+      <a class="p" href="https://sinyu1998-eng.github.io/boli/os/handle.html" target="_blank" rel="noopener"><em>04</em><b>门店接待 · 实时方案</b><span>边聊边生成方案与需求表（核心）</span></a>
+      <a class="p" href="https://sinyu1998-eng.github.io/boli/os/proposal.html" target="_blank" rel="noopener"><em>05</em><b>方案交付</b><span>接待后一页方案 + 需求记录表</span></a>
+      <a class="p" href="https://sinyu1998-eng.github.io/boli/os/followup.html" target="_blank" rel="noopener"><em>06</em><b>Follow-up</b><span>跟进节奏、话术与 SLA 提醒</span></a>
+      <a class="m" href="https://sinyu1998-eng.github.io/boli/os/crm.html" target="_blank" rel="noopener"><em>07</em><b>客户管理</b><span>客户漏斗与 360 画像</span></a>
+      <a class="m" href="https://sinyu1998-eng.github.io/boli/os/" target="_blank" rel="noopener"><em>08</em><b>云帆经营总台</b><span>进度、转化、预警集中管理</span></a>
+    </div>
+  </div>
+</div>
 
 <!-- 现状诊断 -->
 <section id="pain">
@@ -525,7 +577,8 @@ footer b{color:#c6d2e4}
       </div>
       <div class="cblank"><b>一处留白：</b>企查查页面的联系电话需会员解锁、截图未包含，因此这里不填任何号码，也不做猜测。门店直线 / 顾问手机号与一个对客业务邮箱，请发我后统一补进所有页面。</div>
       <div class="demos">
-        <a class="core" href="https://sinyu1998-eng.github.io/boli/plan/">整体方案总览</a>
+        <a class="core" href="https://sinyu1998-eng.github.io/boli/os/">客户经营系统（获客·说服·管理）</a>
+        <a href="https://sinyu1998-eng.github.io/boli/plan/">整体方案总览</a>
         <a href="https://sinyu1998-eng.github.io/boli/plan/live.html">实时方案台</a>
         <a href="https://sinyu1998-eng.github.io/boli/plan/daily.html">接待日报与复盘</a>
         <a href="https://sinyu1998-eng.github.io/boli/plan/cockpit.html">经营参谋 · 订单预警</a>
