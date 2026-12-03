@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marguerite &amp; Asbury — 一句话，一整套，已在购物车</title>
+<meta name="description" content="Marguerite & Asbury：融合东方意涵与西方自然的时尚生活方式品牌。告诉 AI 导购 Carol 你要去哪、预算多少，一句话生成一整套搭配并放进购物车。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Marguerite & Asbury — 一句话，一整套，已在购物车">
+<meta property="og:description" content="告诉 AI 导购 Carol 场合与预算，一句话生成整套搭配并自动放进购物车。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161616'/%3E%3Ctext x='32' y='45' font-size='30' font-family='Georgia,serif' fill='%23e9e4d8' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Jost";src:url(assets/jost.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Gilda Display";src:url(assets/gilda.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{
+  --ink:#161616;--ink2:#4a4a48;--ink3:#8a8780;
+  --paper:#fff;--band:#f2efe7;--sand:#e9e4d8;--line:#e4e0d6;
+  --sage:#6f7f63;--accent:#e8857f;--blue:#2f55d4;--blue2:#2445b3;
+  --ok:#2f7d4f;--wrap:1280px;
+  --sans:"Jost","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --serif:"Gilda Display","Songti SC","Noto Serif SC",Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+
+/* 公告 + 头 */
+.announce{background:#111;color:#f3f3f1;text-align:center;font-size:12.5px;padding:7px 12px;letter-spacing:.03em}
+.announce b{color:#e8857f}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;max-width:1600px;margin:0 auto;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.back{font-size:13px;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;white-space:nowrap}
+.back:hover{border-color:var(--sage);color:var(--sage)}
+.logo{font-family:var(--serif);font-size:26px;letter-spacing:.02em;white-space:nowrap;text-align:center;flex:1}
+.head-tools{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.cur-select{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:#fff;font-size:13px}
+.cart-btn{position:relative;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:8px;padding:8px 15px;font-size:13px;font-weight:600}
+.cart-btn .n{position:absolute;top:-8px;right:-8px;background:var(--accent);color:#fff;border-radius:999px;min-width:20px;height:20px;line-height:20px;text-align:center;font-size:11px;padding:0 5px}
+
+/* 导航带 */
+nav.band{background:var(--band);border-bottom:1px solid var(--line)}
+nav.band .wrap{display:flex;gap:20px;overflow-x:auto;padding:12px 24px;scrollbar-width:none}
+nav.band::-webkit-scrollbar{display:none}
+nav.band button{background:none;border:0;font-size:13.5px;color:var(--ink2);white-space:nowrap;padding:2px 0;border-bottom:2px solid transparent}
+nav.band button.on{color:var(--ink);font-weight:600;border-bottom-color:var(--sage)}
+
+/* Hero */
+.hero{position:relative;background:var(--band);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:0;align-items:stretch;min-height:400px}
+.hero .txt{padding:64px 40px 64px 0;display:flex;flex-direction:column;justify-content:center}
+.hero .kicker{font-size:12px;letter-spacing:.3em;color:var(--sage);font-weight:600;text-transform:uppercase}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1.15;margin:16px 0 18px}
+.hero p{color:var(--ink2);font-size:16px;max-width:460px}
+.hero .cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:8px;padding:12px 22px;font-size:14px;font-weight:600}
+.btn-primary:hover{background:#000}
+.btn-ghost{background:transparent;border:1px solid var(--ink3);border-radius:8px;padding:12px 22px;font-size:14px}
+.btn-ghost:hover{border-color:var(--ink)}
+.hero .pic{position:relative;background:#ddd6c7;min-height:340px}
+.hero .pic img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.hero .tip{position:absolute;left:24px;bottom:24px;background:rgba(255,255,255,.94);border-radius:12px;padding:12px 16px;font-size:13px;box-shadow:0 8px 30px rgba(0,0,0,.12);max-width:300px}
+.hero .tip b{color:var(--blue)}
+
+/* 智能导购条 */
+.stylist-strip{background:linear-gradient(100deg,#0e5e4a,#6f7f63);color:#fff}
+.stylist-strip .wrap{display:flex;align-items:center;gap:20px;padding:22px 24px;flex-wrap:wrap}
+.stylist-strip .dot{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:20px;flex-shrink:0}
+.stylist-strip .st{flex:1;min-width:220px}
+.stylist-strip h3{margin:0 0 3px;font-size:16px;font-weight:600}
+.stylist-strip p{margin:0;font-size:13px;opacity:.85}
+.ex-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ex-chips button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:5px 13px;font-size:12px}
+.ex-chips button:hover{background:rgba(255,255,255,.28)}
+
+/* 商品区 */
+section.catalog{padding:48px 0 80px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:8px}
+.sec-head h2{font-family:var(--serif);font-size:28px;font-weight:400;margin:0}
+.sec-head span{font-size:13px;color:var(--ink3)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}
+.card:hover{box-shadow:0 10px 28px rgba(0,0,0,.08);transform:translateY(-2px)}
+.card .ph{position:relative;aspect-ratio:1/1;background:var(--band);overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .badge{position:absolute;top:10px;left:10px;background:#fff;color:var(--sage);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 9px}
+.card .body{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1}
+.card .cat{font-size:11px;color:var(--ink3);letter-spacing:.05em;text-transform:uppercase}
+.card .nm{font-size:14px;font-weight:600;margin:4px 0 2px;line-height:1.35}
+.card .ds{font-size:12px;color:var(--ink3);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
+.card .row{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card .price{font-size:15px;font-weight:700}
+.card .add{border:1px solid var(--ink);background:#fff;border-radius:8px;padding:6px 11px;font-size:12px;white-space:nowrap}
+.card .add:hover{background:var(--ink);color:#fff}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink3);padding:60px 0}
+
+footer.site{border-top:1px solid var(--line);padding:36px 0 60px;text-align:center;color:var(--ink3);font-size:12.5px}
+footer.site b{color:var(--ink2)}
+
+/* Carol */
+.fab{position:fixed;right:22px;bottom:22px;z-index:40;width:60px;height:60px;border-radius:50%;background:var(--ink);color:#fff;border:0;box-shadow:0 10px 30px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center}
+.fab svg{width:26px;height:26px}
+.fab .dot{position:absolute;top:2px;right:2px;width:14px;height:14px;background:var(--accent);border:2px solid #fff;border-radius:50%}
+.carol{position:fixed;right:22px;bottom:22px;z-index:50;width:380px;max-width:calc(100vw - 32px);height:560px;max-height:calc(100vh - 44px);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.24);display:none;flex-direction:column;overflow:hidden}
+.carol.on{display:flex}
+.carol header{background:var(--ink);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.carol header .av{width:38px;height:38px;border-radius:50%;background:var(--sage);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:16px;flex-shrink:0}
+.carol header .who{flex:1;min-width:0}
+.carol header .who b{font-size:14px;font-weight:600;display:block}
+.carol header .who small{font-size:11px;opacity:.7;display:block}
+.carol header button{background:transparent;border:0;color:#fff;font-size:20px;line-height:1;padding:4px 8px;opacity:.8}
+.carol header button:hover{opacity:1}
+.log{flex:1;overflow-y:auto;padding:16px;background:#faf8f3;display:flex;flex-direction:column;gap:10px}
+.bub{max-width:88%;padding:10px 13px;border-radius:12px;font-size:13.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.bub.ai{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:3px}
+.bub.me{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:3px}
+.bub.sys{align-self:center;background:transparent;color:var(--ink3);font-size:11.5px;text-align:center;padding:2px}
+.bub b{color:var(--sage)}
+.bub.me b{color:#ffd}
+.look{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;align-self:stretch}
+.look .lt{background:var(--band);padding:9px 12px;display:flex;justify-content:space-between;font-size:12.5px;font-weight:600}
+.look .lt span:last-child{color:var(--sage)}
+.look .items{padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.look .it{display:flex;align-items:center;gap:9px;font-size:12.5px}
+.look .it img{width:38px;height:38px;border-radius:6px;object-fit:cover;background:var(--band);flex-shrink:0}
+.look .it .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.look .it .pr{color:var(--ink2);font-weight:600;white-space:nowrap}
+.look .acts{display:flex;gap:8px;padding:0 10px 10px}
+.look .acts button{flex:1;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px;font-size:12.5px}
+.look .acts button.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.typing{color:var(--ink3);font-style:italic}
+.sug{padding:8px 12px;display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid var(--line);background:#fff}
+.sug button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:11.5px;color:var(--ink2)}
+.sug button:hover{border-color:var(--sage)}
+.cform{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:#fff}
+.cform input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13.5px;outline:none}
+.cform input:focus{border-color:var(--sage)}
+.cform button{border:0;background:var(--ink);color:#fff;border-radius:8px;padding:0 16px;font-size:13.5px;font-weight:600}
+.cform button:disabled{opacity:.5}
+
+/* 购物车 */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:60;display:none}
+.scrim.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:400px;max-width:100vw;background:#fff;z-index:70;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.16)}
+.drawer.on{transform:translateX(0)}
+.drawer header{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.drawer header h3{margin:0;font-family:var(--serif);font-size:20px;font-weight:400}
+.drawer header button{background:none;border:0;font-size:22px;color:var(--ink3)}
+.drawer .list{flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:14px}
+.ci{display:flex;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.ci img{width:70px;height:70px;border-radius:8px;object-fit:cover;background:var(--band);flex-shrink:0}
+.ci .info{flex:1;min-width:0}
+.ci .info .nm{font-size:13.5px;font-weight:600}
+.ci .info .meta{font-size:11.5px;color:var(--ink3);margin:2px 0}
+.ci .info .qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+.ci .info .qty button{width:24px;height:24px;border:1px solid var(--line);background:#fff;border-radius:6px;line-height:1}
+.ci .info .qty span{font-size:13px;min-width:18px;text-align:center}
+.ci .info .qty .rm{margin-left:auto;border:0;color:var(--accent);font-size:11.5px;background:none;width:auto}
+.ci .pr{font-size:14px;font-weight:700;white-space:nowrap}
+.drawer .foot{padding:18px 20px;border-top:1px solid var(--line)}
+.drawer .foot .line{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.drawer .foot .line.big{font-size:18px;font-weight:700;margin:10px 0}
+.drawer .foot .note{font-size:11.5px;color:var(--ink3);margin-bottom:12px}
+.drawer .foot .go{width:100%;background:var(--ink);color:#fff;border:0;border-radius:9px;padding:13px;font-size:14px;font-weight:600}
+.drawer .foot .go:hover{background:#000}
+.empty-cart{text-align:center;color:var(--ink3);padding:60px 0;font-size:14px}
+
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:90;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero .txt{padding:40px 0 28px}
+  .hero .pic{min-height:240px}
+  .grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:600px){
+  header.top{padding:12px 16px}
+  .logo{font-size:20px;order:-1;flex-basis:100%}
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .card .ds{display:none}
+  .hero h1{font-size:30px}
+  .hero .tip{left:14px;bottom:14px;right:14px;max-width:none}
+  .stylist-strip .wrap{padding:18px 16px}
+  .carol{right:0;bottom:0;width:100%;max-width:100vw;height:100vh;max-height:100vh;border-radius:0}
+  .fab{right:16px;bottom:16px}
+}
+</style>
+</head>
+<body>
+
+<div class="announce">Marguerite &amp; Asbury · 融合东方意涵与西方自然 &nbsp;|&nbsp; 本页为 <b>AI 智能购物车演示</b>：一句话生成整套搭配，纯前端运行、无需登录</div>
+
+<header class="top">
+  <a class="back" href="https://sinyu1998-eng.github.io/all/">← 返回项目总台</a>
+  <div class="logo">Marguerite &amp; Asbury</div>
+  <div class="head-tools">
+    <select class="cur-select" id="cur" aria-label="币种">
+      <option value="USD">$ USD</option>
+      <option value="EUR">€ EUR</option>
+      <option value="CNY">¥ CNY</option>
+      <option value="JPY">¥ JPY</option>
+      <option value="INR">₹ INR</option>
+    </select>
+    <button class="cart-btn" id="cartBtn">购物车 <span class="n" id="cartN">0</span></button>
+  </div>
+</header>
+
+<nav class="band"><div class="wrap" id="nav"></div></nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="txt">
+      <div class="kicker">One sentence · A whole look · Already in your cart</div>
+      <h1>说一句话，<br>整套搭配已在购物车</h1>
+      <p>告诉 AI 导购 Carol 你要去哪里、什么场合、预算多少。她会从 49 件商品里挑出一整套协调的搭配，直接放进购物车。</p>
+      <div class="cta">
+        <button class="btn-primary" data-open-carol>和 Carol 说一句</button>
+        <button class="btn-ghost" data-scroll>先逛逛商品</button>
+      </div>
+    </div>
+    <div class="pic">
+      <img src="img/hero.jpg" alt="Marguerite & Asbury">
+      <div class="tip">试试对 Carol 说：<b>「下周去三亚海边度周末，预算 200 美元，帮我搭一套」</b></div>
+    </div>
+  </div>
+</section>
+
+<div class="stylist-strip">
+  <div class="wrap">
+    <div class="dot">CA</div>
+    <div class="st">
+      <h3>Carol · AI 智能导购</h3>
+      <p>不用翻页挑单品，一句话生成整套搭配并自动加购。点任一示例即可体验。</p>
+      <div class="ex-chips" id="exChips"></div>
+    </div>
+  </div>
+</div>
+
+<section class="catalog" id="catalog">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="catTitle">全部商品</h2>
+      <span id="catCount"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<footer class="site">
+  <p><b>Marguerite &amp; Asbury</b> · Fashion &amp; Lifestyle · 49 件商品 · 5 种币种</p>
+  <p style="margin-top:6px">演示版：搭配与购物车在浏览器本地运行，不产生真实订单或支付。所属项目 <a href="../index.html" style="color:var(--sage)">WorkBuddy 项目总台</a></p>
+</footer>
+
+<button class="fab" id="fab" aria-label="打开 AI 导购 Carol">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/></svg>
+  <span class="dot"></span>
+</button>
+
+<div class="carol" id="carol" role="dialog" aria-label="AI 导购 Carol">
+  <header>
+    <div class="av">CA</div>
+    <div class="who"><b>Carol · AI 导购</b><small>Marguerite &amp; Asbury Stylist</small></div>
+    <button data-new title="新对话">⟳</button>
+    <button data-close title="关闭">×</button>
+  </header>
+  <div class="log" id="log"></div>
+  <div class="sug" id="sug"></div>
+  <form class="cform" id="cform">
+    <input id="cinput" placeholder="说一句话，例如：海边度假，预算 200 美元…" autocomplete="off">
+    <button id="csend">发送</button>
+  </form>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="购物车">
+  <header><h3>购物车</h3><button data-cart-close>×</button></header>
+  <div class="list" id="cartList"></div>
+  <div class="foot" id="cartFoot"></div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  "use strict";
+  var D = window.MA_DATA, PRODUCTS = D.products, FX = D.fx, CATS = D.categories;
+  var BY_ID = {}; PRODUCTS.forEach(function(p){ BY_ID[p.id] = p; });
+  var CATNAME = {}; CATS.forEach(function(c){ CATNAME[c.id] = c.zh; });
+  var SYM = {USD:"$",EUR:"€",CNY:"¥",JPY:"¥",INR:"₹"};
+  var cur = "USD";
+  var cart = [];   // {id,qty,size,color}
+  var filter = "all";
+  var $ = function(s){ return document.querySelector(s); };
+
+  function money(usd){
+    var v = usd * FX[cur];
+    if(cur === "JPY") return "¥" + Math.round(v).toLocaleString();
+    return SYM[cur] + v.toFixed(2) + (cur==="CNY" ? " CNY" : "");
+  }
+  function nm(p){ return p.name.zh; }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function md(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/^\s*[-•]\s+/gm,"• "); }
+  function toast(m){ var t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._t); t._t=setTimeout(function(){t.classList.remove("on");},1900); }
+
+  /* ---------------- 选品规则（移植自服务端 stylist.py local_plan） ---------------- */
+  var OCCASIONS = [
+    [["beach","海边","沙滩","度假","vacation","holiday","resort","playa","vacaciones","海岛","三亚","summer","夏"],["beach","vacation","summer","resort"]],
+    [["office","work","上班","通勤","职场","面试","interview","meeting","会议","oficina","trabajo"],["office","work","smart casual","interview"]],
+    [["evening","party","gala","dinner","晚宴","晚会","派对","约会","date","fiesta","cena","酒会"],["evening","party","date","formal"]],
+    [["wedding","婚礼","boda"],["wedding guest","formal","evening"]],
+    [["tea","茶","禅","garden","花园","té"],["tea party","east-west","garden party","cultural"]],
+    [["brunch","weekend","周末","逛街","早午餐","fin de semana","casual","休闲"],["casual","weekend","brunch"]],
+    [["travel","trip","旅行","出差","viaje"],["travel","city","casual"]],
+    [["autumn","winter","fall","秋","冬","cold","冷","invierno","otoño"],["autumn","winter","cozy"]]
+  ];
+  var GIFT=["gift","礼物","送","regalo","present"];
+  var MEN=["him","husband","boyfriend","men","man","男","老公","男友","爸","father","dad","hombre"];
+  var KID=["kid","child","daughter","son","孩子","女儿","儿子","宝宝","童","niñ","hij"];
+
+  function parseBudget(text){
+    var t = text.toLowerCase();
+    var m = /(\d+(?:[.,]\d+)?)\s*(k|千)?\s*(美元|美金|刀|usd|\$|dollars?|€|eur|euro|欧|元|rmb|cny|块|¥|円|jpy|yen|inr|₹|rupees?)?/.exec(t);
+    var m2 = /([$€¥₹])\s*(\d+(?:[.,]\d+)?)/.exec(t);
+    var val, unit;
+    if(m2){ val = parseFloat(m2[2].replace(",","")); unit = m2[1]; }
+    else if(m && (m[3] || /预算|budget|以内|under|below|presupuesto|within/.test(t))){
+      val = parseFloat(m[1].replace(",",".")); unit = m[3] || "";
+      if(m[2]) val *= 1000;
+    } else return null;
+    unit = unit.toLowerCase();
+    var c;
+    if(unit==="€"||unit==="eur"||unit==="euro"||unit==="欧") c="EUR";
+    else if(unit==="元"||unit==="rmb"||unit==="cny"||unit==="块") c="CNY";
+    else if(unit==="円"||unit==="jpy"||unit==="yen") c="JPY";
+    else if(unit==="inr"||unit==="₹"||unit==="rupee"||unit==="rupees") c="INR";
+    else if(unit==="¥") c = (cur!=="JPY") ? "CNY" : "JPY";
+    else if(unit==="美元"||unit==="美金"||unit==="刀"||unit==="usd"||unit==="$"||unit==="dollar"||unit==="dollars") c="USD";
+    else c = cur;
+    return val>0 ? val/FX[c] : null;
+  }
+
+  function localPlan(text){
+    var t = text.toLowerCase(), want = [];
+    OCCASIONS.forEach(function(o){ if(o[0].some(function(w){ return t.indexOf(w)>=0; })) want = want.concat(o[1]); });
+    var who = "women";
+    var isAscii = function(w){ return /^[a-z]+$/i.test(w); };
+    if(KID.some(function(w){ return t.indexOf(w)>=0; })) who="kids";
+    else if(MEN.some(function(w){ return isAscii(w) ? (new RegExp("\\b"+w+"\\b")).test(t) : t.indexOf(w)>=0; })) who="men";
+    var gift = GIFT.some(function(w){ return t.indexOf(w)>=0; });
+    var budget = parseBudget(text);
+    if(!want.length) want = ["casual","everyday","minimalist"];
+    function score(p){ var s=0; p.tags.forEach(function(tg){ if(want.indexOf(tg)>=0) s+=3; }); if(p.badge==="signature") s+=1; return s; }
+    function pool(slot){
+      var ok = {women:["women","unisex"],men:["men","unisex"],kids:["kids","unisex"]}[who];
+      return PRODUCTS.filter(function(p){ return p.slot===slot && ok.indexOf(p.gender)>=0 && p.stock>0; })
+        .sort(function(a,b){ return (score(b)-score(a)) || (a.price-b.price); });
+    }
+    var slots;
+    if(gift) slots=["tea","jewelry","beauty","home"];
+    else if(who==="men") slots=["top","bottom","shoes","outer","jewelry"];
+    else if(who==="kids") slots=["dress","hair"];
+    else {
+      var d=pool("dress"), tp=pool("top");
+      var useDress = d.length && (!tp.length || score(d[0])>=score(tp[0]));
+      slots = (useDress?["dress"]:["top","bottom"]).concat(["shoes","bag","jewelry","hair"]);
+      if(want.some(function(x){ return ["evening","office","autumn","winter","travel"].indexOf(x)>=0; })) slots.splice(slots.length-3,0,"outer");
+    }
+    var picks = slots.map(function(s){ return pool(s)[0]; }).filter(Boolean);
+    if(gift) picks = picks.slice(0,3);
+    if(budget){
+      var core=["dress","top","bottom","shoes"];
+      var guard=0;
+      while(picks.length && picks.reduce(function(a,p){return a+p.price;},0) > budget && guard++<50){
+        var opt = picks.filter(function(p){ return core.indexOf(p.slot)<0; });
+        if(opt.length){ var mx=opt.reduce(function(a,b){return a.price>b.price?a:b;}); picks.splice(picks.indexOf(mx),1); continue; }
+        var dear = picks.reduce(function(a,b){return a.price>b.price?a:b;});
+        var cheaper = pool(dear.slot).filter(function(p){ return p.price<dear.price; });
+        if(!cheaper.length) picks.splice(picks.indexOf(dear),1);
+        else picks[picks.indexOf(dear)] = cheaper[0];
+      }
+    }
+    return {picks:picks,budget:budget,want:want,who:who,gift:gift};
+  }
+
+  /* ---------------- 购物车 ---------------- */
+  function defSize(p){ var s=p.sizes; if(!s||!s.length) return "One size";
+    if(s.length===1 && s[0]==="One size") return "One size";
+    var pref=["M","38","42","5-6Y"];
+    for(var i=0;i<pref.length;i++){ if(s.indexOf(pref[i])>=0) return pref[i]; }
+    return s[Math.floor(s.length/2)]; }
+  function addToCart(id){
+    var p=BY_ID[id]; if(!p) return;
+    var size=defSize(p), color=p.colors[0];
+    var found=cart.filter(function(c){return c.id===id&&c.size===size&&c.color===color;})[0];
+    if(found) found.qty=Math.min(9,found.qty+1); else cart.push({id:id,qty:1,size:size,color:color});
+    renderCart();
+  }
+  function cartTotal(){ return cart.reduce(function(a,c){ return a+BY_ID[c.id].price*c.qty; },0); }
+  function cartCount(){ return cart.reduce(function(a,c){ return a+c.qty; },0); }
+
+  /* ---------------- 渲染 ---------------- */
+  function renderNav(){
+    var html='<button data-cat="all" class="'+(filter==="all"?"on":"")+'">全部</button>';
+    CATS.forEach(function(c){ html+='<button data-cat="'+c.id+'" class="'+(filter===c.id?"on":"")+'">'+esc(c.zh)+'</button>'; });
+    $("#nav").innerHTML=html;
+  }
+  function renderGrid(){
+    var list = filter==="all" ? PRODUCTS : PRODUCTS.filter(function(p){return p.cat===filter;});
+    $("#catTitle").textContent = filter==="all" ? "全部商品" : (CATNAME[filter]||"商品");
+    $("#catCount").textContent = "共 " + list.length + " 件 · 点击「加入」或让 Carol 帮你搭一套";
+    if(!list.length){ $("#grid").innerHTML='<div class="empty">该分类暂无商品</div>'; return; }
+    $("#grid").innerHTML = list.map(function(p){
+      var b = p.badge ? '<span class="badge">'+esc(p.badge)+'</span>' : '';
+      return '<div class="card"><div class="ph"><img loading="lazy" src="'+esc(p.img)+'" alt="'+esc(nm(p))+'">'+b+'</div>'+
+        '<div class="body"><div class="cat">'+esc(CATNAME[p.cat]||p.cat)+'</div>'+
+        '<div class="nm">'+esc(nm(p))+'</div><div class="ds">'+esc(p.desc.zh)+'</div>'+
+        '<div class="row"><span class="price">'+money(p.price)+'</span>'+
+        '<button class="add" data-add="'+esc(p.id)+'">加入</button></div></div></div>';
+    }).join("");
+  }
+  function renderCart(){
+    $("#cartN").textContent = cartCount();
+    var foot=$("#cartFoot");
+    if(!cart.length){
+      $("#cartList").innerHTML='<div class="empty-cart">购物车还是空的<br>和 Carol 说一句话，她会帮你搭好整套</div>';
+      foot.innerHTML='<div class="note">这是演示购物车，不会生成真实订单或支付。</div>'+
+        '<button class="go" data-go-carol>让 Carol 帮我搭一套</button>';
+      return;
+    }
+    $("#cartList").innerHTML = cart.map(function(c){
+      var p=BY_ID[c.id];
+      return '<div class="ci"><img src="'+esc(p.img)+'" alt=""><div class="info">'+
+        '<div class="nm">'+esc(nm(p))+'</div>'+
+        '<div class="meta">'+esc(c.color||p.colors[0])+' · '+esc(c.size||"One size")+'</div>'+
+        '<div class="qty"><button data-dec="'+c.id+'">−</button><span>'+c.qty+'</span><button data-inc="'+c.id+'">+</button>'+
+        '<button class="rm" data-rm="'+c.id+'">移除</button></div></div>'+
+        '<div class="pr">'+money(p.price*c.qty)+'</div></div>';
+    }).join("");
+    foot.innerHTML='<div class="line"><span>共 '+cartCount()+' 件</span><span>演示购物车</span></div>'+
+      '<div class="line big"><span>合计</span><span>'+money(cartTotal())+'</span></div>'+
+      '<div class="note">价格为参考价，按当前币种换算；本页为演示，不产生真实订单、不收款、不收集个人信息。</div>'+
+      '<button class="go" data-copy>复制购物清单</button>';
+  }
+  function openCart(){ $("#scrim").classList.add("on"); $("#drawer").classList.add("on"); }
+  function closeCart(){ $("#scrim").classList.remove("on"); $("#drawer").classList.remove("on"); }
+
+  /* ---------------- Carol 对话 ---------------- */
+  var EXAMPLES = [
+    "下周去三亚海边度周末，预算 200 美元，帮我搭一套",
+    "明天要开会面试，想穿得正式一点",
+    "想给妈妈挑一份生日礼物，预算 100 美元",
+    "参加朋友的婚礼，帮我搭一套晚宴造型"
+  ];
+  function renderSug(){
+    $("#sug").innerHTML = EXAMPLES.map(function(q){return '<button data-ask="'+esc(q)+'">'+esc(q.length>16?q.slice(0,15)+"…":q)+'</button>';}).join("");
+    $("#exChips").innerHTML = EXAMPLES.map(function(q){return '<button data-ask="'+esc(q)+'">'+esc(q.length>18?q.slice(0,17)+"…":q)+'</button>';}).join("");
+  }
+  function bubble(cls,html){ var d=document.createElement("div"); d.className="bub "+cls; d.innerHTML=html; $("#log").appendChild(d); $("#log").scrollTop=$("#log").scrollHeight; return d; }
+  function welcome(){
+    bubble("ai","你好，我是 <b>Carol</b>，Marguerite &amp; Asbury 的 AI 导购 ✦<br>告诉我你要去的场合、季节或预算，我会从 49 件商品里挑一整套，直接放进购物车。");
+  }
+  function openCarol(){ $("#carol").classList.add("on"); $("#fab").style.display="none"; setTimeout(function(){$("#cinput").focus();},60); }
+  function closeCarol(){ $("#carol").classList.remove("on"); $("#fab").style.display=""; }
+
+  function lookHTML(title, ids){
+    var ps = ids.map(function(id){return BY_ID[id];}).filter(Boolean);
+    if(!ps.length) return "";
+    var total = ps.reduce(function(a,p){return a+p.price;},0);
+    return '<div class="look"><div class="lt"><span>✦ '+esc(title)+'</span><span>'+money(total)+'</span></div>'+
+      '<div class="items">'+ps.map(function(p){
+        return '<div class="it"><img src="'+esc(p.img)+'" alt=""><span class="nm">'+esc(nm(p))+'</span><span class="pr">'+money(p.price)+'</span></div>';
+      }).join("")+'</div>'+
+      '<div class="acts"><button data-viewcart>查看购物车</button><button class="pri" data-keep>继续逛</button></div></div>';
+  }
+
+  function ask(q){
+    if(!q || !q.trim()) return;
+    openCarol();
+    bubble("me", esc(q.trim()));
+    var thinking = bubble("ai typing","正在为你挑选搭配…");
+    setTimeout(function(){
+      thinking.parentNode && thinking.parentNode.removeChild(thinking);
+      var r; try{ r=localPlan(q); }catch(e){ r={picks:[],budget:null}; }
+      if(!r.picks.length){
+        bubble("ai","这个预算有点紧，暂时搭不出整套。可以放宽一点预算，或者告诉我想先买哪一件？");
+        return;
+      }
+      var title = r.gift ? "礼物精选" : "为你搭配的一套";
+      // 自动加购
+      r.picks.forEach(function(p){ addToCart(p.id); });
+      var lines = ["<b>"+title+"</b>"];
+      r.picks.forEach(function(p){ lines.push("• "+nm(p)+" — "+money(p.price)); });
+      var sum = r.picks.reduce(function(a,p){return a+p.price;},0);
+      lines.push("合计 "+money(sum)+(r.budget?"（预算内）":"")+"，"+r.picks.length+" 件已放进购物车。");
+      lines.push("尺码默认中间码，可在购物车里改。想换更便宜或更正式的版本，直接告诉我。");
+      bubble("ai", md(lines.join("\n")));
+      var wrap=document.createElement("div"); wrap.innerHTML=lookHTML(title, r.picks.map(function(p){return p.id;}));
+      var lk=wrap.firstChild; $("#log").appendChild(lk); $("#log").scrollTop=$("#log").scrollHeight;
+      toast("已自动生成并加入购物车：" + r.picks.length + " 件");
+    }, 650);
+  }
+
+  /* ---------------- 事件 ---------------- */
+  document.addEventListener("click", function(e){
+    var el=e.target.closest("[data-cat],[data-add],[data-open-carol],[data-scroll],[data-ask],[data-viewcart],[data-keep],[data-go-carol],[data-copy],[data-close],[data-new],[data-cart-close],[data-inc],[data-dec],[data-rm]");
+    if(!el) return;
+    var d=el.dataset;
+    if(d.cat!==undefined){ filter=d.cat; renderNav(); renderGrid(); }
+    else if(d.add){ addToCart(d.add); toast("已加入购物车"); }
+    else if("openCarol" in d){ openCarol(); }
+    else if("scroll" in d){ $("#catalog").scrollIntoView({behavior:"smooth"}); }
+    else if(d.ask){ ask(d.ask); }
+    else if("viewcart" in d){ openCart(); }
+    else if("keep" in d){ $("#catalog").scrollIntoView({behavior:"smooth"}); }
+    else if("goCarol" in d){ closeCart(); openCarol(); }
+    else if("copy" in d){
+      var txt="Marguerite & Asbury · 购物清单\n"+cart.map(function(c){var p=BY_ID[c.id];return "· "+nm(p)+" × "+c.qty+"  "+money(p.price*c.qty);}).join("\n")+"\n合计 "+money(cartTotal());
+      navigator.clipboard && navigator.clipboard.writeText(txt).then(function(){toast("清单已复制");},function(){toast("复制失败，可手动选择");});
+      if(!navigator.clipboard) toast("当前环境不支持复制");
+    }
+    else if("close" in d){ closeCarol(); }
+    else if("new" in d){ $("#log").innerHTML=""; welcome(); }
+    else if("cartClose" in d){ closeCart(); }
+    else if(d.inc){ var c=cart.filter(function(x){return x.id===d.inc;})[0]; if(c){c.qty=Math.min(9,c.qty+1);renderCart();} }
+    else if(d.dec){ var c2=cart.filter(function(x){return x.id===d.dec;})[0]; if(c2){c2.qty--;if(c2.qty<=0)cart.splice(cart.indexOf(c2),1);renderCart();} }
+    else if(d.rm){ cart=cart.filter(function(x){return x.id!==d.rm;}); renderCart(); }
+  });
+  $("#fab").addEventListener("click", openCarol);
+  $("#cartBtn").addEventListener("click", openCart);
+  $("#scrim").addEventListener("click", closeCart);
+  $("#cur").addEventListener("change", function(){ cur=this.value; renderGrid(); renderCart(); });
+  $("#cform").addEventListener("submit", function(e){ e.preventDefault(); var v=$("#cinput").value; $("#cinput").value=""; ask(v); });
+
+  // init
+  renderNav(); renderGrid(); renderCart(); renderSug(); welcome();
+  // 首屏自动演示：默认给一句示例，帮助访客立刻看到「一句话→购物车」
+})();
+</script>
+</body>
+</html>

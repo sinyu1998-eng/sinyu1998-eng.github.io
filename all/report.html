@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>项目总盘点与处置报告 · 2026-12-03</title>
+<style>
+:root{--bg:#f7f4ee;--card:#fffdf8;--ink:#1c1a17;--sub:#6b665e;--line:#e5dfd2;--acc:#0e5e4a;--acc2:#b4541e;--ok:#0e5e4a;--no:#9a3b2a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 30px;text-align:center}
+.brand{font-size:12px;letter-spacing:.32em;color:var(--acc);font-weight:700}
+h1{font-size:34px;margin:12px 0 10px;font-weight:900}
+.lead{color:var(--sub);font-size:14px;max-width:720px;margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0 8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 14px;text-align:center}
+.stat b{display:block;font-size:28px;color:var(--acc);line-height:1.2}
+.stat span{font-size:12px;color:var(--sub)}
+.summary{background:#eef5f1;border-left:4px solid var(--acc);border-radius:0 10px 10px 0;padding:16px 20px;margin:22px 0 34px;font-size:14px}
+.summary b{color:var(--acc)}
+section{margin:0 0 38px}
+h2{font-size:20px;font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+h2 em{font-style:normal;font-size:12px;color:#fff;background:var(--acc);border-radius:5px;padding:2px 8px;font-weight:700}
+.hint{font-size:13px;color:var(--sub);margin-bottom:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px}
+.scroll{overflow-x:auto}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f0ece2;font-weight:700;white-space:nowrap;font-size:12px}
+tr:last-child td{border-bottom:none}
+td.ok{color:var(--ok);font-weight:700;white-space:nowrap}
+td.no{color:var(--no);font-weight:700;white-space:nowrap}
+code,.u{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px;word-break:break-all;color:#3c5a52}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.box h3{font-size:15px;font-weight:800;margin-bottom:10px;color:var(--acc)}
+.box.warn h3{color:var(--acc2)}
+.box ul{list-style:none}
+.box li{font-size:13px;padding:7px 0;border-bottom:1px dashed var(--line);display:flex;gap:8px}
+.box li:last-child{border-bottom:none}
+.box li:before{content:"·";color:var(--acc2);font-weight:900}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;margin-right:6px}
+.tag.g{background:#e3f1eb;color:var(--ok)}
+.tag.r{background:#f8e6e1;color:var(--no)}
+.tag.y{background:#f6ecdb;color:#8a5a13}
+footer{border-top:1px solid var(--line);padding:26px 0 46px;text-align:center;color:var(--sub);font-size:12px}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}h1{font-size:26px}header{padding:36px 0 20px}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="brand">万物法则 · 全项目盘点</div>
+  <h1>项目总盘点与处置报告</h1>
+  <p class="lead">趁你离开，把 /workspace 下全部项目与 27 个 GitHub 仓库逐一遍过：修掉能自动修的、把干净的站点上线、把不该上线的明确拦住，剩下的交回给你。</p>
+  <div class="stats">
+    <div class="stat"><b>239</b><span>工作区顶层条目</span></div>
+    <div class="stat"><b>27</b><span>GitHub 仓库（8 个已归档）</span></div>
+    <div class="stat"><b>10</b><span>已启用 Pages（built）</span></div>
+    <div class="stat"><b>8 / 8</b><span>旧东京机域名实测 404</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="summary">
+<b>一句话结论：</b>资产很厚但口径很散。本轮没有新造项目，而是做「收口」——清理明文凭据、把 8 个失效线上地址从仓库描述里摘掉、把对外入口的链接与计数修对、把柏丽交付文档的数字对齐、把私有仓库源追平线上演示版。上线只走了 GitHub Pages（各仓库互不影响），<b>上一轮刚交付的 MA 一键购物车演示链接原样保留，没有被覆盖</b>。含客户信息、未签文书、模拟数据或破链的站点一律不 launch。
+</div>
+
+<section>
+  <h2><em>01</em> 本轮做完的事</h2>
+  <p class="hint">全部为纯文件 / 仓库层面的修改，逐条已线上复核。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>#</th><th>类别</th><th>动作</th><th>复核结果</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>安全</td><td>微信公众号 AppID / AppSecret 明文：7 个脚本改为仅读环境变量并在缺失时中文报错退出，3 份文档替换为占位提示；重建 2 个含明文的 zip</td><td class="ok">全文 0 命中<br><span style="font-weight:400;color:var(--sub)">3248 文件 / 54 zip / 1704 成员</span></td></tr>
+      <tr><td>2</td><td>安全</td><td>8 个仓库 description 里已失效的 <code>*.47-79-34-141.sslip.io</code> 改为「原东京机演示地址已下线，内容归档」；marguerite-asbury 注明已迁至在线应用</td><td class="ok">27 仓库 0 残留</td></tr>
+      <tr><td>3</td><td><b>上线</b></td><td>站点集合官网：站点数 14 → <b>15</b>，5 条 <code>/boli/</code> 改 <code>/boli-home/</code>；作为新页发布到根 Pages</td><td class="ok">/sites.html 200</td></tr>
+      <tr><td>4</td><td>更新线上</td><td>Intl Partner Page 2 条旧柏丽链接同步修正，推送到线上 <code>/intl/</code></td><td class="ok">/intl/ 200</td></tr>
+      <tr><td>5</td><td>更新线上</td><td>柏丽 structure.html：16 → <b>17 页</b>、督办 5 → <b>6 条</b>（对齐 T-01~T-06）、目录树补第 4 个 docs、勾选存储 key 升 v2；README 与 2 份 docs 同步 17 页口径</td><td class="ok">structure 200</td></tr>
+      <tr><td>6</td><td>修复</td><td>MA 演示版 <code>og:image</code> 从失效东京机图改为当前在线图；本地服务直读文件，改完即刻生效</td><td class="ok">线上已生效</td></tr>
+      <tr><td>7</td><td>修复</td><td>Margueritesbury_OEM_ODM 的 <code>data.js</code> 里 os 失效地址 → sellerpilot Pages</td><td class="ok">链接可达</td></tr>
+      <tr><td>8</td><td>仓库对齐</td><td>私有仓库 marguerite-asbury 源仍是旧版首页（1459B / v1 样式 / 无社交标签），用<b>一次提交</b>把 69 个文件对齐到线上演示版</td><td class="ok">2096B / og:image / v2</td></tr>
+      <tr><td>9</td><td>盘点</td><td>全量项目完成度 + 未完成事项两路调研，形成下方 launch 判定与待办清单</td><td class="ok">已归档入本报告</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2><em>02</em> Launch 决策</h2>
+  <p class="hint">原则：能独立打开、无占位符、无破链、事实无误 → 上线；含客户隐私、未签文书、演示数据或需服务器 → 不 launch。</p>
+
+  <div class="grid2" style="margin-bottom:16px">
+    <div class="box">
+      <h3><span class="tag g">已上线 / 已更新</span>GitHub Pages 通道</h3>
+      <ul>
+        <li><span class="u">sinyu1998-eng.github.io/sites.html</span> — 新增；15 条站点链接逐条实测全 200</li>
+        <li><span class="u">sinyu1998-eng.github.io/intl/</span> — 旧链接修正</li>
+        <li><span class="u">sinyu1998-eng.github.io/boli-home/structure.html</span> — 计数 / 督办 / 目录树对齐</li>
+        <li><span class="u">aa06e9c59e296a101.app.workbuddy.host/?sharecode=2KGKDRQ43S</span> — MA 一键购物车演示，<b>保持运行、未覆盖</b>（沙箱唯一分享链接，本轮没有调用会覆盖它的发布通道）</li>
+      </ul>
+    </div>
+    <div class="box warn">
+      <h3><span class="tag r">刻意不 launch</span>及原因</h3>
+      <ul>
+        <li><b>existential-space</b>：登录/注册依赖云 SDK 后端，不在当前主线，无法完整验证</li>
+        <li><b>cloudsail-glasses</b>：Rokid 小程序（.ink 页面），非网页，Pages 不适用</li>
+        <li><b>ai-steam / CloudSail / sellerpilot-os / sellerpilot-stack</b>：Python/后端服务，需服务器 + 域名；旧东京机 8 个地址已全 404，域名与备案未办</li>
+        <li><b>柏丽本地 4 目录</b>：含客户工商法人 / 现场信息、16–17 处待确认、模拟数据；只经已上线的 boli-home 呈现</li>
+        <li><b>全站重建_v2 / site-new / 个人主页_2026-11</b>：25–54 处破链、DRAFT / TBD</li>
+        <li><b>SellerPilot_产品包 / fideight-site</b>：未签邀请函、BP 待回填、收款与众筹页</li>
+        <li><b>万物法则_官网 / 合一叙事</b>：JS 渲染壳，子路由全 404</li>
+        <li><b>OEM 静态版 / 对外介绍 / cloudsail-www</b>：内容已在根 Pages 的 <code>/custom/</code> <code>/company/</code> 等路径，重复上线无意义</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><em>03</em> 需要你本人处理（我做不了的部分）</h2>
+  <p class="hint">这些要么需要签字 / 付款 / 实名，要么需要对方给资料，我没有代替你做任何一项。</p>
+  <div class="grid2">
+    <div class="box">
+      <h3>最紧急</h3>
+      <ul>
+        <li><b>重置公众号 AppSecret</b>：明文曾写进 10 个文件与 2 个 zip，虽已全部清除，但凭据本身应视为已泄露</li>
+        <li><b>柏丽 T-06</b> 品牌与主体书面确认；<b>T-02</b> 门店录音与会话转写告知书 + 个人信息合规评估</li>
+        <li><b>协议填写与签署清单</b>：乙方 6 项 + 甲方 5 项资料、本人签字手印、甲方公章</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>推进项</h3>
+      <ul>
+        <li>域名与合规：wanwufaze.com 注册、商标 9/35/42 类、ICP + 公安备案、公众号认证、对公账户</li>
+        <li>运营：6 篇公众号草稿群发、三段微信、企微扫码（网关 403 未通）</li>
+        <li>商业：首笔真实托管（总盘 §7，11/30 目标已过期）、2–3 家付费客户</li>
+        <li>个人：缴 ASU 欠费、DEng 网申核实、12/05 Vbot 报名</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><em>04</em> 已过期 / 已作废（别再照着做）</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>口径 / 文件</th><th>状态</th><th>以什么为准</th></tr></thead>
+    <tbody>
+      <tr><td>PROJECT_MASTER_总盘.md v3 里的 v2「CloudSail 采集证据 + Fideight 决定钱」</td><td class="no">文内已作废</td><td>v3 单一主线「工厂只管发货」</td></tr>
+      <tr><td>总盘 §3 的 30 天计划、§7「11/30 前首笔托管」</td><td class="no">已过期</td><td>需重排时间表</td></tr>
+      <tr><td>CloudSail 品牌名 / sellerpilot.app / sellerpilot.ai 域名方案</td><td class="no">停用</td><td>域名决策页：万物法则 · 杭州青袖，推 wanwufaze.com</td></tr>
+      <tr><td>8 个 <code>*.47-79-34-141.sslip.io</code> 线上地址</td><td class="no">全 404</td><td>GitHub Pages 与 WorkBuddy 在线应用</td></tr>
+      <tr><td>行动地图 11.19–11.30、明日作战包 12/1、达拉然 / 四引擎 / 滚动融资</td><td class="no">过期或判为噪音</td><td>行动作战台 §00 与本报告</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2><em>05</em> 边界与说明</h2>
+  <div class="box">
+    <ul>
+      <li><b>关于模型 / token：</b>环境里没有可调用的外部付费模型凭据，所以我没有、也不会假称消耗了你买的额度。本轮是按任务复杂度分别用 lite / default / reasoning 三档内建模型并行跑了 4 个子任务（全量盘点、未完成事项提取、密钥清理、仓库描述修正）。若把 API key 给我，可直接把 MA 的 Carol 等接到真实模型上——演示版的 <code>MA_DS_KEY / MA_DS_MODEL / MA_DS_BASE</code> 插槽已经留好。</li>
+      <li><b>没有覆盖分享链接：</b>本轮所有上线都走 GitHub Pages（各仓库独立、互不影响），没有调用会替换沙箱唯一分享链接的发布通道，因此 MA 演示版链接对你和已拿到链接的人仍然有效。</li>
+      <li><b>原项目未动：</b><code>/workspace/sellerpilot-stack/sites/ma/</code> 保持原样；改动落在私有仓库源与 <code>ma-demo</code> 演示副本。</li>
+      <li><b>归档状态已复原：</b>为改 6 个已归档仓库的 description 曾临时取消归档，最终全部恢复 <code>archived=true / private</code>，共 8 个归档仓库状态未变。</li>
+      <li><b>已知但未改：</b>部分内部半成品（site-new、SellerPilot_主站、cloudcell-site、sellerpilot-stack 各 README）仍含旧 sslip.io 文字与临时域名；它们不对外、也不 launch，改动收益低，故本轮只登记不修改。</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2><em>06</em> 回来后建议先做这三件</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>顺序</th><th>动作</th><th>为什么</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>公众号后台重置 AppSecret</td><td>唯一带有真实外泄风险的一项，几分钟能做完</td></tr>
+      <tr><td>2</td><td>柏丽 T-06 品牌书面确认 + T-02 合规文件</td><td>对外发布与试点启用的前置条件，卡住整条客户线</td></tr>
+      <tr><td>3</td><td>定域名 + 备案，再决定后端服务是否真正 launch</td><td>当前只能静态托管；需要服务器的 4 个仓库都等这一步</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+</div>
+
+<footer class="wrap">
+  <p><b>万物法则</b> · 项目总盘点与处置报告 · 生成于 2026-12-03</p>
+  <p style="margin-top:6px">盘点范围：/workspace 全部条目 + sinyu1998-eng 账号下 27 个仓库 · 所有线上改动均已实测复核</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>万物法则 · 项目总台 — 全部项目一个入口</title>
+<meta name="description" content="杭州青袖科技（万物法则）全部在线项目一个入口：AI 智能购物车、SellerPilot 外贸 AI 副驾、柏丽家居客户经营系统、DeepSeek 官方合作方案与项目总盘点报告。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e5e4a'/%3E%3Ctext x='32' y='45' font-size='34' font-family='Georgia,serif' fill='%23fff' text-anchor='middle'%3E万%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f7f4ee;--card:#fffdf8;--ink:#1c1a17;--sub:#6b665e;--line:#e5dfd2;--acc:#0e5e4a;--acc2:#b4541e;--ink2:#111}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;line-height:1.7;font-size:15px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+a{color:inherit;text-decoration:none}
+
+.hero{background:linear-gradient(160deg,#0e5e4a 0%,#124f42 55%,#1c1a17 100%);color:#fff;padding:54px 0 46px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border:1px solid rgba(255,255,255,.13);border-radius:50%}
+.hero:before{content:"";position:absolute;right:-40px;top:-40px;width:260px;height:260px;border:1px solid rgba(255,255,255,.1);border-radius:50%}
+.hero .wrap{position:relative;z-index:1}
+.brand{font-size:12px;letter-spacing:.34em;font-weight:700;color:#a9d3c4}
+h1{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:clamp(30px,4.6vw,48px);font-weight:700;margin:14px 0 12px;line-height:1.25}
+.lead{font-size:15.5px;color:#d5e6df;max-width:680px}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:26px}
+.stat b{font-size:26px;display:block;line-height:1.2}
+.stat span{font-size:12px;color:#a9d3c4;letter-spacing:.05em}
+.hero .backline{margin-top:22px;font-size:12.5px;color:#9dc4b7}
+
+/* 三大重点 */
+.focus{padding:40px 0 6px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+.sec-h h2{font-size:20px;font-weight:800}
+.sec-h span{font-size:13px;color:var(--sub)}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.focus-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 20px;position:relative;transition:transform .15s,box-shadow .15s;overflow:hidden}
+.focus-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(28,26,23,.1)}
+.focus-card .flag{position:absolute;top:0;left:0;right:0;height:4px;background:var(--acc)}
+.focus-card.f2 .flag{background:var(--acc2)}
+.focus-card.f3 .flag{background:#2f55d4}
+.focus-card .k{font-size:11px;font-weight:700;letter-spacing:.15em;color:var(--acc);text-transform:uppercase}
+.focus-card.f2 .k{color:var(--acc2)}
+.focus-card.f3 .k{color:#2f55d4}
+.focus-card h3{font-size:18px;font-weight:800;margin:8px 0 8px;line-height:1.4}
+.focus-card p{font-size:13px;color:var(--sub);min-height:60px}
+.focus-card .go{margin-top:14px;font-size:13px;font-weight:700;color:var(--acc);display:flex;align-items:center;gap:6px}
+.focus-card.f2 .go{color:var(--acc2)}
+.focus-card.f3 .go{color:#2f55d4}
+
+/* 工具条 */
+.toolbar{position:sticky;top:0;z-index:9;background:rgba(247,244,238,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);border-top:1px solid var(--line);margin-top:38px}
+.toolbar .wrap{display:flex;gap:10px;align-items:center;padding:12px 22px;flex-wrap:wrap}
+.search{flex:1;min-width:200px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 14px;font-size:14px;outline:none;font-family:inherit}
+.search:focus{border-color:var(--acc)}
+.cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex-shrink:0;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 15px;font-size:13px;cursor:pointer;font-family:inherit}
+.cat.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+
+main{padding:34px 0 20px}
+section.cat-block{margin-bottom:40px}
+.cat-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+.cat-head h2{font-size:21px;font-weight:800}
+.cat-head span{font-size:13px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.site{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 17px 15px;position:relative;transition:transform .15s,box-shadow .15s}
+.site:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(28,26,23,.09)}
+.site .badge{position:absolute;top:16px;right:15px;font-size:10.5px;font-weight:700;color:var(--acc);background:#e3f1eb;border-radius:999px;padding:3px 9px;letter-spacing:.03em}
+.site .badge.en{color:#8a5a13;background:#f6ecdb}
+.site .badge.new{color:#2f55d4;background:#e7ecfb}
+.site h3{font-size:15.5px;font-weight:800;margin:0 0 7px;padding-right:56px;line-height:1.4}
+.site p{font-size:13px;color:var(--sub);flex:1;min-height:56px}
+.site .url{margin-top:11px;font-size:11px;color:#a39c8e;word-break:break-all;font-family:ui-monospace,monospace;border-top:1px dashed var(--line);padding-top:9px}
+.site.en h3{font-family:Georgia,serif}
+.empty{text-align:center;color:var(--sub);padding:50px 0;grid-column:1/-1}
+
+.note{background:#eef5f1;border-left:4px solid var(--acc);border-radius:0 10px 10px 0;padding:16px 20px;font-size:13px;margin:10px 0 40px}
+.note b{color:var(--acc)}
+footer{border-top:1px solid var(--line);padding:30px 0 54px;text-align:center;color:var(--sub);font-size:12.5px}
+footer b{color:var(--ink)}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:28px}.hero{padding:40px 0 34px}.stats{gap:16px}.focus-card p{min-height:0}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="brand">万物法则 · HANGZHOU QINGXIU TECHNOLOGY</div>
+    <h1>项目总台</h1>
+    <p class="lead">所有项目，一个入口。这里汇总了我方全部已上线、免登录、可直接打开的在线资产——从 AI 导购与外贸 AI 副驾，到高定家居客户经营系统，再到对外合作文件与盘点报告。</p>
+    <div class="stats">
+      <div class="stat"><b id="stCount">—</b><span>在线项目</span></div>
+      <div class="stat"><b>6</b><span>业务板块</span></div>
+      <div class="stat"><b>100%</b><span>免登录可访问</span></div>
+      <div class="stat"><b>2026-12-03</b><span>最后核验</span></div>
+    </div>
+    <p class="backline">全部地址均为固定公开网址，无需账号或分享凭据；转发给任何人点开即可查看。</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="focus">
+    <div class="sec-h"><h2>重点入口</h2><span>先看这三个</span></div>
+    <div class="fgrid">
+      <a class="focus-card" href="https://sinyu1998-eng.github.io/ma/" target="_blank" rel="noopener">
+        <span class="flag"></span>
+        <div class="k">AI Shopping Cart</div>
+        <h3>MA · 一句话生成购物车</h3>
+        <p>告诉 AI 导购场合与预算，49 件商品里自动搭出一整套并放进购物车。纯前端可跑，点开即用。</p>
+        <span class="go">打开体验 →</span>
+      </a>
+      <a class="focus-card f2" href="https://sinyu1998-eng.github.io/deepseek/" target="_blank" rel="noopener">
+        <span class="flag"></span>
+        <div class="k">Official Partnership</div>
+        <h3>DeepSeek 官方合作方案</h3>
+        <p>致 DeepSeek 生态合作团队的正式建议：四个合作方向、可投入资源、决议—责任人—时限推进表。</p>
+        <span class="go">阅读方案 →</span>
+      </a>
+      <a class="focus-card f3" href="https://sinyu1998-eng.github.io/all/report.html" target="_blank" rel="noopener">
+        <span class="flag"></span>
+        <div class="k">Master Report</div>
+        <h3>项目总盘点报告</h3>
+        <p>全项目完成度、上线决策、安全整改、待办与边界说明，一次性交代清楚当前全部资产状态。</p>
+        <span class="go">查看报告 →</span>
+      </a>
+    </div>
+  </section>
+</div>
+
+<div class="toolbar">
+  <div class="wrap">
+    <input class="search" id="q" placeholder="搜索项目名称、说明或网址…" autocomplete="off">
+    <div class="cats" id="cats">
+      <button class="cat on" data-f="all">全部</button>
+      <button class="cat" data-f="core">核心产品</button>
+      <button class="cat" data-f="net">网络与平台</button>
+      <button class="cat" data-f="biz">公司与对外</button>
+      <button class="cat" data-f="case">柏丽客户案例</button>
+      <button class="cat" data-f="think">个人与思想</button>
+      <button class="cat" data-f="lab">实验站点</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="main"></main>
+
+<div class="wrap">
+  <div class="note">
+    <b>说明：</b>本页只收录<b>免登录、实测可打开</b>的公开页面；含客户隐私、未签署文书、模拟数据或需后端服务器的项目不在此列，仅通过总盘点报告登记。所有链接为 GitHub Pages 固定地址，不会因演示服务下线而失效。
+  </div>
+</div>
+
+<footer>
+  <p><b>万物法则</b> · 杭州青袖科技有限公司 · 一张正在生长的出海网络</p>
+  <p style="margin-top:6px">前台卖货 · 底座给信用 · 越用越聪明 &nbsp;|&nbsp; 项目总台生成于 2026-12-03</p>
+</footer>
+
+<script>
+var GROUPS = [
+  {id:"core", name:"核心产品", desc:"已经上线、直接服务客户的站"},
+  {id:"net",  name:"网络与平台", desc:"把人、角色、数据连起来的层"},
+  {id:"biz",  name:"公司与对外", desc:"合作、收款、对外介绍与索引"},
+  {id:"case", name:"柏丽客户案例", desc:"高定家居全链路 AI 管理试点"},
+  {id:"think",name:"个人与思想", desc:"人、方法论与第一篇文章"},
+  {id:"lab",  name:"实验站点", desc:"早期验证与技术演示"}
+];
+var B = "https://sinyu1998-eng.github.io/";
+var SITES = [
+  {g:"core", n:"MA · 一句话生成购物车", d:"AI 导购 Carol：说一句场合与预算，自动搭配整套并放进购物车。49 件商品、5 币种。", u:B+"ma/", b:"NEW", bc:"new"},
+  {g:"core", n:"万物法则官网 · SellerPilot", d:"外贸 AI 副驾：替业务员记客户、提承诺、次日提醒跟进。收敛版主叙事入口。", u:B+"pilot/"},
+  {g:"core", n:"Marguerite & Asbury OEM/ODM", d:"智能产品定制站（英文）：AI 玩具等品类，从想法到量产，RFQ 下单清单。", u:B+"custom/", b:"EN", bc:"en", en:true},
+  {g:"core", n:"SellerPilot Copilot", d:"越用越懂你生意的助手：记录、提醒、跟进，用得越久记得越多。", u:B+"assistant/"},
+
+  {g:"net", n:"角色网络 · 主站分站操作台", d:"主站 → 分站 → 操作台：让每个人在外贸里承担一个角色，用一个链接进入网络。", u:B+"network/"},
+  {g:"net", n:"五大视图整合平台", d:"外贸角色的经营操作系统：把业务的不同视角整合在一处。", u:B+"platform/"},
+  {g:"net", n:"SellerPilot 主站", d:"SellerPilot 品牌主站与产品叙事。", u:B+"sellerpilot/"},
+  {g:"net", n:"可验证贸易事件", d:"贸易事件的可验证记录与凭证体系技术演示。", u:B+"verifiable-trade-events/"},
+
+  {g:"biz", n:"DeepSeek 官方合作方案", d:"致 DeepSeek 生态合作团队的正式建议，含四个合作方向与推进时间表。", u:B+"deepseek/", b:"NEW", bc:"new"},
+  {g:"biz", n:"杭州青袖 · 对外物料", d:"企业微信、收款信息、三大业务介绍：合作前看这一页就够。", u:B+"company/"},
+  {g:"biz", n:"Overseas Partner Page", d:"给外国朋友 / 客户的英文页：业务介绍、可用 demo、反馈表单、联系方式。", u:B+"intl/", b:"EN", bc:"en", en:true},
+  {g:"biz", n:"站点集合官网", d:"全部对外站点的分类导航索引，逐条实测在线。", u:B+"sites.html"},
+
+  {g:"case", n:"柏丽家居 · 客户经营系统", d:"获客·说服·管理闭环：门店案例、预约、需求采集、实时方案、交付、跟进、CRM 与经营总台。", u:B+"boli-home/os/", b:"系统"},
+  {g:"case", n:"柏丽家居 · 整体方案总览", d:"基于现场调研与云帆已有能力：事实校准、四层架构、分阶段计划、决议与督办清单。", u:B+"boli-home/plan/"},
+  {g:"case", n:"实时方案台", d:"边聊天边监听，实时生成家居方案并自动填写《nobilia 厨房空间需求记录表》。", u:B+"boli-home/plan/live.html", b:"核心"},
+  {g:"case", n:"柏丽家居 · 全链路 AI 管理官网", d:"客户定制演示：现状诊断、三阶段、AI 眼镜、云上工作台与官方联系方式。", u:B+"boli-home/"},
+  {g:"case", n:"现场 3D 体验 · 接待官小柏", d:"现场实拍沉浸式漫游，六屏动线＋接待官讲解＋到店预约。", u:B+"boli-home/experience/", b:"体验", bc:"en"},
+  {g:"case", n:"结构化交付索引", d:"独立仓库内的交付结构、目录树、数据闭环与督办清单。", u:B+"boli-home/structure.html"},
+
+  {g:"think", n:"小黄 · Qianru (Carol) Huang", d:"创始人个人主页：经历、正在做的事、正在建的网络。", u:B+"qianruhuang/", en:true},
+  {g:"think", n:"哈耶克与这张网", d:"自发秩序与这张出海网络：我们信什么、为什么这么组织。", u:B+"hayek/"},
+  {g:"think", n:"创刊号 · 万物法则", d:"让每个人都能在外贸里找到一个角色：网络叙事的第一篇文章。", u:B+"post/first/"},
+
+  {g:"lab", n:"Uzeruo Site", d:"早期站点实验与技术验证页面。", u:B+"uzeruo-site/"},
+  {g:"lab", n:"Burger Shop", d:"轻量交互与视觉方向验证站点。", u:B+"burger-shop/"},
+  {g:"lab", n:"Chengxing Landing", d:"落地页版式与转化结构验证。", u:B+"chengxing-landing/"}
+];
+
+var curF = "all", kw = "";
+function short(u){ return u.replace(/^https:\/\//,"").replace(/\/$/,""); }
+function card(s){
+  var badge = s.b ? '<span class="badge '+(s.bc||"")+'">'+s.b+'</span>' : '';
+  return '<a class="site '+(s.en?"en":"")+'" href="'+s.u+'" target="_blank" rel="noopener">'+badge+
+    '<h3>'+s.n+'</h3><p>'+s.d+'</p><span class="url">'+short(s.u)+'</span></a>';
+}
+function render(){
+  var html = "", total = 0;
+  GROUPS.forEach(function(g){
+    if(curF !== "all" && curF !== g.id) return;
+    var list = SITES.filter(function(s){
+      if(s.g !== g.id) return false;
+      if(!kw) return true;
+      return (s.n + s.d + s.u).toLowerCase().indexOf(kw) >= 0;
+    });
+    if(!list.length) return;
+    total += list.length;
+    html += '<section class="cat-block"><div class="cat-head"><h2>'+g.name+'</h2><span>'+g.desc+' · '+list.length+' 个</span></div>'+
+            '<div class="grid">'+list.map(card).join("")+'</div></section>';
+  });
+  if(!html) html = '<div class="empty">没有匹配的项目，换个关键词试试。</div>';
+  document.getElementById("main").innerHTML = html;
+  document.getElementById("stCount").textContent = SITES.length;
+}
+document.getElementById("q").addEventListener("input", function(){ kw = this.value.trim().toLowerCase(); render(); });
+document.getElementById("cats").addEventListener("click", function(e){
+  var b = e.target.closest(".cat"); if(!b) return;
+  document.querySelectorAll(".cat").forEach(function(x){x.classList.remove("on");});
+  b.classList.add("on"); curF = b.dataset.f; render();
+});
+render();
+</script>
+</body>
+</html>
