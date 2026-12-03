@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>nobilia house · 滨江｜跟着接待官走一遍</title>
+<meta name="description" content="nobilia house 杭州滨江城市展厅，沉浸式空间漫游。四个空间，一位接待官，三分钟。">
+<meta property="og:title" content="nobilia house · 滨江｜跟着接待官走一遍">
+<meta property="og:description" content="四个空间，一位接待官，三分钟。坐下来，我陪您看看这个厨房能变成什么样。">
+<meta property="og:image" content="https://sinyu1998-eng.github.io/boli/experience/img/p2.jpg">
+<meta name="theme-color" content="#0e1211">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e1211'/%3E%3Crect x='9' y='9' width='14' height='14' fill='%23b08a5a' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#0e1211; --ink-2:#161c1a; --paper:#efece4; --paper-dim:#c9c3b6;
+  --copper:#b08a5a; --copper-soft:#d8bb92; --line:rgba(239,236,228,.16);
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",ui-serif,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+body{background:var(--ink);color:var(--paper);font-family:var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--copper);color:#12100d}
+
+/* ---------- 顶部 ---------- */
+header.top{position:fixed;top:0;left:0;right:0;z-index:60;padding:20px 26px;display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(180deg,rgba(10,13,12,.72),rgba(10,13,12,0));pointer-events:none;transition:opacity .5s}
+.brand{display:flex;align-items:baseline;gap:11px;pointer-events:auto}
+.brand b{font-family:Georgia,serif;font-weight:400;letter-spacing:.22em;font-size:13px;color:#fff}
+.brand span{font-size:10px;letter-spacing:.3em;color:rgba(239,236,228,.55);text-transform:uppercase}
+.top.solid{background:rgba(10,13,12,.9);backdrop-filter:blur(14px)}
+.counter{pointer-events:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;letter-spacing:.16em;color:rgba(239,236,228,.6)}
+.counter b{color:var(--copper-soft);font-weight:400}
+.progress{position:fixed;top:0;left:0;height:1px;background:var(--copper);z-index:61;width:0;transition:width .25s ease-out}
+
+/* ---------- 舞台 ---------- */
+main{position:relative}
+.stage{position:relative;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:center;
+  scroll-snap-align:start;isolation:isolate}
+.scroller{scroll-snap-type:y proximity}
+.bg{position:absolute;inset:-6%;z-index:-2;will-change:transform}
+.bg img{width:100%;height:100%;object-fit:cover;display:block;
+  transform:translate3d(0,0,0) scale(1.04);transition:transform 1.6s cubic-bezier(.2,.7,.2,1),filter 1.2s;
+  filter:brightness(.82) saturate(.95)}
+.stage.in .bg img{transform:translate3d(var(--px,0),var(--py,0),0) scale(1.0);filter:brightness(.88) saturate(1)}
+.bg:after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(120% 90% at 50% 45%,rgba(0,0,0,0) 38%,rgba(6,9,8,.55) 100%),
+    linear-gradient(180deg,rgba(6,9,8,.62) 0%,rgba(6,9,8,.10) 26%,rgba(6,9,8,.05) 55%,rgba(6,9,8,.80) 100%)}
+.scrim{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(8,11,10,.92) 0%,rgba(8,11,10,.76) 28%,rgba(8,11,10,.34) 52%,rgba(8,11,10,0) 76%)}
+.grain{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.28;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
+
+/* ---------- 序厅 ---------- */
+.intro{background:radial-gradient(120% 100% at 50% 20%,#18201d 0%,#0b0f0e 62%)}
+.intro .glow{position:absolute;width:76vmax;height:76vmax;left:50%;top:44%;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(176,138,90,.20),rgba(176,138,90,0) 62%);filter:blur(30px);z-index:-1;
+  animation:breathe 9s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.96)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+.intro-inner{width:100%;max-width:1080px;margin:0 auto;padding:0 30px}
+.kicker{font-size:10px;letter-spacing:.42em;color:var(--copper-soft);text-transform:uppercase;margin-bottom:26px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,5.2vw,60px);line-height:1.28;letter-spacing:.01em;color:#fff;margin-bottom:22px}
+h1 em{font-style:normal;color:var(--copper-soft)}
+.intro p.lede{font-size:clamp(13px,1.6vw,15px);line-height:1.95;color:rgba(239,236,228,.68);max-width:34em}
+.enter{margin-top:42px;display:inline-flex;align-items:center;gap:14px;cursor:pointer;background:none;border:0;color:var(--paper);font-family:inherit}
+.enter .ring{width:52px;height:52px;border:1px solid rgba(239,236,228,.4);border-radius:50%;display:grid;place-items:center;position:relative;transition:.35s}
+.enter .ring:before{content:"";width:0;height:0;border-left:7px solid var(--paper);border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:3px;transition:.35s}
+.enter:hover .ring{background:var(--copper);border-color:var(--copper);transform:scale(1.06)}
+.enter:hover .ring:before{border-left-color:#16110b}
+.enter span{font-size:12.5px;letter-spacing:.16em;color:rgba(239,236,228,.8)}
+.hint-scroll{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);font-size:10px;letter-spacing:.3em;color:rgba(239,236,228,.4);
+  display:flex;flex-direction:column;align-items:center;gap:8px}
+.hint-scroll i{width:1px;height:34px;background:linear-gradient(180deg,rgba(239,236,228,.55),transparent);animation:drop 2.2s infinite}
+@keyframes drop{0%{transform:scaleY(.2);transform-origin:top;opacity:0}40%{opacity:1}100%{transform:scaleY(1);transform-origin:top;opacity:0}}
+
+/* ---------- 场景文字 ---------- */
+.stage-inner{position:relative;width:100%;max-width:1180px;margin:0 auto;padding:0 30px 0 30px}
+.chapter{position:absolute;top:50%;left:30px;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--serif);
+  font-size:12px;letter-spacing:.5em;color:rgba(239,236,228,.38)}
+.num{position:absolute;left:30px;bottom:44px;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.2em;color:rgba(239,236,228,.42)}
+.copy{position:relative;max-width:min(560px,52vw);opacity:0;transform:translateY(26px);transition:opacity 1s .25s,transform 1s .25s}
+.copy:before{content:"";position:absolute;inset:-46px -90px -46px -54px;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 26% 50%,rgba(6,9,8,.80) 0%,rgba(6,9,8,.52) 48%,rgba(6,9,8,0) 74%);filter:blur(6px)}
+.stage.in .copy{opacity:1;transform:none}
+.copy h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,4vw,44px);line-height:1.35;margin-bottom:16px;text-shadow:0 2px 34px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.35)}
+.copy p{font-size:13.5px;line-height:1.95;color:rgba(239,236,228,.74);max-width:31em;text-shadow:0 1px 20px rgba(0,0,0,.65)}
+.copy .meta{margin-top:20px;display:flex;flex-wrap:wrap;gap:20px;font-size:11px;letter-spacing:.12em;color:rgba(239,236,228,.5)}
+.copy .meta b{color:var(--copper-soft);font-weight:500}
+
+/* ---------- 热点 ---------- */
+.hot{position:absolute;width:26px;height:26px;border:0;background:none;cursor:pointer;z-index:5;opacity:0;transition:opacity .6s .5s}
+.stage.in .hot{opacity:1}
+.hot i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(239,236,228,.7);display:block}
+.hot i:after{content:"";position:absolute;inset:50%;width:5px;height:5px;margin:-2.5px;background:var(--copper-soft);border-radius:50%}
+.hot:before{content:"";position:absolute;inset:-3px;border-radius:50%;border:1px solid rgba(216,187,146,.5);animation:pulse 2.8s infinite}
+@keyframes pulse{0%{transform:scale(.75);opacity:.9}70%{transform:scale(1.65);opacity:0}100%{opacity:0}}
+.hot:hover i{background:rgba(216,187,146,.18)}
+.tip{position:absolute;z-index:8;width:228px;background:rgba(14,18,17,.94);border:1px solid var(--line);padding:14px 16px;
+  backdrop-filter:blur(10px);opacity:0;transform:translateY(8px);pointer-events:none;transition:.28s}
+.tip.on{opacity:1;transform:none}
+.tip h4{font-size:12px;letter-spacing:.08em;color:var(--copper-soft);margin-bottom:6px;font-weight:500}
+.tip p{font-size:11.5px;line-height:1.8;color:rgba(239,236,228,.72)}
+
+/* ---------- 接待官 ---------- */
+.guide{position:fixed;left:28px;bottom:26px;z-index:55;width:min(380px,calc(100vw - 56px));
+  background:rgba(12,16,15,.72);border:1px solid rgba(239,236,228,.14);backdrop-filter:blur(16px) saturate(120%);
+  padding:15px 17px 14px;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.guide.hidden{transform:translateY(140%);opacity:0;pointer-events:none}
+.g-top{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.orb{width:26px;height:26px;position:relative;flex-shrink:0}
+.orb b{position:absolute;inset:0;border:1px solid rgba(216,187,146,.55);border-radius:50%;animation:spin 14s linear infinite}
+.orb b:after{content:"";position:absolute;top:-2px;left:50%;width:4px;height:4px;margin-left:-2px;background:var(--copper-soft);border-radius:50%}
+.orb i{position:absolute;inset:7px;border-radius:50%;background:radial-gradient(circle,rgba(216,187,146,.9),rgba(176,138,90,.15));animation:breathe2 3.4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes breathe2{0%,100%{opacity:.5;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
+.g-name{font-size:10.5px;letter-spacing:.2em;color:rgba(239,236,228,.55);text-transform:uppercase}
+.g-name b{color:var(--paper);font-weight:500;letter-spacing:.14em}
+.g-tools{margin-left:auto;display:flex;gap:4px}
+.g-tools button{width:26px;height:26px;border:1px solid rgba(239,236,228,.16);background:none;color:rgba(239,236,228,.6);
+  cursor:pointer;display:grid;place-items:center;font-size:10px;border-radius:50%;transition:.2s;font-family:inherit}
+.g-tools button:hover{color:var(--paper);border-color:rgba(239,236,228,.4)}
+.g-tools button.on{background:var(--copper);border-color:var(--copper);color:#16110b}
+.g-text{font-size:12.5px;line-height:1.85;color:rgba(239,236,228,.84);min-height:3.7em}
+.g-text .cursor{display:inline-block;width:5px;height:12px;background:var(--copper-soft);margin-left:2px;vertical-align:-1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.g-more{margin-top:10px;display:flex;gap:7px;flex-wrap:wrap}
+.g-more button{font-size:10.5px;padding:5px 10px;border:1px solid rgba(239,236,228,.16);background:none;color:rgba(239,236,228,.6);
+  cursor:pointer;border-radius:999px;font-family:inherit;transition:.2s}
+.g-more button:hover{border-color:var(--copper);color:var(--copper-soft)}
+.qa{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.qa.open{max-height:340px;overflow-y:auto}
+.qa .q{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid rgba(239,236,228,.1);
+  padding:9px 0;color:rgba(239,236,228,.7);font-size:11.5px;cursor:pointer;font-family:inherit}
+.qa .q:hover{color:var(--copper-soft)}
+
+/* ---------- 罗盘 ---------- */
+.compass{position:fixed;right:30px;bottom:30px;z-index:55;display:flex;flex-direction:column;gap:11px;align-items:flex-end}
+.compass button{display:flex;align-items:center;gap:9px;padding:3px 0;background:none;border:0;cursor:pointer;color:rgba(239,236,228,.34);
+  font-size:10px;letter-spacing:.16em;font-family:inherit;transition:.25s;padding:0}
+.compass button em{font-style:normal;opacity:0;transition:.25s;transform:translateX(6px)}
+.compass button i{width:1.5px;height:11px;background:rgba(239,236,228,.3);transition:.3s}
+.compass button:hover{color:var(--paper)}
+.compass button:hover em{opacity:1;transform:none}
+.compass button.on{color:var(--copper-soft)}
+.compass button.on i{height:24px;background:var(--copper)}
+.compass button.on em{opacity:1;transform:none}
+
+/* ---------- 尾声 ---------- */
+.end{background:radial-gradient(110% 90% at 50% 0%,#1b2320,#0b0f0e 70%);align-items:flex-start;padding:11vh 0 0;height:auto;min-height:100svh;overflow:visible}
+.end-inner{max-width:900px;margin:0 auto;padding:0 30px 190px;width:100%}
+.end h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,4.4vw,46px);line-height:1.4;margin-bottom:18px}
+.end p{font-size:13.5px;line-height:1.9;color:rgba(239,236,228,.68);max-width:32em}
+.form{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(239,236,228,.12);border:1px solid rgba(239,236,228,.12)}
+.form div{background:rgba(11,15,14,.62);padding:13px 15px;border-bottom:1px solid rgba(239,236,228,.06)}
+.form label{display:block;font-size:10px;letter-spacing:.18em;color:rgba(239,236,228,.58);margin-bottom:5px}
+.form input,.form select{width:100%;background:none;border:0;color:var(--paper);font-size:13px;font-family:inherit;outline:none}
+.form input::placeholder{color:rgba(239,236,228,.28)}
+.form select option{background:#141917;color:var(--paper)}
+.form .full{grid-column:1/-1}
+.actions{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--copper);color:#16110b;border:0;padding:12px 24px;font-size:12.5px;letter-spacing:.14em;cursor:pointer;
+  font-family:inherit;transition:.25s}
+.btn:hover{background:var(--copper-soft)}
+.btn.ghost{background:none;border:1px solid rgba(239,236,228,.25);color:rgba(239,236,228,.8)}
+.btn.ghost:hover{border-color:var(--copper);color:var(--copper-soft)}
+.result{margin-top:16px;font-size:11.5px;line-height:1.9;color:var(--copper-soft);min-height:1.4em}
+.addr{margin-top:38px;padding-top:18px;border-top:1px solid rgba(239,236,228,.12);display:flex;gap:26px;flex-wrap:wrap;
+  font-size:11px;letter-spacing:.1em;color:rgba(239,236,228,.45)}
+.addr b{color:rgba(239,236,228,.8);font-weight:400}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:900px){
+  .copy{max-width:100%}
+  .chapter{display:none}
+  .num{display:none}
+  .compass{display:none}
+  .guide{left:0;right:0;bottom:0;width:100%;border-left:0;border-right:0;border-bottom:0;
+    padding:13px 16px calc(13px + env(safe-area-inset-bottom));background:rgba(10,14,13,.9)}
+  .g-text{font-size:11.5px;line-height:1.75;min-height:3.2em;max-height:6.4em;overflow:hidden}
+  .stage-inner{padding:0 22px}
+  .form{grid-template-columns:1fr}
+  .end-inner{padding:0 22px}
+  .header.top{padding:16px 20px}
+  .intro-inner{padding:0 24px}
+  .tip{width:200px}
+  .bg img{object-position:var(--pos,50% 50%)}
+  .hot{display:none}
+  .kicker{letter-spacing:.28em;font-size:9px;line-height:1.9;margin-bottom:18px}
+  .scrim{background:linear-gradient(0deg,rgba(8,11,10,.96) 0%,rgba(8,11,10,.8) 42%,rgba(8,11,10,.25) 70%,rgba(8,11,10,0) 86%)}
+  .stage{align-items:flex-end;padding-bottom:calc(192px + env(safe-area-inset-bottom))}
+  .copy h2{font-size:clamp(24px,7vw,32px)}
+  .copy p{font-size:12.5px;line-height:1.85}
+  .copy .meta{font-size:10px;gap:12px;margin-top:14px}
+  .end{align-items:flex-start!important;padding:9vh 0 0!important}
+  .end-inner{padding:0 22px calc(186px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="prog"></div>
+<div class="grain"></div>
+
+<header class="top">
+  <div class="brand"><b>nobilia house</b><span>滨江 · 城市展厅</span></div>
+  <div class="counter"><b id="cur">01</b> / 06</div>
+</header>
+
+<main id="scroller" class="scroller">
+
+  <!-- 0 序厅 -->
+  <section class="stage intro" data-scene="序厅">
+    <div class="glow"></div>
+    <div class="intro-inner">
+      <div class="kicker">Nobilia House · Binjiang · Hangzhou</div>
+      <h1>先进来坐一会儿。<br>剩下的，<em>我陪您看。</em></h1>
+      <p class="lede">这是 nobilia house 在滨江的城市展厅。四个空间，一位接待官，大概三分钟。<br>不用记参数，也不用急着问价——先看看一个厨房，能好用到什么程度。</p>
+      <button class="enter" id="enter"><span class="ring"></span><span>开始参观</span></button>
+    </div>
+    <div class="hint-scroll"><span>SCROLL</span><i></i></div>
+  </section>
+
+  <!-- 1 入口 -->
+  <section class="stage" data-scene="入口" data-tip="1">
+    <div class="scrim"></div>
+    <div class="bg"><img src="img/p1.jpg" style="--pos:35% 50%" alt="展厅入口与迎宾立牌" loading="eager"></div>
+    <div class="stage-inner">
+      <div class="chapter">入口 · 门厅</div>
+      <div class="num">01 / 04</div>
+      <div class="copy">
+        <h2>进门先不看柜子，<br>先让眼睛歇一下。</h2>
+        <p>左手边这道深色墙，是我们特意留白的。业主从电梯出来，先在暗处站两秒，再走进光里——这是一个家该有的节奏。</p>
+        <div class="meta"><span><b>材质</b> 哑光艺术涂料 · 木饰面</span><span><b>光线</b> 2700K 洗墙</span></div>
+      </div>
+      <button class="hot" style="left:33%;top:79%" data-t="a"><i></i></button>
+      <div class="tip" id="tip-a"><h4>迎宾立牌</h4><p>今天这场是兴耀潮起江南业主的专场。平时这里也接待散客，提前说一声，留个位置。</p></div>
+    </div>
+  </section>
+
+  <!-- 2 洽谈 -->
+  <section class="stage" data-scene="洽谈区">
+    <div class="scrim"></div>
+    <div class="bg"><img src="img/p2.jpg" style="--pos:50% 55%" alt="展厅洽谈区长桌与吊灯" loading="lazy"></div>
+    <div class="stage-inner">
+      <div class="chapter">洽谈 · 长桌</div>
+      <div class="num">02 / 04</div>
+      <div class="copy">
+        <h2>这张长桌，<br>才是这个展厅的中心。</h2>
+        <p>色板、图纸、样品，都摊在这儿谈。头顶那组灯是手工吹制的玻璃，光落在木头上不刺眼——谈两个小时，眼睛不累。</p>
+        <div class="meta"><span><b>桌面</b> 整块实木</span><span><b>座椅</b> 马鞍皮 · 黄铜脚</span><span><b>墙面</b> 微水泥</span></div>
+      </div>
+      <button class="hot" style="left:63%;top:33%" data-t="b"><i></i></button>
+      <div class="tip" id="tip-b"><h4>玻璃吊灯</h4><p>六角形，手工吹制，每一只的纹理都不一样。装在家里，晚上只开它一组就够。</p></div>
+    </div>
+  </section>
+
+  <!-- 3 中岛 -->
+  <section class="stage" data-scene="中岛">
+    <div class="scrim"></div>
+    <div class="bg"><img src="img/p3.jpg" style="--pos:62% 50%" alt="深灰柜体与玻璃展示柜" loading="lazy"></div>
+    <div class="stage-inner">
+      <div class="chapter">厨房 · 中岛</div>
+      <div class="num">03 / 04</div>
+      <div class="copy">
+        <h2>深灰是底色，<br>木纹是留给人的那一块。</h2>
+        <p>整面哑光深灰柜体，中间断开一段木纹开放格——常用的杯子、茶具伸手就够。玻璃展示柜里不是样板，是这里平时真的在用的东西。</p>
+        <div class="meta"><span><b>柜体</b> 哑光深灰 · 无拉手</span><span><b>开放格</b> 橡木饰面 · 内嵌灯带</span><span><b>台面</b> 石英石</span></div>
+      </div>
+      <button class="hot" style="left:66%;top:38%" data-t="c"><i></i></button>
+      <div class="tip" id="tip-c"><h4>无拉手设计</h4><p>柜门做斜切免拉手，走道再窄也不会磕到。代价是门板工艺要求高，便宜的做不出来。</p></div>
+    </div>
+  </section>
+
+  <!-- 4 西厨 -->
+  <section class="stage" data-scene="岛台">
+    <div class="scrim"></div>
+    <div class="bg"><img src="img/p4.jpg" style="--pos:50% 58%" alt="西厨岛台与开放格" loading="lazy"></div>
+    <div class="stage-inner">
+      <div class="chapter">西厨 · 岛台</div>
+      <div class="num">04 / 04</div>
+      <div class="copy">
+        <h2>一个厨房好不好用，<br>要在这儿站十分钟。</h2>
+        <p>台面一整块石英石，转角没有接缝。绿色铸铁锅是业主自己带来的——我们不放样板间的假水果，放真花，因为这里真的在做饭、泡茶、待客。</p>
+        <div class="meta"><span><b>台面</b> 整块石英石 · 无接缝</span><span><b>墙面</b> 木饰面 + 黑色开放架</span><span><b>设备</b> 嵌入式蒸烤 · 下排烟</span></div>
+      </div>
+      <button class="hot" style="left:30%;top:62%" data-t="d"><i></i></button>
+      <div class="tip" id="tip-d"><h4>无接缝台面</h4><p>三米多的台面整块下料，中间不拼接。水不会渗进缝里，也不会用两年就发黑。</p></div>
+    </div>
+  </section>
+
+  <!-- 5 尾声 -->
+  <section class="stage end" data-scene="预约">
+    <div class="end-inner">
+      <div class="kicker">Next Step</div>
+      <h2>下一次，<br>带您家的户型图来。</h2>
+      <p>我们在这张桌子上把尺寸量了，四十八小时给您一版方案——不着急定，先看看您家能变成什么样。</p>
+
+      <div class="form">
+        <div><label>怎么称呼</label><input id="f-name" placeholder="王女士 / 先生"></div>
+        <div><label>手机</label><input id="f-tel" inputmode="tel" placeholder="用于回电确认时间"></div>
+        <div><label>小区 / 楼盘</label><input id="f-addr" placeholder="如 兴耀潮起江南"></div>
+        <div><label>期望到店时间</label>
+          <select id="f-time">
+            <option>这周末</option><option>工作日晚间</option><option>下周</option><option>先线上聊</option>
+          </select>
+        </div>
+        <div class="full"><label>想先解决什么</label><input id="f-need" placeholder="如：旧厨房改造 / 新房整装 / 只想看看"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="submit">生成预约信息</button>
+        <button class="btn ghost" id="copy">复制发给顾问</button>
+        <button class="btn ghost" id="share">分享给家人</button>
+      </div>
+      <div class="result" id="result"></div>
+
+      <div class="addr">
+        <span><b>展厅</b> nobilia house · 杭州滨江</span>
+        <span><b>地址</b> 兴耀潮起江南 城市展厅</span>
+        <span><b>接待</b> 预约制 · 每日 10:00–19:00</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 接待官 -->
+<div class="guide" id="guide">
+  <div class="g-top">
+    <div class="orb"><b></b><i></i></div>
+    <div class="g-name">接待官 · <b>小柏</b></div>
+    <div class="g-tools">
+      <button id="voice" title="让接待官读出来">声</button>
+      <button id="ask" title="问一个问题">问</button>
+    </div>
+  </div>
+  <div class="g-text" id="gtext"></div>
+  <div class="qa" id="qa">
+    <button class="q" data-q="0">这套展厅具体在哪儿？</button>
+    <button class="q" data-q="1">柜体到底是什么材料？</button>
+    <button class="q" data-q="2">大概什么价位？</button>
+    <button class="q" data-q="3">能按我家尺寸定制吗？</button>
+    <button class="q" data-q="4">从量尺到装好要多久？</button>
+    <button class="q" data-q="5">旧厨房能改吗？</button>
+  </div>
+</div>
+
+<!-- 罗盘 -->
+<div class="compass" id="compass">
+  <button data-go="0"><em>序厅</em><i></i></button>
+  <button data-go="1"><em>入口</em><i></i></button>
+  <button data-go="2"><em>洽谈</em><i></i></button>
+  <button data-go="3"><em>中岛</em><i></i></button>
+  <button data-go="4"><em>西厨</em><i></i></button>
+  <button data-go="5"><em>预约</em><i></i></button>
+</div>
+
+<script>
+(function(){
+  var scenes=[0,1,2,3,4,5];
+  var stageEls=[].slice.call(document.querySelectorAll('.stage'));
+  var guide=document.getElementById('guide');
+  var gtext=document.getElementById('gtext');
+  var prog=document.getElementById('prog');
+  var cur=document.getElementById('cur');
+  var compass=[].slice.call(document.querySelectorAll('.compass button'));
+  var qa=document.getElementById('qa');
+
+  var LINES=[
+    "欢迎。我是这儿的接待官，叫我小柏就行。\n不用急，我陪您从门口走到厨房，大概三分钟。",
+    "先看门口。左边这道深色墙是特意留白的——从电梯出来先在暗处站两秒，再走进光里，这是一个家该有的节奏。",
+    "这张长桌才是展厅的中心。色板、图纸、样品都摊在这儿谈。头顶的灯是手工吹制的，光落在木头上不刺眼，谈两个小时眼睛不累。",
+    "深灰是底色，中间那段木纹是留给人的。常用的杯子伸手就够，玻璃柜里的东西不是样板，是这里平时真的在用的。",
+    "最后是这方岛台。三米多的台面整块下料，中间不拼缝——水渗不进去，用十年也不会发黑。",
+    "就走到这儿。下次带户型图来，我们在这张桌子上把尺寸量了，四十八小时给您一版方案。"
+  ];
+
+  var QAS=[
+    "在杭州滨江，兴耀潮起江南的城市展厅，预约制。您来之前跟我说一声，我给您留位置。",
+    "主体是德国原厂的板材，表面这层哑光深灰是饰面，中间那段是橡木开放格，玻璃柜是铝合金细框。现场能摸到，比我说得准。",
+    "按套算，柜体、台面、电器三块分开报。同样面积选材不同差得挺多，所以我一般不先给数字——量完尺，四十八小时给您一版明细。",
+    "能。这展厅里没有一件是标准尺寸，全是按空间改的。您带户型图来，我们把转角、管道、梁的位置都避开。",
+    "量尺出图两三周，生产和运输看柜体与台面的排期，安装一般两到三天。具体我按您家的方案给您排时间表。",
+    "能，而且这是多数业主的情况。拆改、水电、台面开孔我们都会在现场先看一遍，再定哪些能留、哪些必须换。"
+  ];
+
+  var idx=-1, typing=null, voiceOn=false;
+
+  function type(text){
+    if(typing) clearInterval(typing);
+    gtext.textContent='';
+    var i=0, span=document.createElement('span');
+    var cursor=document.createElement('span'); cursor.className='cursor';
+    gtext.appendChild(span); gtext.appendChild(cursor);
+    typing=setInterval(function(){
+      i++;
+      span.textContent=text.slice(0,i);
+      if(i>=text.length){clearInterval(typing);typing=null;cursor.remove();}
+    },26);
+    if(voiceOn) speak(text);
+  }
+
+  var synth=window.speechSynthesis;
+  function speak(t){
+    if(!synth) return;
+    synth.cancel();
+    var u=new SpeechSynthesisUtterance(t.replace(/\n/g,'，'));
+    u.lang='zh-CN'; u.rate=.94; u.pitch=.98;
+    var vs=synth.getVoices().filter(function(v){return /zh|Chinese/i.test(v.lang)});
+    if(vs.length) u.voice=vs[0];
+    synth.speak(u);
+  }
+
+  function go(n){
+    if(n===idx) return;
+    idx=n;
+    cur.textContent=('0'+(n+1)).slice(-2);
+    compass.forEach(function(b,i){b.classList.toggle('on',i===n)});
+    if(n===0){
+      guide.classList.add('hidden');
+    }else{
+      guide.classList.remove('hidden');
+      type(LINES[n]||'');
+    }
+    qa.classList.remove('open');
+  }
+
+  // 进入视口
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      var i=stageEls.indexOf(e.target);
+      if(e.isIntersecting && e.intersectionRatio>.55){
+        e.target.classList.add('in');
+        go(i);
+      }else if(e.intersectionRatio<.25){
+        e.target.classList.remove('in');
+      }
+    });
+  },{threshold:[0,.25,.55,.75]});
+  stageEls.forEach(function(s){io.observe(s)});
+
+  // 进度
+  var hd=document.querySelector('header.top');
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    var p=h>0?window.scrollY/h:0;
+    prog.style.width=(p*100)+'%';
+    hd.classList.toggle('solid',window.scrollY>60);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  // 鼠标视差
+  var mx=0,my=0,tx=0,ty=0;
+  window.addEventListener('mousemove',function(e){
+    mx=(e.clientX/window.innerWidth-.5); my=(e.clientY/window.innerHeight-.5);
+  },{passive:true});
+  (function loop(){
+    tx+=(mx-tx)*.06; ty+=(my-ty)*.06;
+    var v=document.querySelector('.stage.in .bg img');
+    if(v){ v.style.setProperty('--px',(-tx*16).toFixed(2)+'px'); v.style.setProperty('--py',(-ty*14).toFixed(2)+'px'); }
+    requestAnimationFrame(loop);
+  })();
+
+  // 进入按钮
+  document.getElementById('enter').addEventListener('click',function(){
+    stageEls[1].scrollIntoView({behavior:'smooth'});
+  });
+
+  // 罗盘
+  compass.forEach(function(b){
+    b.addEventListener('click',function(){
+      stageEls[+b.dataset.go].scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  // 热点
+  [].forEach.call(document.querySelectorAll('.hot'),function(h){
+    h.addEventListener('click',function(ev){
+      ev.stopPropagation();
+      var tip=document.getElementById('tip-'+h.dataset.t);
+      var on=tip.classList.contains('on');
+      [].forEach.call(document.querySelectorAll('.tip'),function(t){t.classList.remove('on')});
+      if(!on){
+        var r=h.getBoundingClientRect();
+        tip.style.left=Math.min(r.left+30,window.innerWidth-250)+'px';
+        tip.style.top=Math.max(r.top-70,70)+'px';
+        tip.classList.add('on');
+      }
+    });
+  });
+  document.addEventListener('click',function(){
+    [].forEach.call(document.querySelectorAll('.tip'),function(t){t.classList.remove('on')});
+  });
+
+  // 问答
+  var askBtn=document.getElementById('ask');
+  askBtn.addEventListener('click',function(){
+    qa.classList.toggle('open');
+    askBtn.classList.toggle('on',qa.classList.contains('open'));
+  });
+  [].forEach.call(document.querySelectorAll('.qa .q'),function(b){
+    b.addEventListener('click',function(){
+      type(QAS[+b.dataset.q]);
+      qa.classList.remove('open');
+      askBtn.classList.remove('on');
+    });
+  });
+
+  // 语音
+  var vBtn=document.getElementById('voice');
+  vBtn.addEventListener('click',function(){
+    voiceOn=!voiceOn;
+    vBtn.classList.toggle('on',voiceOn);
+    if(!voiceOn && synth) synth.cancel();
+    if(voiceOn) speak(gtext.textContent||LINES[Math.max(idx,0)]);
+  });
+
+  // 预约
+  var result=document.getElementById('result');
+  function build(){
+    var n=document.getElementById('f-name').value.trim()||'（未填）';
+    var t=document.getElementById('f-tel').value.trim()||'（未填）';
+    var a=document.getElementById('f-addr').value.trim()||'（未填）';
+    var w=document.getElementById('f-time').value;
+    var need=document.getElementById('f-need').value.trim()||'（未填）';
+    return '预约参观 nobilia house 滨江展厅\n称呼：'+n+'\n手机：'+t+'\n小区：'+a+'\n期望时间：'+w+'\n想先解决：'+need;
+  }
+  document.getElementById('submit').addEventListener('click',function(){
+    var t=build();
+    result.textContent='已生成。点「复制发给顾问」粘贴给接待您的顾问即可。';
+    result.dataset.text=t;
+  });
+  document.getElementById('copy').addEventListener('click',function(){
+    var txt=result.dataset.text||build();
+    var done=function(){result.textContent='已复制，发给顾问就行。'};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(fb);}else fb();
+    function fb(){
+      var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');done();}catch(e){result.textContent='请长按选择上面的文字复制。'}
+      document.body.removeChild(ta);
+    }
+  });
+  document.getElementById('share').addEventListener('click',function(){
+    var url=location.href,btn=this;
+    if(navigator.share){navigator.share({title:'nobilia house · 滨江',text:'这个展厅可以先用手机走一遍。',url:url}).catch(function(){});}
+    else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){btn.textContent='链接已复制';setTimeout(function(){btn.textContent='分享给家人';},1800);});}
+  });
+
+  // 预加载
+  ['img/p1.jpg','img/p2.jpg','img/p3.jpg','img/p4.jpg'].forEach(function(s){var i=new Image();i.src=s;});
+})();
+</script>
+</body>
+</html>
