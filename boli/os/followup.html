@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Follow-up 跟进 · 柏丽家居客户经营系统</title>
+<link rel="stylesheet" href="app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e1c33'%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23c9a45c' font-family='Georgia'%3EB%3C/text%3E%3C/svg%3E">
+<style>@media(max-width:860px){#f-rhythm{grid-template-columns:1fr 1fr!important}}@media(max-width:480px){#f-rhythm{grid-template-columns:1fr!important}}.task{border:1px solid var(--line);border-radius:11px;padding:13px 15px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}.task .pri{width:6px;align-self:stretch;border-radius:4px;flex-shrink:0}.task .tx{flex:1}.task h4{font-size:14px;color:var(--navy);margin-bottom:3px}.task p{font-size:12px;color:var(--muted);line-height:1.7}.rc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}.rc b{color:var(--gold);font-size:12px;letter-spacing:.5px}.rc h4{font-size:15px;color:var(--navy);margin:6px 0}.rc p{font-size:12px;color:var(--muted)}</style>
+</head>
+<body>
+<div class="topbar"><div class="tb">
+  <div class="logo">柏丽家居 <b>·</b> 客户经营系统<small>QINGXIU / YUNFAN OS</small></div>
+  <nav><a href="index.html">经营总台</a><a href="stores.html">门店 · 案例</a><a href="booking.html">预约到店</a><a href="survey.html">需求采集</a><a href="handle.html">门店接待 · 实时方案</a><a href="proposal.html">方案交付</a><a href="followup.html" class="on">Follow-up</a><a href="crm.html">客户管理</a></nav>
+  <a class="home" href="https://sinyu1998-eng.github.io/boli/" target="_blank" rel="noopener">← 品牌主页</a>
+</div></div>
+
+<header class="pagehd"><div class="wrap">
+  <span class="stage-tag st-per">② 说服 · PERSUADE</span>
+  <div class="kicker">FOLLOW-UP · 长周期不冷场、不掉单</div>
+  <h1>1–3 月的决策期里，跟进不能靠记性</h1>
+  <p class="sub">高定客单高、决策周期长，客户散在 150 个展厅、私域和异业推荐里。跟进台按 SLA 排出该联系的人，给出下一句该说什么，并把每次跟进写回同一客户档案。</p>
+</div></header>
+
+
+<section class="blk"><div class="wrap">
+  <div class="kpis" id="f-kpis"></div>
+</div></section>
+
+<section class="blk" style="padding-top:6px"><div class="wrap"><div class="split">
+  <div class="card">
+    <div class="sec-h"><h2>今日跟进任务（按优先级）</h2><p>规则：新线索 24h 内首联、方案交付 3 日内问反馈、7 天未推进标掉单风险。</p></div>
+    <div id="f-tasks"></div>
+  </div>
+  <div>
+    <div class="card" style="margin-bottom:14px">
+      <div class="sec-h"><h2 style="font-size:16px">记一次跟进</h2><p>写回客户档案，阶段自动流转到「跟进中」</p></div>
+      <div class="field"><label>客户</label><select id="f-cid"></select></div>
+      <div class="field"><label>跟进方式</label><select id="f-type"><option>电话</option><option>微信</option><option>到店复访</option><option>方案沟通</option><option>报价跟进</option></select></div>
+      <div class="field"><label>沟通记录</label><textarea id="f-note" placeholder="客户说了什么、顾虑在哪、下一步…"></textarea></div>
+      <div class="field"><label>下一步动作</label><input id="f-next" placeholder="如 12-08 带样板复访 / 补电器清单"></div>
+      <button class="btn" id="f-add">记录跟进 →</button>
+    </div>
+    <div class="card">
+      <div class="sec-h"><h2 style="font-size:16px">话术提示（讲生活场景）</h2></div>
+      <ul class="list-unstyled">
+        <li>比价中的客户：不降价，回到「交付确定性」——环保报告、德国原产、工期与售后。</li>
+        <li>未定风格：发 2–3 个同小区/同户型的实景案例，让客户对号入座。</li>
+        <li>到店前：先发线上需求采集表，把「问需求」的时间换成「讲方案」。</li>
+        <li>长辈同住、养宠、藏品展示：这些细节写进方案，比参数更能说服。</li>
+      </ul>
+    </div>
+  </div>
+</div></div></section>
+
+<section class="blk" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><h2>跟进节奏建议</h2><p>对齐 1–3 月设计商务、3–4 月供货安装的长周期。</p></div>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr)" id="f-rhythm"></div>
+</div></section>
+
+
+<footer class="ft"><div class="wrap">
+  <b>柏丽家居 · 客户经营系统（演示版）</b>　|　编制：2026-12-03　|　全部客户、方案、跟进数据为模拟演示，不含真实客户信息。<br>
+  事实依据：企查查公示页、《德国柏丽大家居定制客户需求调研表》(34 项)、12/2 需求沟通纪要、12/3 展厅参观纪要、现场实拍与视频。正式商用需由云帆接门店语音转写、产品库、价格库与柏丽现有 CRM/ERP；品牌、地址与联系方式对外发布前请经柏丽家居书面确认。
+  <div class="flinks">
+    <a href="https://sinyu1998-eng.github.io/boli/">品牌主页</a>
+    <a href="https://sinyu1998-eng.github.io/boli/plan/">整体方案总览</a>
+    <a href="https://sinyu1998-eng.github.io/boli/workbench.html">云上工作台</a>
+    <a href="https://sinyu1998-eng.github.io/boli/experience/">现场 3D 体验</a>
+    <a href="index.html">返回总台</a>
+  </div>
+</div></footer>
+
+<div class="toast" id="toast"></div>
+<script src="store.js"></script>
+<script>
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(function(){t.classList.remove('show');},2200);}
+function copyTxt(txt,okMsg){
+  var done=function(){toast(okMsg||'已复制到剪贴板');};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(fb);}else fb();
+  function fb(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast('请长按选择文字复制');}document.body.removeChild(ta);}
+}
+</script>
+
+<script>
+(function(){
+  var db=OS.load();
+  var tasks=[];
+  db.customers.forEach(function(c){
+    if(c.risk)tasks.push({p:3,c:c,t:'掉单风险',d:c.risk+'　|　'+c.next});
+    if(c.owner==='待分配')tasks.push({p:3,c:c,t:'新线索未分配',d:'24h 内完成首次联系并补建客户档案'});
+    if(c.stage==='已预约'||c.stage==='新线索')tasks.push({p:2,c:c,t:'到店前跟进',d:'推送线上需求采集表，减少现场问诊时间'});
+    else if(c.stage==='方案已交付')tasks.push({p:2,c:c,t:'问方案反馈',d:c.next});
+    else if(c.stage==='跟进中')tasks.push({p:c.risk?3:1,c:c,t:'常规跟进',d:c.next});
+    else if(c.stage==='已接待')tasks.push({p:2,c:c,t:'出方案',d:c.next});
+    else if(c.stage==='需求已采集')tasks.push({p:1,c:c,t:'邀约到店',d:c.next});
+  });
+  tasks.sort(function(a,b){return b.p-a.p;});
+  var pc={3:'var(--red)',2:'var(--amber)',1:'var(--blue)'};
+  var lv={3:'高',2:'中',1:'低'};
+  document.getElementById('f-tasks').innerHTML=tasks.slice(0,9).map(function(t){
+    return '<div class="task"><div class="pri" style="background:'+pc[t.p]+'"></div><div class="tx"><h4>'+t.c.name+'（'+t.c.id+'）· '+t.t+' <span class="tag '+(t.p===3?'t-red':t.p===2?'t-gold':'t-blue')+'">'+lv[t.p]+'优先</span></h4><p>'+t.d+'</p></div><a class="btn sm ghost" href="crm.html">查看档案</a></div>';
+  }).join('');
+  document.getElementById('f-kpis').innerHTML=[
+    ['r',tasks.filter(function(t){return t.p===3;}).length,'高优先','掉单风险/未分配'],
+    ['a',tasks.filter(function(t){return t.p===2;}).length,'今日待办','到店前/问反馈/出方案'],
+    ['',db.customers.filter(function(c){return c.stage==='跟进中';}).length,'跟进中','长周期客户'],
+    ['g',db.customers.filter(function(c){return c.stage==='已成交';}).length,'已成交','进入交付监测'],
+  ].map(function(k){return '<div class="kpi '+k[0]+'"><b>'+k[1]+'</b><span>'+k[2]+'</span><div class="dl muted">'+k[3]+'</div></div>';}).join('');
+  var RY=[
+    ['T+0 · 到店当天','交付一页方案 + 需求记录表；确认顾虑四件事（环保/原产/售后/工期）。'],
+    ['T+3 天','问方案反馈，补电器型号与门板色；发同户型实景案例。'],
+    ['T+7～14 天','邀约带户型图复访，用酷家乐出图；推进到报价。'],
+    ['1–3 月 · 决策期','每次跟进写回档案；7 天无进展自动标黄，介入店长辅导。'],
+  ];
+  document.getElementById('f-rhythm').innerHTML=RY.map(function(x){return '<div class="rc"><b>FOLLOW-UP</b><h4>'+x[0]+'</h4><p>'+x[1]+'</p></div>';}).join('');
+  var sel=document.getElementById('f-cid');
+  sel.innerHTML=db.customers.map(function(c){return '<option value="'+c.id+'">'+c.name+'（'+c.id+' · '+c.stage+'）</option>';}).join('');
+  document.getElementById('f-add').addEventListener('click',function(){
+    var note=document.getElementById('f-note').value.trim(),next=document.getElementById('f-next').value.trim();
+    if(!note){toast('请填写沟通记录');return;}
+    OS.addFollow(sel.value,{d:'12-03',t:document.getElementById('f-type').value,note:note,by:'顾问',next:next||'待定'});
+    toast('跟进已记录，阶段更新为「跟进中」');
+    document.getElementById('f-note').value='';document.getElementById('f-next').value='';
+    setTimeout(function(){location.reload();},700);
+  });
+})();
+</script>
+</body>
+</html>

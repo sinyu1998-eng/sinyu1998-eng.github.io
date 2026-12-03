@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>经营总台 · 柏丽家居客户经营系统</title>
+<link rel="stylesheet" href="app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e1c33'%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23c9a45c' font-family='Georgia'%3EB%3C/text%3E%3C/svg%3E">
+
+</head>
+<body>
+<div class="topbar"><div class="tb">
+  <div class="logo">柏丽家居 <b>·</b> 客户经营系统<small>QINGXIU / YUNFAN OS</small></div>
+  <nav><a href="index.html" class="on">经营总台</a><a href="stores.html">门店 · 案例</a><a href="booking.html">预约到店</a><a href="survey.html">需求采集</a><a href="handle.html">门店接待 · 实时方案</a><a href="proposal.html">方案交付</a><a href="followup.html">Follow-up</a><a href="crm.html">客户管理</a></nav>
+  <a class="home" href="https://sinyu1998-eng.github.io/boli/" target="_blank" rel="noopener">← 品牌主页</a>
+</div></div>
+
+<header class="pagehd"><div class="wrap">
+  <span class="stage-tag st-mgr">③ 管理 · MANAGE</span>
+  <div class="kicker">CUSTOMER OPERATING SYSTEM · 云帆统一管理</div>
+  <h1>获得 · 说服 · 管理，一条闭环全看见</h1>
+  <p class="sub">把您说的三个痛点拆成八环节：每个环节可直接点开操作，所有数据同源，统一沉淀到这个总台。预约进来自动成线索，需求采集自动推进阶段，接待后自动出方案，跟进与掉单风险实时可见。</p>
+</div></header>
+
+
+<section class="blk"><div class="wrap">
+  <div class="sec-h"><h2>今日经营快照</h2><p>数据来自各环节的本地演示记录，刷新页面后仍保留；点「重置演示数据」可还原。</p></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="btnrow"><button class="btn ghost sm" id="reset">重置演示数据</button><span class="tiny muted" style="align-self:center">单一客户 ID 贯穿全流程，不重复录入、不重复问客户</span></div>
+</div></section>
+
+<section class="blk" style="padding-top:6px"><div class="wrap">
+  <div class="sec-h"><h2>客户漏斗 · 从进店到签约</h2><p>这是「管理客户」最直观的一张图：每个阶段卡住几个客户，一眼看出漏斗漏在哪。</p></div>
+  <div class="funnel" id="funnel"></div>
+</div></section>
+
+<section class="blk" style="padding-top:6px"><div class="wrap">
+  <div class="sec-h"><h2>三段闭环 · 八环节系统</h2><p>按「获得 → 说服 → 管理」组织，点任意卡片进入对应系统。</p></div>
+  <div style="margin-bottom:12px"><span class="tag t-blue">① 获得客户</span> <span class="tag t-gold">② 说服客户</span> <span class="tag t-green">③ 管理客户</span></div>
+  <div class="dcards" id="dcards"></div>
+</div></section>
+
+<section class="blk" style="padding-top:6px"><div class="wrap">
+  <div class="split">
+    <div class="card">
+      <div class="sec-h"><h2>需盯的事 · 今日督办</h2><p>由云帆按规则自动挑出，不等人工翻报表。</p></div>
+      <ul class="list-unstyled" id="alerts"></ul>
+    </div>
+    <div class="card">
+      <div class="sec-h"><h2>云帆统一管理，落在哪</h2></div>
+      <ul class="list-unstyled">
+        <li><b>一个客户 ID</b>：官网预约、现场会话、需求表、方案、跟进记录挂在同一人身上。</li>
+        <li><b>不重复录入</b>：CRM 没人愿意录的问题，用会话转写与自动填表替代手填。</li>
+        <li><b>进度可视化</b>：设计商务 1–3 月、供货安装 3–4 月的长周期里，谁卡住自动预警。</li>
+        <li><b>接待可复盘</b>：讲生活场景、是否超出客户预期，用会话质检而非主观印象。</li>
+        <li><b>交付确定性</b>：签约后进入订单监测/诊断/预警，四项指标先测基线再定目标。</li>
+      </ul>
+      <div class="warn" style="margin-top:12px">本系统是<b>流程与界面演示</b>：数据存于浏览器本地。正式商用由云帆对接门店语音转写、产品库、价格库与柏丽现有 CRM/ERP，并取得会话转写同意。</div>
+    </div>
+  </div>
+</div></section>
+
+
+<footer class="ft"><div class="wrap">
+  <b>柏丽家居 · 客户经营系统（演示版）</b>　|　编制：2026-12-03　|　全部客户、方案、跟进数据为模拟演示，不含真实客户信息。<br>
+  事实依据：企查查公示页、《德国柏丽大家居定制客户需求调研表》(34 项)、12/2 需求沟通纪要、12/3 展厅参观纪要、现场实拍与视频。正式商用需由云帆接门店语音转写、产品库、价格库与柏丽现有 CRM/ERP；品牌、地址与联系方式对外发布前请经柏丽家居书面确认。
+  <div class="flinks">
+    <a href="https://sinyu1998-eng.github.io/boli/">品牌主页</a>
+    <a href="https://sinyu1998-eng.github.io/boli/plan/">整体方案总览</a>
+    <a href="https://sinyu1998-eng.github.io/boli/workbench.html">云上工作台</a>
+    <a href="https://sinyu1998-eng.github.io/boli/experience/">现场 3D 体验</a>
+    <a href="index.html">返回总台</a>
+  </div>
+</div></footer>
+
+<div class="toast" id="toast"></div>
+<script src="store.js"></script>
+<script>
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(function(){t.classList.remove('show');},2200);}
+function copyTxt(txt,okMsg){
+  var done=function(){toast(okMsg||'已复制到剪贴板');};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(fb);}else fb();
+  function fb(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast('请长按选择文字复制');}document.body.removeChild(ta);}
+}
+</script>
+
+<script>
+(function(){
+  var S=OS.stats(),db=OS.load();
+  document.getElementById('kpis').innerHTML=[
+    ['n',S.total,'在管客户','全部演示客户档案'],
+    ['',S.newLead,'待到店 / 新线索','获客环节转入'],
+    ['a',S.surveys,'已收需求表','线上+现场采集'],
+    ['g',S.won,'已成交','进入交付监测'],
+  ].map(function(k){return '<div class="kpi '+k[0]+'"><b>'+k[1]+'</b><span>'+k[2]+'</span><div class="dl muted">'+k[3]+'</div></div>';}).join('');
+  var f=[['新线索/已预约','newLead','var(--blue)'],['需求已采集/已接待','surveyed','var(--amber)'],['方案已交付/跟进中','planned','var(--green)'],['已成交','won','var(--navy)']];
+  document.getElementById('funnel').innerHTML=f.map(function(x){return '<div class="fstep" style="border-top-color:'+x[2]+'"><b>'+S[x[1]]+'</b><span>'+x[0]+'</span></div>';}).join('')
+    +'<div class="fstep" style="border-top-color:var(--red)"><b>'+S.risk+'</b><span>掉单风险预警</span></div>';
+  var D=[
+   ['acq','00','品牌主页','已有官网统一入口，从这里把公域/私域流量导向门店与预约。','https://sinyu1998-eng.github.io/boli/','打开品牌主页 ↗'],
+   ['acq','01','门店 · 案例','线下门店实景与各类真实案例，让客户到店前先建立信任。','stores.html','进入门店页 →'],
+   ['acq','02','预约到店','选门店/时间/需求，提交后自动生成线索并进入客户管理。','booking.html','发起预约 →'],
+   ['acq','03','需求采集','基于真实 34 项《大家居定制需求调研表》，到店前自助填写。','survey.html','填写需求表 →'],
+   ['per','04','门店接待 · 实时方案','会话实时监听，边聊边生成方案与需求记录表（核心能力）。','handle.html','打开实时方案台 →'],
+   ['per','05','方案交付','接待结束后，把一页方案 + 需求记录表整理成可交付件。','proposal.html','生成方案交付 →'],
+   ['per','06','Follow-up','跟进节奏、话术建议、SLA 提醒，长周期不冷场。','followup.html','进入跟进台 →'],
+   ['mgr','07','客户管理','客户漏斗、360 画像、阶段流转、来源与掉单风险。','crm.html','进入客户管理 →'],
+   ['mgr','08','云帆经营总台','就在这里：进度、转化、预警、督办集中管理。','index.html','本页 · 已打开'],
+  ];
+  document.getElementById('dcards').innerHTML=D.map(function(x){
+    var ext=x[4].indexOf('http')===0, tgt=ext?' target="_blank" rel="noopener"':'';
+    return '<a class="dcard '+x[0]+'" href="'+x[4]+'"'+tgt+'><div class="no">STEP '+x[1]+'</div><h3>'+x[2]+'</h3><p>'+x[3]+'</p><span class="go">'+x[5]+'</span></a>';
+  }).join('');
+  var alerts=[];
+  db.customers.forEach(function(c){
+    if(c.risk)alerts.push('<b>'+c.name+'</b>（'+c.id+'）· '+c.risk+'　<span class="tag t-red">需介入</span>');
+    if(c.owner==='待分配')alerts.push('<b>'+c.name+'</b>（'+c.id+'）· 新线索未分配顾问，需 24h 内联系');
+    if(c.stage==='已预约'||c.stage==='新线索')alerts.push('<b>'+c.name+'</b>（'+c.id+'）· 到店前推送线上需求采集表，减少现场问诊');
+  });
+  if(!alerts.length)alerts.push('暂无高优先级事项');
+  document.getElementById('alerts').innerHTML=alerts.slice(0,7).map(function(a){return '<li>'+a+'</li>';}).join('');
+  document.getElementById('reset').addEventListener('click',function(){OS.reset();toast('已重置演示数据');setTimeout(function(){location.reload();},700);});
+})();
+</script>
+</body>
+</html>

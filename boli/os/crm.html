@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>客户管理 · 柏丽家居客户经营系统</title>
+<link rel="stylesheet" href="app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e1c33'%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23c9a45c' font-family='Georgia'%3EB%3C/text%3E%3C/svg%3E">
+<style>.dkv{display:grid;grid-template-columns:96px 1fr;gap:5px 12px;font-size:13px;line-height:1.8}.dkv b{color:var(--muted);font-weight:600}.fl{border-left:2px solid var(--gold);padding:2px 0 8px 12px;margin-bottom:6px;font-size:12.5px;position:relative}.fl:before{content:"";position:absolute;left:-4px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--gold)}.fl b{color:var(--navy)}.fl .d{color:var(--muted);font-size:11px}tr.sel td{background:#fbf3e2}</style>
+</head>
+<body>
+<div class="topbar"><div class="tb">
+  <div class="logo">柏丽家居 <b>·</b> 客户经营系统<small>QINGXIU / YUNFAN OS</small></div>
+  <nav><a href="index.html">经营总台</a><a href="stores.html">门店 · 案例</a><a href="booking.html">预约到店</a><a href="survey.html">需求采集</a><a href="handle.html">门店接待 · 实时方案</a><a href="proposal.html">方案交付</a><a href="followup.html">Follow-up</a><a href="crm.html" class="on">客户管理</a></nav>
+  <a class="home" href="https://sinyu1998-eng.github.io/boli/" target="_blank" rel="noopener">← 品牌主页</a>
+</div></div>
+
+<header class="pagehd"><div class="wrap">
+  <span class="stage-tag st-mgr">③ 管理 · MANAGE</span>
+  <div class="kicker">CUSTOMER MANAGEMENT · 一个客户 ID 贯穿全流程</div>
+  <h1>客户不再「在业务员手机里」</h1>
+  <p class="sub">这正是 12/2 纪要里最痛的一点：CRM 没人愿意录。这一版用「预约自动建档、会话自动识别、需求自动填表」替代手工录入，把分散在门店、私域、异业推荐的客户收进同一张表。</p>
+</div></header>
+
+
+<section class="blk"><div class="wrap">
+  <div class="funnel" id="c-funnel" style="margin-bottom:16px"></div>
+  <div class="card">
+    <div class="sec-h" style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+      <div><h2>客户档案</h2><p>点任一客户看 360 画像；可直接推进阶段，或跳去出方案 / 跟进。</p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <select id="c-filter" style="border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:12.5px"><option value="">全部阶段</option></select>
+        <button class="btn ghost sm" id="c-reset">重置演示数据</button>
+      </div>
+    </div>
+    <div class="tw"><table id="c-table"><thead><tr><th>客户</th><th>阶段</th><th>来源</th><th>预算</th><th>需求表</th><th>顾问</th><th>下一步</th><th>风险</th></tr></thead><tbody></tbody></table></div>
+    <p class="hint">演示数据在本机浏览器共享：从「预约到店」「需求采集」提交的记录会出现在这里。正式商用由云帆对接柏丽现有 CRM/ERP。</p>
+  </div>
+</div></section>
+
+<section class="blk" style="padding-top:0"><div class="wrap">
+  <div class="card" id="c-detail" style="display:none">
+    <div class="sec-h" style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+      <h2 id="c-dname"></h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm" href="proposal.html">出方案 →</a><a class="btn sm navy" href="followup.html">去跟进 →</a><button class="btn sm ghost" id="c-copy">复制客户档案</button></div>
+    </div>
+    <div class="split">
+      <div><div id="c-dkv"></div>
+        <div style="margin-top:12px"><b class="tiny">标签</b><div id="c-dtags" style="margin-top:4px"></div></div>
+      </div>
+      <div><b class="tiny">跟进记录</b><div id="c-dfollow" style="margin-top:6px"></div>
+        <div class="field" style="margin-top:12px"><label>推进阶段</label><select id="c-dstage"></select></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+
+<footer class="ft"><div class="wrap">
+  <b>柏丽家居 · 客户经营系统（演示版）</b>　|　编制：2026-12-03　|　全部客户、方案、跟进数据为模拟演示，不含真实客户信息。<br>
+  事实依据：企查查公示页、《德国柏丽大家居定制客户需求调研表》(34 项)、12/2 需求沟通纪要、12/3 展厅参观纪要、现场实拍与视频。正式商用需由云帆接门店语音转写、产品库、价格库与柏丽现有 CRM/ERP；品牌、地址与联系方式对外发布前请经柏丽家居书面确认。
+  <div class="flinks">
+    <a href="https://sinyu1998-eng.github.io/boli/">品牌主页</a>
+    <a href="https://sinyu1998-eng.github.io/boli/plan/">整体方案总览</a>
+    <a href="https://sinyu1998-eng.github.io/boli/workbench.html">云上工作台</a>
+    <a href="https://sinyu1998-eng.github.io/boli/experience/">现场 3D 体验</a>
+    <a href="index.html">返回总台</a>
+  </div>
+</div></footer>
+
+<div class="toast" id="toast"></div>
+<script src="store.js"></script>
+<script>
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(function(){t.classList.remove('show');},2200);}
+function copyTxt(txt,okMsg){
+  var done=function(){toast(okMsg||'已复制到剪贴板');};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(fb);}else fb();
+  function fb(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast('请长按选择文字复制');}document.body.removeChild(ta);}
+}
+</script>
+
+<script>
+(function(){
+  var db=OS.load();
+  var STG=OS.STAGES;
+  var f=document.getElementById('c-filter');
+  f.innerHTML='<option value="">全部阶段</option>'+STG.map(function(s){return '<option>'+s+'</option>';}).join('');
+  function stageTag(s){var m={'新线索':'t-gray','已预约':'t-blue','需求已采集':'t-blue','已接待':'t-gold','方案已交付':'t-gold','跟进中':'t-green','已成交':'t-green','已流失':'t-red'};return '<span class="tag '+(m[s]||'t-gray')+'">'+s+'</span>';}
+  var cur=null;
+  function table(){
+    var v=f.value,rows=db.customers.filter(function(c){return !v||c.stage===v;});
+    document.querySelector('#c-table tbody').innerHTML=rows.map(function(c){
+      return '<tr data-id="'+c.id+'" style="cursor:pointer" class="'+(cur===c.id?'sel':'')+'"><td><b>'+c.name+'</b><div class="tiny muted">'+c.id+' · '+c.house.split(' / ')[0]+'</div></td><td>'+stageTag(c.stage)+'</td><td class="tiny">'+c.source+'</td><td class="tiny">'+c.budget+'</td><td>'+(c.surveyDone?'<span class="tag t-green">已收</span>':'<span class="tag t-gray">待采集</span>')+'</td><td class="tiny">'+c.owner+'</td><td class="tiny" style="max-width:190px">'+c.next+'</td><td>'+(c.risk?'<span class="tag t-red">风险</span>':'<span class="tiny muted">—</span>')+'</td></tr>';
+    }).join('')||'<tr><td colspan="8" class="muted">该阶段暂无客户</td></tr>';
+    document.querySelectorAll('#c-table tbody tr[data-id]').forEach(function(tr){tr.addEventListener('click',function(){detail(this.dataset.id);table();});});
+    funnel();
+  }
+  function funnel(){
+    var S=OS.stats();
+    document.getElementById('c-funnel').innerHTML=[['新线索/已预约','newLead','var(--blue)'],['需求已采集/已接待','surveyed','var(--amber)'],['方案已交付/跟进中','planned','var(--green)'],['已成交','won','var(--navy)'],['掉单风险','risk','var(--red)']].map(function(x){return '<div class="fstep" style="border-top-color:'+x[2]+'"><b>'+S[x[1]]+'</b><span>'+x[0]+'</span></div>';}).join('');
+  }
+  function detail(id){
+    var c=db.customers.filter(function(x){return x.id===id;})[0];if(!c)return;cur=id;
+    var box=document.getElementById('c-detail');box.style.display='block';
+    document.getElementById('c-dname').textContent=c.name+' · 客户 360 画像（'+c.id+'）';
+    document.getElementById('c-dkv').innerHTML='<div class="dkv">'+
+      [['阶段',c.stage],['来源',c.source],['电话',c.phone],['区域',c.city+' '+c.district],['空间',c.house],['家庭结构',c.family],['生活场景',c.scene],['风格材质',c.style],['预算',c.budget],['意向',c.intent],['负责顾问',c.owner],['建档',c.created],['下一步',c.next],['风险',c.risk||'无']].map(function(x){return '<b>'+x[0]+'</b><span>'+x[1]+'</span>';}).join('')+'</div>';
+    document.getElementById('c-dtags').innerHTML=(c.tags||[]).map(function(t){return '<span class="pill">'+t+'</span>';}).join('')||'<span class="tiny muted">无</span>';
+    document.getElementById('c-dfollow').innerHTML=(c.followups||[]).map(function(x){return '<div class="fl"><b>'+x.t+'</b> <span class="d">'+x.d+' · '+x.by+'</span><div class="muted">'+(x.note||'—')+'</div></div>';}).join('')||'<span class="tiny muted">暂无跟进记录</span>';
+    var st=document.getElementById('c-dstage');st.innerHTML=STG.map(function(s){return '<option'+(s===c.stage?' selected':'')+'>'+s+'</option>';}).join('');
+    st.onchange=function(){OS.setStage(id,this.value);db=OS.load();toast('阶段已更新为「'+this.value+'」');table();detail(id);};
+    document.getElementById('c-copy').onclick=function(){
+      copyTxt(['【柏丽家居 · 客户档案】'+c.name+'（'+c.id+'）','阶段：'+c.stage+'　来源：'+c.source+'　顾问：'+c.owner,'空间：'+c.house,'家庭：'+c.family,'场景：'+c.scene,'风格：'+c.style,'预算：'+c.budget,'需求表：'+(c.surveyDone?'已收':'待采集')+'　方案：'+(c.planDone?'已交付':'未交付'),'下一步：'+c.next,'风险：'+(c.risk||'无'),'跟进记录：',(c.followups||[]).map(function(x){return '  '+x.d+' '+x.t+'：'+x.note;}).join('\n'),'（演示数据）'].join('\n'),'客户档案已复制');
+    };
+  }
+  f.addEventListener('change',table);
+  document.getElementById('c-reset').addEventListener('click',function(){OS.reset();toast('已重置');setTimeout(function(){location.reload();},700);});
+  table();
+  if(db.customers.length)detail(db.customers[0].id),table();
+})();
+</script>
+</body>
+</html>

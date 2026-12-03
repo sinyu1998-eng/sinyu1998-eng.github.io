@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>门店接待 · 实时方案 · 柏丽家居客户经营系统</title>
+<link rel="stylesheet" href="app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e1c33'%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23c9a45c' font-family='Georgia'%3EB%3C/text%3E%3C/svg%3E">
+<style>@media(max-width:760px){#h-plan{grid-template-columns:1fr 1fr!important}}@media(max-width:480px){#h-plan{grid-template-columns:1fr!important}}.pc{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:13px 15px}.pc b{font-size:12.5px;color:var(--gold);display:block;margin-bottom:6px;letter-spacing:.5px}.pc p{font-size:12.5px;line-height:1.8}.chip{display:inline-block;font-size:11.5px;background:#fbf3e2;border:1px solid var(--gold);color:#6b4e12;border-radius:999px;padding:4px 10px;margin:3px 4px 3px 0}.chip.k{background:#e8f0fa;border-color:#2f6fb0;color:#2f6fb0}.fg{margin-bottom:14px}.fg h4{font-size:13px;color:var(--navy);border-left:3px solid var(--gold);padding-left:9px;margin-bottom:8px}.frow{display:flex;gap:10px;font-size:12.5px;padding:5px 0;border-bottom:1px dashed var(--line);align-items:baseline}.frow .k{width:132px;flex-shrink:0;color:var(--muted)}.frow .v{flex:1}.frow .v.auto{color:var(--green);font-weight:600}.frow .v.manual{color:var(--muted)}.sent{opacity:.35;transition:.4s}.sent.in{opacity:1}</style>
+</head>
+<body>
+<div class="topbar"><div class="tb">
+  <div class="logo">柏丽家居 <b>·</b> 客户经营系统<small>QINGXIU / YUNFAN OS</small></div>
+  <nav><a href="index.html">经营总台</a><a href="stores.html">门店 · 案例</a><a href="booking.html">预约到店</a><a href="survey.html">需求采集</a><a href="handle.html" class="on">门店接待 · 实时方案</a><a href="proposal.html">方案交付</a><a href="followup.html">Follow-up</a><a href="crm.html">客户管理</a></nav>
+  <a class="home" href="https://sinyu1998-eng.github.io/boli/" target="_blank" rel="noopener">← 品牌主页</a>
+</div></div>
+
+<header class="pagehd"><div class="wrap">
+  <span class="stage-tag st-per">② 说服 · PERSUADE</span>
+  <div class="kicker">LIVE SESSION · 边聊边生成客户需要的家居方案</div>
+  <h1>客户话说到一半，方案和需求表就都填好了</h1>
+  <p class="sub">这是整套系统的核心能力：门店接待时实时监听对话，逐句识别需求，同步生成「生活场景 / 空间配置 / 材质 / 设备 / 预算 / 顾虑」，并自动填写柏丽需求记录表。下面用一段高定接待演示。</p>
+</div></header>
+
+
+<section class="blk"><div class="wrap"><div class="split">
+  <div class="card">
+    <div class="sec-h" style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+      <div><h2>接待会话 · 实时转写</h2><p>点「播放演示对话」逐句推进；合规告知：仅在本机浏览器演示，不留存音频。</p></div>
+      <span class="tag t-red" id="h-live">● 监听中（演示）</span>
+    </div>
+    <div id="h-transcript" style="background:var(--navy);color:#cfe0f2;border-radius:10px;padding:16px 18px;min-height:180px;font-size:13px;line-height:2"></div>
+    <div class="btnrow">
+      <button class="btn" id="h-play">▶ 播放演示对话</button>
+      <button class="btn ghost" id="h-next">下一句 →</button>
+      <button class="btn ghost" id="h-reset">重置</button>
+      <button class="btn ghost" id="h-mic">🎙 麦克风转写（可选）</button>
+    </div>
+    <div class="field" style="margin-top:12px"><label>或手动补一句客户的话</label>
+      <div style="display:flex;gap:8px"><input id="h-input" placeholder="如：我们家以中式为主，还要一个茶具分隔架"><button class="btn sm navy" id="h-send">识别</button></div>
+    </div>
+    <div class="warn" style="margin-top:12px">合规边界：正式启用门店录音/会话转写，需出具《门店录音与会话转写告知书》并完成个人信息保护合规评估，客户可随时要求停止，不留存原始音频。麦克风功能为浏览器本地能力，需用户授权且仅 HTTPS/localhost 可用。</div>
+  </div>
+  <div>
+    <div class="card" style="margin-bottom:14px">
+      <div class="sec-h"><h2 style="font-size:16px">实时需求画像</h2><p>识别到即点亮，来自会话，不用手填</p></div>
+      <div id="h-chips"></div>
+    </div>
+    <div class="card">
+      <div class="sec-h"><h2 style="font-size:16px">顾问的下一句</h2><p>按识别到的缺口提示，讲生活场景而非参数</p></div>
+      <div id="h-advice" class="muted" style="font-size:13px;line-height:1.9">先请客户聊聊平时怎么住、谁做饭、多久待一次客——需求会在对话里自己浮出来。</div>
+    </div>
+  </div>
+</div></div></section>
+
+<section class="blk" style="padding-top:0"><div class="wrap">
+  <div class="sec-h" style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+    <div><h2>实时生成的方案 / 需求记录表</h2><p>可切换视图；识别多少填多少，需现场量尺或客户选定的字段系统不猜。</p></div>
+    <div id="h-vswitch" style="display:flex;gap:6px"><button class="btn sm on" data-v="plan" style="background:var(--navy);color:#fff">方案视图</button><button class="btn sm ghost" data-v="form">需求记录表</button></div>
+  </div>
+  <div class="card">
+    <div id="h-fmeta" class="tiny muted" style="margin-bottom:12px"></div>
+    <div id="h-viewplan"><div id="h-plan" class="grid" style="grid-template-columns:repeat(3,1fr)"></div></div>
+    <div id="h-viewform" style="display:none"><div id="h-form"></div></div>
+    <div class="btnrow">
+      <button class="btn ghost sm" id="h-copyplan">复制方案摘要</button>
+      <button class="btn ghost sm" id="h-copyform">复制需求记录表</button>
+      <a class="btn sm" href="proposal.html">整理成方案交付件 →</a>
+    </div>
+  </div>
+</div></section>
+
+
+<footer class="ft"><div class="wrap">
+  <b>柏丽家居 · 客户经营系统（演示版）</b>　|　编制：2026-12-03　|　全部客户、方案、跟进数据为模拟演示，不含真实客户信息。<br>
+  事实依据：企查查公示页、《德国柏丽大家居定制客户需求调研表》(34 项)、12/2 需求沟通纪要、12/3 展厅参观纪要、现场实拍与视频。正式商用需由云帆接门店语音转写、产品库、价格库与柏丽现有 CRM/ERP；品牌、地址与联系方式对外发布前请经柏丽家居书面确认。
+  <div class="flinks">
+    <a href="https://sinyu1998-eng.github.io/boli/">品牌主页</a>
+    <a href="https://sinyu1998-eng.github.io/boli/plan/">整体方案总览</a>
+    <a href="https://sinyu1998-eng.github.io/boli/workbench.html">云上工作台</a>
+    <a href="https://sinyu1998-eng.github.io/boli/experience/">现场 3D 体验</a>
+    <a href="index.html">返回总台</a>
+  </div>
+</div></footer>
+
+<div class="toast" id="toast"></div>
+<script src="store.js"></script>
+<script>
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(function(){t.classList.remove('show');},2200);}
+function copyTxt(txt,okMsg){
+  var done=function(){toast(okMsg||'已复制到剪贴板');};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(fb);}else fb();
+  function fb(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast('请长按选择文字复制');}document.body.removeChild(ta);}
+}
+</script>
+
+<script>
+(function(){
+  var LINES=[
+    "我们是一套 260 平的大平层，四房，明年三月底交房。想做门墙柜一体化。",
+    "平时就我们夫妻两个人住，孩子在外地，父母偶尔过来住几天。",
+    "每天都做饭，中式为主，偶尔烘焙；周末常请朋友来，最好有个可变形的餐桌和岛台。",
+    "风格偏轻法式、浅色系，喜欢浅色岩板、无拉手，插座想用轨道插座。",
+    "预算大概 80 万，另外想要一个能独处放空的角落，还有一间衣帽间。",
+    "电器要蒸烤一体机、半嵌洗碗机、平嵌冰箱，留个咖啡机位，再加个茶具分隔架和酒柜灯带。",
+    "水槽用单槽台下盆、抽拉龙头，配垃圾处理器和净水器。",
+    "比较在意甲醛检测报告、是不是德国原产，还有售后和工期——希望四五月能装好。效果图你们用酷家乐就行。"
+  ];
+  var SLOTS=[
+    {k:'house',label:'住宅',re:/大平层|260\s*平|四房|别墅|洋房|平层/},
+    {k:'family',label:'家庭',re:/夫妻|两个人|孩子|父母|长辈|三代|二孩/},
+    {k:'cook',label:'烹饪',re:/做饭|中式|烘焙|西厨|中西厨/},
+    {k:'scene',label:'生活场景',re:/待客|请朋友|聚会|餐桌|岛台|独处|放空|茶|影音/},
+    {k:'style',label:'风格材质',re:/轻法式|浅色|岩板|无拉手|意式|新中式|木纹/},
+    {k:'budget',label:'预算',re:/预算|\d+\s*万/},
+    {k:'equip',label:'设备',re:/蒸烤|洗碗机|冰箱|咖啡机|净水|垃圾处理|轨道插座|灯带|水槽|龙头/},
+    {k:'care',label:'顾虑',re:/甲醛|德国原产|售后|工期|交房|装好|环保/},
+    {k:'time',label:'时间',re:/三月底|四五月|交房|装好/},
+  ];
+  var state={},idx=0;
+  var FVAL={house:'260㎡ 大平层 / 四房',family:'夫妻二人，孩子外地，父母偶尔来',cook:'每天做饭、中式为主、偶尔烘焙',scene:'常待客、可变形餐桌、岛台、独处放空角',style:'轻法式、浅色系、浅色岩板、无拉手',budget:'80 万',equip:'蒸烤一体机 / 半嵌洗碗机 / 平嵌冰箱 / 咖啡机位 / 茶具架 / 酒柜灯带 / 单槽台下盆 / 抽拉龙头 / 垃圾处理器 / 净水器 / 轨道插座',care:'甲醛检测报告、德国原产、售后与工期',time:'明年 3 月底交房，4–5 月装好'};
+  var trans=document.getElementById('h-transcript'),chips=document.getElementById('h-chips'),advice=document.getElementById('h-advice');
+  var ADVICE=[
+    '先接住交房时间：3 月底交房、4–5 月装好，我们把设计商务与供货安装两段排期对齐。',
+    '问清常住人口与做饭频率，配置就跟着变——不推固定套餐。',
+    '待客 + 可变形餐桌是核心，讲「同一件产品如何匹配不同生活场景」。',
+    '浅色岩板、无拉手、轨道插座已记下；可补一句门板色与拉手形式让客户选。',
+    '80 万预算与独处角、衣帽间已识别；主动提甲醛检测报告与德国原产证明，回应顾虑。',
+    '设备清单较长，逐项确认型号与嵌入尺寸，避免方案与实物不符。',
+    '水槽与净水方案已记；问一句台面是否整块下料、要不要无接缝。',
+    '顾虑集中在环保/原产/售后/工期——正式交付时把四项写进一页方案。'
+  ];
+  function extract(t){
+    SLOTS.forEach(function(s){if(s.re.test(t)&&!state[s.k])state[s.k]={val:FVAL[s.k],from:t};});
+  }
+  function renderChips(){
+    chips.innerHTML=Object.keys(state).map(function(k){var s=SLOTS.filter(function(x){return x.k===k;})[0];return '<span class="chip k">'+s.label+'：'+state[k].val+'</span>';}).join('')||'<span class="tiny muted">尚未识别到需求，开始播放对话…</span>';
+  }
+  function buildPlan(){
+    var p=[
+      ['生活场景',state.scene?'常待客、家庭聚会、可变形餐桌与岛台；每天做饭，中式为主偶尔烘焙；需要独处放空角。':'待补：日常烹饪与待客频率'],
+      ['空间配置',(state.house||'待补：户型/面积')+'；门墙柜一体化；'+(state.scene&&state.scene.val.indexOf('衣帽间')>=0?'':'含衣帽间；')+'中西厨分开、岛台、餐厨一体'],
+      ['风格与材质',state.style||'待补：风格与色系'],
+      ['设备与功能',state.equip||'待补：嵌入式电器与五金配置'],
+      ['预算与节奏',(state.budget||'预算待确认')+'；设计商务 1–3 月，供货安装 3–4 月'+(state.time?'；'+state.time:'')],
+      ['客户顾虑与回应',state.care?'出具甲醛检测报告、德国原产证明，明确售后与工期并写入交付节点。':'待补：客户顾虑']
+    ];
+    document.getElementById('h-plan').innerHTML=p.map(function(x){return '<div class="pc"><b>'+x[0]+'</b><p>'+x[1]+'</p></div>';}).join('');
+  }
+  var FORM=[
+    ['一、基础信息',[['客户姓名','王女士（演示）','auto'],['住宅类型',state.house?'260㎡ 大平层 / 四房 / 毛坯':'—','auto'],['常住人数',state.family?'夫妻 2 人（孩子外地、父母偶尔来）':'—','auto'],['交房/入住时间',state.time?'明年 3 月底交房，4–5 月装好':'—','auto'],['预算',state.budget?'80 万':'—','auto']]],
+    ['二、厨房美学及设计需求',[['装修风格',state.style?'轻法式 / 浅色系':'—','auto'],['门板材质','浅色岩板、哑光饰面','auto'],['拉手形式','无拉手 / 隐形拉手槽','auto'],['灯光','酒柜灯带、2700K 洗墙','auto'],['色系','浅色系','auto']]],
+    ['三、厨房功能规划及需求',[['岛台用途',state.scene?'待客、简餐、可变形餐桌':'—','auto'],['烹饪习惯',state.cook?'中式为主、偶尔烘焙、每天做饭':'—','auto'],['嵌入式电器',state.equip?'蒸烤一体机 / 半嵌洗碗机 / 平嵌冰箱 / 咖啡机位':'—','auto'],['水槽与龙头','单槽台下盆 / 抽拉龙头','auto'],['净水与垃圾处理','净水器 / 垃圾处理器','auto'],['插座','轨道插座 / 升降插座','auto'],['现场量尺尺寸','须现场量尺，系统不猜','manual'],['电器最终型号','须客户选定，系统不猜','manual'],['门板色确认','须客户看样选定','manual']]],
+  ];
+  function fillForm(){
+    var filled=0,total=0;
+    var html=FORM.map(function(g){
+      return '<div class="fg"><h4>'+g[0]+'</h4>'+g[1].map(function(it){
+        total++;var auto=it[2]==='auto'&&it[1]!=='—';if(auto)filled++;
+        var v=it[1]==='—'?'待会话识别':it[1];
+        return '<div class="frow"><span class="k">'+it[0]+'</span><span class="v '+(auto?'auto':'manual')+'">'+v+(auto?' ✓':'　· 现场确认')+'</span></div>';
+      }).join('')+'</div>';
+    }).join('');
+    document.getElementById('h-form').innerHTML=html;
+    document.getElementById('h-fmeta').innerHTML='已自动填写 <b>'+filled+' / '+total+'</b> 项可推导字段 · 免录入率 <b>'+Math.round(filled/total*100)+'%</b>　｜　标注「现场确认」的由量尺或客户选定，系统不猜。';
+  }
+  function push(text,fromDemo){
+    extract(text);
+    var d=document.createElement('div');d.className='sent';d.innerHTML='<span style="color:'+(fromDemo?'#e2c088':'#8fd3b6')+'">'+(fromDemo?'客户':'手动')+'：</span>'+text;
+    trans.appendChild(d);requestAnimationFrame(function(){d.classList.add('in');});trans.scrollTop=trans.scrollHeight;
+    renderChips();buildPlan();fillForm();
+    advice.textContent=ADVICE[Math.min(idx,ADVICE.length-1)];
+  }
+  function next(){if(idx>=LINES.length){advice.textContent='演示结束。可点「整理成方案交付件」把方案与需求表变成可发给客户的一页。';return;}push(LINES[idx],true);idx++;}
+  document.getElementById('h-play').addEventListener('click',function(){var self=this;self.disabled=true;self.textContent='播放中…';var t=setInterval(function(){if(idx>=LINES.length){clearInterval(t);self.disabled=false;self.textContent='▶ 重播演示对话';idx=0;return;}next();},850);});
+  document.getElementById('h-next').addEventListener('click',next);
+  document.getElementById('h-reset').addEventListener('click',function(){state={};idx=0;trans.innerHTML='';renderChips();buildPlan();fillForm();advice.textContent='先请客户聊聊平时怎么住、谁做饭、多久待一次客——需求会在对话里自己浮出来。';});
+  document.getElementById('h-send').addEventListener('click',function(){var v=document.getElementById('h-input').value.trim();if(v){push(v,false);document.getElementById('h-input').value='';}});
+  document.getElementById('h-input').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('h-send').click();});
+  document.querySelectorAll('#h-vswitch button').forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.v==='form';document.getElementById('h-viewform').style.display=f?'':'none';document.getElementById('h-viewplan').style.display=f?'none':'';document.querySelectorAll('#h-vswitch button').forEach(function(x){x.style.background='';x.style.color='';x.classList.add('ghost');});b.style.background='var(--navy)';b.style.color='#fff';b.classList.remove('ghost');});});
+  document.getElementById('h-copyplan').addEventListener('click',function(){var t='【柏丽家居 · 客户方案摘要（演示）】\n';[].slice.call(document.querySelectorAll('#h-plan .pc')).forEach(function(c){t+=c.querySelector('b').textContent+'：'+c.querySelector('p').textContent+'\n';});copyTxt(t,'方案摘要已复制');});
+  document.getElementById('h-copyform').addEventListener('click',function(){copyTxt(document.getElementById('h-form').innerText,'需求记录表已复制');});
+  document.getElementById('h-mic').addEventListener('click',function(){
+    var R=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!R){toast('当前浏览器不支持语音识别，可用「手动补一句」');return;}
+    try{var r=new R();r.lang='zh-CN';r.onresult=function(e){push(e.results[0][0].transcript,false);};r.onerror=function(){toast('麦克风未授权或不可用');};r.start();toast('已开启麦克风，请说话（仅本机浏览器）');}catch(e){toast('无法启动麦克风');}
+  });
+  renderChips();buildPlan();fillForm();
+})();
+</script>
+</body>
+</html>

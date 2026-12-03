@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>线上需求采集 · 柏丽家居客户经营系统</title>
+<link rel="stylesheet" href="app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e1c33'%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23c9a45c' font-family='Georgia'%3EB%3C/text%3E%3C/svg%3E">
+<style>.sv-g{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}.sv-g h3{font-size:14.5px;color:var(--navy);margin-bottom:10px}.sv-q{margin-bottom:13px}.sv-q label.qt{font-size:12.5px;color:var(--ink);font-weight:600;margin-bottom:5px;display:block}.sv-q .chip-opts label{font-size:11.5px;padding:5px 10px}.sv-q input[type=text],.sv-q textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;font-family:inherit}@media(max-width:620px){.sv-sum-stick{position:static!important}}</style>
+</head>
+<body>
+<div class="topbar"><div class="tb">
+  <div class="logo">柏丽家居 <b>·</b> 客户经营系统<small>QINGXIU / YUNFAN OS</small></div>
+  <nav><a href="index.html">经营总台</a><a href="stores.html">门店 · 案例</a><a href="booking.html">预约到店</a><a href="survey.html" class="on">需求采集</a><a href="handle.html">门店接待 · 实时方案</a><a href="proposal.html">方案交付</a><a href="followup.html">Follow-up</a><a href="crm.html">客户管理</a></nav>
+  <a class="home" href="https://sinyu1998-eng.github.io/boli/" target="_blank" rel="noopener">← 品牌主页</a>
+</div></div>
+
+<header class="pagehd"><div class="wrap">
+  <span class="stage-tag st-acq">① 获得 · ACQUIRE</span>
+  <div class="kicker">ONLINE NEED CAPTURE · 真实《大家居定制需求调研表》</div>
+  <h1>到店前先填这份表，现场少问半小时</h1>
+  <p class="sub">内容完全对齐柏丽现有《德国柏丽大家居定制需求调研表》34 个条目、六大类，客户可在手机上自助勾选。提交后自动计入客户档案并推进阶段，接待时实时方案台直接调用，不需要重复问。</p>
+</div></header>
+
+
+<section class="blk"><div class="wrap"><div class="split">
+  <div class="card">
+    <div class="sec-h" style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <div><h2>德国柏丽 · 大家居定制需求调研</h2><p>六大类 / 34 项 · 勾选与填写会自动汇总成「需求摘要」</p></div>
+      <span class="tag t-blue" id="sv-progress">已填 0 项</span>
+    </div>
+    <div class="field"><label>关联客户（可从预约/客户档案带入）</label>
+      <select id="sv-cid"></select>
+      <p class="hint" style="margin-top:4px">也可 <a href="booking.html" style="color:var(--blue);font-weight:700">先预约到店</a>；新客户请先留姓名与电话。</p>
+    </div>
+    <div class="form2">
+      <div class="field"><label>客户姓名</label><input id="sv-name" placeholder="如 陈先生"></div>
+      <div class="field"><label>联系电话</label><input id="sv-phone" placeholder="用于方案回访"></div>
+    </div>
+    <div id="sv-groups"></div>
+    <div class="btnrow"><button class="btn" id="sv-submit">提交需求表 →</button><button class="btn ghost" id="sv-copy">复制需求摘要</button></div>
+    <div id="sv-result" class="warn" style="display:none;margin-top:16px"></div>
+  </div>
+  <div>
+    <div class="card" style="margin-bottom:14px;position:sticky;top:74px">
+      <div class="sec-h"><h2 style="font-size:16px">实时需求摘要</h2><p>边填边生成，接待时给设计师看的输入</p></div>
+      <div id="sv-summary" class="tiny muted" style="line-height:2;min-height:120px">尚未填写。勾选左侧选项后，这里会自动汇总。</div>
+      <div class="warn" style="margin-top:12px">定位：这份表是<b>给设计师的输入</b>，不替代酷家乐出图；正式商用由云帆接产品库/价格库后，可自动转成方案初稿。</div>
+    </div>
+    <div class="card">
+      <div class="sec-h"><h2 style="font-size:16px">已收需求表（演示）</h2></div>
+      <div class="tw" style="border:0"><table style="min-width:0" id="sv-list"></table></div>
+    </div>
+  </div>
+</div></div></section>
+
+
+<footer class="ft"><div class="wrap">
+  <b>柏丽家居 · 客户经营系统（演示版）</b>　|　编制：2026-12-03　|　全部客户、方案、跟进数据为模拟演示，不含真实客户信息。<br>
+  事实依据：企查查公示页、《德国柏丽大家居定制客户需求调研表》(34 项)、12/2 需求沟通纪要、12/3 展厅参观纪要、现场实拍与视频。正式商用需由云帆接门店语音转写、产品库、价格库与柏丽现有 CRM/ERP；品牌、地址与联系方式对外发布前请经柏丽家居书面确认。
+  <div class="flinks">
+    <a href="https://sinyu1998-eng.github.io/boli/">品牌主页</a>
+    <a href="https://sinyu1998-eng.github.io/boli/plan/">整体方案总览</a>
+    <a href="https://sinyu1998-eng.github.io/boli/workbench.html">云上工作台</a>
+    <a href="https://sinyu1998-eng.github.io/boli/experience/">现场 3D 体验</a>
+    <a href="index.html">返回总台</a>
+  </div>
+</div></footer>
+
+<div class="toast" id="toast"></div>
+<script src="store.js"></script>
+<script>
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(function(){t.classList.remove('show');},2200);}
+function copyTxt(txt,okMsg){
+  var done=function(){toast(okMsg||'已复制到剪贴板');};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(fb);}else fb();
+  function fb(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast('请长按选择文字复制');}document.body.removeChild(ta);}
+}
+</script>
+
+<script>
+(function(){
+  var SURVEY=[["一、基本信息与住宅", [["客户姓名", "input", "如 王女士"], ["联系电话", "input", "用于方案回访"], ["项目地址", "input", "小区 / 区域"], ["登记日期", "input", "2026-12-03"], ["常住人数", "chips", ["1人", "2人", "3人", "4人", "5人及以上"]], ["是否与长辈同住", "chips", ["是", "否"]], ["长辈年龄", "input", ""], ["子女人数", "chips", ["0", "1", "2", "3及以上"]], ["子女性别", "chips", ["男", "女", "都有"]], ["子女年龄", "input", ""]]], ["二、住宅与整体风格", [["住宅类型", "chips", ["别墅", "洋房", "毛坯平层", "精装修平层", "自建房"]], ["装修风格", "chips", ["现代轻奢", "意式极简", "新中式", "中式", "美式", "欧式", "法式", "混搭"]], ["装修设备配置", "chips", ["中央空调", "风管机", "壁挂空调", "地热", "暖气片", "新风", "地下室除湿机"]], ["喜欢的颜色", "input", ""]]], ["三、玄关 · 衣帽 · 收纳", [["玄关柜", "chips", ["外套区域", "常规鞋", "短靴", "长靴"]], ["衣帽间/衣柜", "chips", ["正装多", "休闲装多", "挂衣居多", "叠衣居多", "挂衣区灯带", "裤架", "行李箱", "保险箱", "全身镜"]], ["包收纳柜", "chips", ["不需要", "需要"]], ["梳妆位置", "chips", ["衣帽间", "卫生间", "卧室"]], ["化妆品数量", "chips", ["大量", "中量", "少量"]], ["首饰收纳", "chips", ["首饰", "手表", "皮带", "领带", "帽子"]]]], ["四、厨房信息", [["主要做饭的人", "chips", ["先生", "太太", "父亲", "母亲", "保姆"]], ["做饭人身高", "input", ""], ["嵌入式电器", "chips", ["烤箱", "蒸箱", "蒸烤一体机", "微波炉", "洗碗机", "水槽洗碗机", "集成灶", "燃气灶", "电磁炉", "咖啡机", "消毒柜"]], ["台式小家电", "chips", ["烧水壶", "微波炉", "咖啡机", "饮水机", "榨汁机"]], ["厨房水槽", "chips", ["单槽", "双槽", "台上盆", "台下盆"]], ["冰箱类型", "chips", ["单门冰箱", "双门冰箱", "嵌入式冰箱", "冰柜"]], ["功能柜", "chips", ["抽屉柜", "调味拉篮柜", "联动拉篮柜", "高深拉篮柜", "iMove拉篮墙柜", "转角拉篮柜", "垃圾桶"]], ["其他配置", "chips", ["升降插座", "桌面插座", "净水器", "直饮管线机"]]]], ["五、卫浴 · 洗衣 · 拉手", [["浴室柜", "chips", ["挂墙浴室柜", "落地浴室柜"]], ["龙头", "chips", ["台面龙头", "墙出水龙头"]], ["洗脸盆", "chips", ["台上盆", "台中盆", "台下盆"]], ["浴室镜", "chips", ["普通镜", "带灯镜", "除雾镜", "镜柜"]], ["洗衣晾晒区", "chips", ["滚筒洗衣机", "洗烘一体机", "洗衣机+烘干机", "壁挂洗衣机", "扫地机器人"]], ["厨房拉手形式", "chips", ["隐形拉手槽", "LED灯带隐形拉手槽", "短拉手", "嵌入式长拉手", "机械弹开器"]], ["书柜酒柜浴室柜拉手", "chips", ["明装拉手", "隐形拉手槽", "推弹器"]], ["衣柜衣帽间拉手", "chips", ["通长拉手", "短拉手", "拧入式推弹器"]]]], ["六、客户喜好与设计禁忌", [["个人藏品展示/储存", "chips", ["有", "无"]], ["是否供奉佛像", "chips", ["有", "无", "电子香", "真香"]], ["是否配备保姆", "chips", ["住家保姆", "钟点阿姨", "无"]], ["是否养宠物", "chips", ["有", "无"]], ["其他喜好", "chips", ["运动健身", "看书", "棋牌", "旅游", "音乐", "电影"]], ["方案设计禁忌", "textarea", "如：不要开放式格、忌某颜色、动线要求…"], ["其他补充", "textarea", ""]]]];
+  var box=document.getElementById('sv-groups');
+  box.innerHTML=SURVEY.map(function(g,gi){
+    var qs=g[1].map(function(q,qi){
+      var id='q-'+gi+'-'+qi;
+      if(q[1]==='chips'){
+        return '<div class="sv-q"><label class="qt">'+q[0]+'</label><div class="chip-opts" data-q="'+q[0]+'">'+
+          q[2].map(function(o){return '<label><input type="checkbox" value="'+o+'"><span>'+o+'</span></label>';}).join('')+'</div></div>';
+      }else if(q[1]==='textarea'){
+        return '<div class="sv-q full"><label class="qt">'+q[0]+'</label><textarea data-q="'+q[0]+'" placeholder="'+q[2]+'"></textarea></div>';
+      }else{
+        return '<div class="sv-q"><label class="qt">'+q[0]+'</label><input type="text" data-q="'+q[0]+'" placeholder="'+(q[2]||'选填')+'"></div>';
+      }
+    }).join('');
+    return '<div class="sv-g"><h3>'+g[0]+'</h3><div class="form2">'+qs+'</div></div>';
+  }).join('');
+
+  function collect(){
+    var out=[],filled=0;
+    box.querySelectorAll('.chip-opts').forEach(function(c){
+      var v=[].slice.call(c.querySelectorAll('input:checked')).map(function(i){return i.value;});
+      if(v.length){out.push([c.dataset.q,v.join('、')]);filled++;}
+    });
+    box.querySelectorAll('input[type=text],textarea').forEach(function(i){
+      var v=i.value.trim();if(v){out.push([i.dataset.q,v]);filled++;}
+    });
+    return {out:out,filled:filled};
+  }
+  function summary(){
+    var c=collect(),total=34;
+    var top=c.out.filter(function(x){return ['住宅类型','装修风格','常住人数','是否与长辈同住','主要做饭的人','嵌入式电器','喜欢的颜色','方案设计禁忌'].indexOf(x[0])>=0;});
+    var others=c.out.filter(function(x){return top.indexOf(x)<0;});
+    var lines=[];
+    lines.push('【客户】'+(document.getElementById('sv-name').value.trim()||'（未填）'));
+    top.forEach(function(x){lines.push('· '+x[0]+'：'+x[1]);});
+    if(others.length)lines.push('· 其余已确认：'+others.map(function(x){return x[0];}).join('、'));
+    if(!c.out.length)lines.push('（尚未填写）');
+    lines.push('（已填 '+c.filled+' 项；接待时由实时方案台调用，避免重复问诊）');
+    document.getElementById('sv-summary').innerHTML=lines.map(function(l){return '<div>'+l+'</div>';}).join('');
+    document.getElementById('sv-progress').textContent='已填 '+c.filled+' 项';
+    return lines.join('\n');
+  }
+  box.addEventListener('change',summary);box.addEventListener('input',summary);
+  document.getElementById('sv-name').addEventListener('input',summary);
+
+  function loadCids(){
+    var db=OS.load();
+    var sel=document.getElementById('sv-cid');
+    sel.innerHTML='<option value="">— 新建客户 / 不关联 —</option>'+db.customers.filter(function(c){return !c.surveyDone||c.stage==='已预约';}).map(function(c){return '<option value="'+c.id+'">'+c.name+'（'+c.id+' · '+c.stage+'）</option>';}).join('');
+  }
+  function renderList(){
+    var db=OS.load();
+    document.getElementById('sv-list').innerHTML='<thead><tr><th>客户</th><th>完成度</th><th>日期</th></tr></thead><tbody>'+
+      db.surveys.slice(0,6).map(function(s){return '<tr><td><b>'+s.name+'</b></td><td class="tiny">'+s.done+'/'+s.total+'</td><td class="tiny">'+s.date+'</td></tr>';}).join('')+'</tbody>';
+  }
+  loadCids();renderList();summary();
+
+  document.getElementById('sv-copy').addEventListener('click',function(){copyTxt(summary(),'需求摘要已复制');});
+  document.getElementById('sv-submit').addEventListener('click',function(){
+    var c=collect();var name=document.getElementById('sv-name').value.trim();
+    if(c.filled===0){toast('请至少填写一项需求');return;}
+    var cid=document.getElementById('sv-cid').value;
+    if(!cid&&!name){toast('请选择关联客户或填写姓名');return;}
+    if(!cid){
+      var db=OS.load();var nc={id:'BL-'+(2100+db.customers.length),name:name,phone:document.getElementById('sv-phone').value.trim()||'（未填）',city:'杭州',district:'待确认',source:'线上留资',stage:'需求已采集',budget:'待了解',intent:'待评估',owner:'待分配',created:'12-03',updated:'12-03',house:'待确认',family:'待确认',scene:'见需求摘要',style:'见需求摘要',surveyDone:true,visitDone:false,planDone:false,tags:['线上采集'],next:'邀约到店，接待时调用已采集需求',risk:'',followups:[{d:'12-03',t:'线上需求采集',note:'自助填写调研表 '+c.filled+' 项',by:'系统'}]};
+      db.customers.unshift(nc);OS.save(db);cid=nc.id;
+    }else{
+      OS.addSurvey({cid:cid,name:name||'客户',done:c.filled,total:34});
+    }
+    var db2=OS.load();if(!db2.surveys.some(function(s){return s.cid===cid&&s.date==='12-03';})){OS.addSurvey({cid:cid,name:name||document.getElementById('sv-cid').selectedOptions[0].text.split('（')[0],done:c.filled,total:34});}
+    var r=document.getElementById('sv-result');r.style.display='block';
+    r.innerHTML='<b>✓ 需求表已提交</b>：共 '+c.filled+' 项，已计入客户档案并自动推进到「需求已采集」阶段。'+
+      '<div class="btnrow" style="margin-top:10px"><a class="btn sm navy" href="crm.html">查看客户档案 →</a><a class="btn sm" href="handle.html">进入门店接待 · 实时方案 →</a></div>';
+    toast('需求已归档并推进阶段');
+    loadCids();renderList();
+  });
+})();
+</script>
+</body>
+</html>
