@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>柏丽集团 × 青袖科技 · 全链路 AI 管理官网</title>
+<title>柏丽家居 × 青袖科技 · 全链路 AI 管理</title>
 <style>
 :root{
   --navy:#0e1c33; --navy2:#16294a; --gold:#c9a45c; --gold2:#e2c088;
@@ -51,7 +51,7 @@ h2{font-size:28px;font-weight:800;color:var(--navy);line-height:1.35}
 .pain h3{font-size:18px;color:var(--navy);margin-bottom:8px}
 .pain p{font-size:14px;color:var(--muted)}
 .pain .ans{margin-top:12px;font-size:13.5px;color:var(--green);font-weight:600}
-@media(max-width:760px){.pains{grid-template-columns:1fr}}
+@media(max-width:760px){.pains{grid-template-columns:1fr}.pains-five{grid-template-columns:1fr 1fr}}
 
 /* stages */
 .stage{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:18px;overflow:hidden}
@@ -102,13 +102,35 @@ h2{font-size:28px;font-weight:800;color:var(--navy);line-height:1.35}
 
 footer{background:#0a1526;color:#7f90aa;padding:26px 0;font-size:12.5px;text-align:center}
 footer b{color:#c6d2e4}
+
+/* contact block */
+.contact{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px 32px;margin-top:26px}
+.contact h3{font-size:20px;color:var(--navy);margin-bottom:6px}
+.contact .lead{font-size:13px;color:var(--muted);margin-bottom:20px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr 190px;gap:18px}
+.cgrid .cc{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg)}
+.cgrid .cc .badge{display:inline-block;font-size:11px;color:var(--gold);font-weight:700;letter-spacing:.5px;margin-bottom:8px}
+.cgrid .cc h4{font-size:15px;color:var(--navy);margin-bottom:8px}
+.cgrid .cc p{font-size:12.5px;color:var(--muted);line-height:1.85}
+.cgrid .cc p a{color:var(--green);word-break:break-all}
+.cgrid .cc .code{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#40506a}
+.cgrid .qr{text-align:center}
+.cgrid .qr img{width:132px;height:132px;border-radius:8px;border:1px solid var(--line)}
+.cgrid .qr p{font-size:11.5px;margin-top:8px}
+.cblank{margin-top:18px;background:#fff8ec;border:1px solid #ecd9b0;border-radius:10px;padding:13px 16px;font-size:12.5px;color:#7a5b1e}
+.demos{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.demos a{display:inline-block;background:var(--navy);color:#fff;font-size:13px;font-weight:600;padding:10px 16px;border-radius:9px}
+.demos a.core{background:var(--gold);color:#1c1608}
+.demos a:hover{opacity:.88}
+@media(max-width:760px){.cgrid{grid-template-columns:1fr}.cgrid .qr img{width:120px;height:120px}}
+
 </style>
 </head>
 <body>
 
 <nav>
   <div class="navin">
-    <div class="brand">柏丽集团 × 青袖科技 <b>全链路 AI 管理</b></div>
+    <div class="brand">柏丽家居 × 青袖科技 <b>全链路 AI 管理</b></div>
     <div class="navlinks">
       <a href="#pain">现状诊断</a>
       <a href="#growth">获客方案</a>
@@ -367,7 +389,7 @@ footer b{color:#c6d2e4}
       <h2>客户最怕"又多一个软件"——所以我们不添软件，只添一个入口</h2>
       <p class="sec-sub">现有门店系统、CRM、财务各管一摊，员工要来回切换、老板要看五张报表。云上工作台把它们全部接到同一个界面：数据自动进、报表自动出、跟单自动催。</p>
     </div>
-    <div class="pains" style="grid-template-columns:repeat(5,1fr)">
+    <div class="pains pains-five">
       <div class="pain" style="border-top-color:#c9a45c;padding:16px"><h3 style="font-size:15px">店铺与渠道<br>自动接入</h3><p style="font-size:12.5px">150 展厅、95 代理商、抖音/小红书/视频号、天猫、异业推荐——线上线下线索自动汇入一个漏斗</p></div>
       <div class="pain" style="border-top-color:#c9a45c;padding:16px"><h3 style="font-size:15px">ERP<br>合同 + 跟单</h3><p style="font-size:12.5px">合同自动关联订单，五节点跟单自动推进，延期提前预警，不用人工催</p></div>
       <div class="pain" style="border-top-color:#c9a45c;padding:16px"><h3 style="font-size:15px">CRM<br>客户记忆</h3><p style="font-size:12.5px">接待对话、量房记录、报价历史自动沉淀，客户资料不再"在业务员手机里"</p></div>
@@ -451,7 +473,7 @@ footer b{color:#c6d2e4}
       <h2>三件事，别人凑不齐</h2>
     </div>
     <div class="whys">
-      <div class="why"><b>① 系统眼镜一体</b><p>CRM + 监听 + AI 眼镜一套数据底座，柏丽德禄共用，以后加品牌不加价。</p></div>
+      <div class="why"><b>① 系统眼镜一体</b><p>CRM + 监听 + AI 眼镜一套数据底座，柏丽家居体系内共用，以后加品牌不加价。</p></div>
       <div class="why"><b>② 6 周见数据</b><p>10 展厅试点，先打通线索回传与质检评分，数据不达预期只花一个试点的钱。</p></div>
       <div class="why"><b>③ 懂出海也懂内销</b><p>我们服务外贸工厂与高端定制的 AI 落地，方法论一样：流程数字化 → AI 接管 → 数据复盘。</p></div>
     </div>
@@ -463,9 +485,52 @@ footer b{color:#c6d2e4}
   <div class="wrap">
     <div class="cta">
       <h2>下一步：10 展厅试点，6 周拿数据</h2>
-      <p>第一周交付：柏丽德禄两线 SOP 标准库框架 + 员工监听合规告知书 + CRM 数据对接清单。</p>
+      <p>第一周交付：柏丽家居 SOP 标准库框架 + 员工监听合规告知书 + CRM 数据对接清单。</p>
       <a class="btn" href="mailto:hello@qingxiu.tech">预约现场演示（含 AI 眼镜试戴）</a>
-      <span class="lite">杭州青袖科技有限公司 · 本站为柏丽集团定制 · 全链路 AI 管理服务页</span>
+      <span class="lite">杭州青袖科技有限公司 · 本站为柏丽家居定制 · 全链路 AI 管理服务页</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- 官方联系方式 -->
+<section id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="contact">
+      <h3>官方联系方式</h3>
+      <p class="lead">以下为企查查公示与企业年报公开的联系方式，对外发布前请以柏丽家居书面确认为准。</p>
+      <div class="cgrid">
+        <div class="cc">
+          <span class="badge">运营主体 · 杭州</span>
+          <h4>杭州柏丽贸易有限公司</h4>
+          <p>统一社会信用代码：<span class="code">91330106720055536G</span><br>
+          法定代表人：杨海波　2000-03-02 成立<br>
+          注册地址：浙江省杭州市西湖区杭大路 1 号 C 区第八层 803、807 号（黄龙世纪广场，311000）<br>
+          企业邮箱：<a href="mailto:panyiling@nobiliachina.com.cn">panyiling@nobiliachina.com.cn</a> / <a href="mailto:yangmingming@nobiliachina.com.cn">yangmingming@nobiliachina.com.cn</a><br>
+          公众号：柏欧新天地</p>
+        </div>
+        <div class="cc">
+          <span class="badge">生产主体 · 无锡</span>
+          <h4>柏丽（无锡）定制家居有限公司</h4>
+          <p>统一社会信用代码：<span class="code">91320214MA2032RE91</span><br>
+          法定代表人：伍力　2019-09-12 成立<br>
+          注册地址：无锡市新吴区里河东路 2 号（214100）<br>
+          官网：<a href="https://www.raumplus.cn" target="_blank" rel="noopener">www.raumplus.cn</a>（德禄 raumplus）<br>
+          企业邮箱：<a href="mailto:info@raumplus.cn">info@raumplus.cn</a></p>
+        </div>
+        <div class="cc qr">
+          <img src="img/qr_boli.jpg" alt="柏丽家居官方微信公众号二维码">
+          <p>官方微信 · 扫码关注<br><a href="http://weixin.qq.com/r/mp/DnVje0vEwha9rQ8Y9yAc" target="_blank" rel="noopener" style="color:var(--green)">点此打开 ↗</a></p>
+        </div>
+      </div>
+      <div class="cblank"><b>一处留白：</b>企查查页面的联系电话需会员解锁、截图未包含，因此这里不填任何号码，也不做猜测。门店直线 / 顾问手机号与一个对客业务邮箱，请发我后统一补进所有页面。</div>
+      <div class="demos">
+        <a class="core" href="https://sinyu1998-eng.github.io/boli/plan/">整体方案总览</a>
+        <a href="https://sinyu1998-eng.github.io/boli/plan/live.html">实时方案台</a>
+        <a href="https://sinyu1998-eng.github.io/boli/plan/daily.html">接待日报与复盘</a>
+        <a href="https://sinyu1998-eng.github.io/boli/plan/cockpit.html">经营参谋 · 订单预警</a>
+        <a href="https://sinyu1998-eng.github.io/boli/experience/">现场 3D 体验</a>
+      </div>
     </div>
   </div>
 </section>
