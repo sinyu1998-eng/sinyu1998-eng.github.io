@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>nobilia house · 滨江｜跟着接待官走一遍</title>
-<meta name="description" content="nobilia house 杭州滨江城市展厅，沉浸式空间漫游。四个空间，一位接待官，三分钟。">
-<meta property="og:title" content="nobilia house · 滨江｜跟着接待官走一遍">
+<title>柏丽家居 · 三墩展厅｜跟着接待官走一遍</title>
+<meta name="description" content="柏丽家居（nobilia 德国柏丽厨具）杭州三墩展厅（红星美凯龙），沉浸式空间漫游。四个空间，一位接待官，三分钟。">
+<meta property="og:title" content="柏丽家居 · 三墩展厅｜跟着接待官走一遍">
 <meta property="og:description" content="四个空间，一位接待官，三分钟。坐下来，我陪您看看这个厨房能变成什么样。">
 <meta property="og:image" content="https://sinyu1998-eng.github.io/boli/experience/img/p2.jpg">
 <meta name="theme-color" content="#0e1211">
@@ -169,6 +169,19 @@ h1 em{font-style:normal;color:var(--copper-soft)}
   font-size:11px;letter-spacing:.1em;color:rgba(239,236,228,.45)}
 .addr b{color:rgba(239,236,228,.8);font-weight:400}
 
+/* contact strip */
+.contact-strip{margin-top:34px;padding-top:20px;border-top:1px solid rgba(239,236,228,.14)}
+.contact-strip h4{font-size:12px;letter-spacing:.24em;color:var(--copper-soft);text-transform:uppercase;margin-bottom:14px}
+.cs-grid{display:grid;grid-template-columns:1fr 1fr 128px;gap:18px;align-items:start}
+.cs-grid .cs-col p{font-size:11.5px;line-height:2;color:rgba(239,236,228,.66)}
+.cs-grid .cs-col b{color:rgba(239,236,228,.9);font-weight:400}
+.cs-grid .cs-col a{color:var(--copper-soft);word-break:break-all}
+.cs-grid .cs-qr img{width:120px;height:120px;border-radius:7px}
+.cs-grid .cs-qr p{font-size:10px;color:rgba(239,236,228,.5);margin-top:6px;text-align:center}
+.cs-blank{margin-top:14px;font-size:10.5px;color:rgba(239,236,228,.42);line-height:1.8}
+@media(max-width:900px){.cs-grid{grid-template-columns:1fr}.cs-grid .cs-qr img{width:100px;height:100px}}
+
+
 /* ---------- 响应式 ---------- */
 @media(max-width:900px){
   .copy{max-width:100%}
@@ -206,7 +219,7 @@ h1 em{font-style:normal;color:var(--copper-soft)}
 <div class="grain"></div>
 
 <header class="top">
-  <div class="brand"><b>nobilia house</b><span>滨江 · 城市展厅</span></div>
+  <div class="brand"><b>柏丽家居</b><span>nobilia · 三墩展厅</span></div>
   <div class="counter"><b id="cur">01</b> / 06</div>
 </header>
 
@@ -216,9 +229,9 @@ h1 em{font-style:normal;color:var(--copper-soft)}
   <section class="stage intro" data-scene="序厅">
     <div class="glow"></div>
     <div class="intro-inner">
-      <div class="kicker">Nobilia House · Binjiang · Hangzhou</div>
+      <div class="kicker">BOLI HOME · NOBILIA · HANGZHOU SANDUN</div>
       <h1>先进来坐一会儿。<br>剩下的，<em>我陪您看。</em></h1>
-      <p class="lede">这是 nobilia house 在滨江的城市展厅。四个空间，一位接待官，大概三分钟。<br>不用记参数，也不用急着问价——先看看一个厨房，能好用到什么程度。</p>
+      <p class="lede">这是柏丽家居在杭州三墩（红星美凯龙）的展厅。四个空间，一位接待官，大概三分钟。<br>不用记参数，也不用急着问价——先看看一个厨房，能好用到什么程度。</p>
       <button class="enter" id="enter"><span class="ring"></span><span>开始参观</span></button>
     </div>
     <div class="hint-scroll"><span>SCROLL</span><i></i></div>
@@ -237,7 +250,7 @@ h1 em{font-style:normal;color:var(--copper-soft)}
         <div class="meta"><span><b>材质</b> 哑光艺术涂料 · 木饰面</span><span><b>光线</b> 2700K 洗墙</span></div>
       </div>
       <button class="hot" style="left:33%;top:79%" data-t="a"><i></i></button>
-      <div class="tip" id="tip-a"><h4>迎宾立牌</h4><p>今天这场是兴耀潮起江南业主的专场。平时这里也接待散客，提前说一声，留个位置。</p></div>
+      <div class="tip" id="tip-a"><h4>迎宾立牌</h4><p>这里接待预约到店的客户，平时也接受临时到访，提前说一声，留个位置。</p></div>
     </div>
   </section>
 
@@ -297,12 +310,12 @@ h1 em{font-style:normal;color:var(--copper-soft)}
     <div class="end-inner">
       <div class="kicker">Next Step</div>
       <h2>下一次，<br>带您家的户型图来。</h2>
-      <p>我们在这张桌子上把尺寸量了，四十八小时给您一版方案——不着急定，先看看您家能变成什么样。</p>
+      <p>我们一边聊，需求当场就被整理成方案和需求表——不着急定，先看看您家能变成什么样。</p>
 
       <div class="form">
         <div><label>怎么称呼</label><input id="f-name" placeholder="王女士 / 先生"></div>
         <div><label>手机</label><input id="f-tel" inputmode="tel" placeholder="用于回电确认时间"></div>
-        <div><label>小区 / 楼盘</label><input id="f-addr" placeholder="如 兴耀潮起江南"></div>
+        <div><label>小区 / 楼盘</label><input id="f-addr" placeholder="如 三墩 / 附近小区"></div>
         <div><label>期望到店时间</label>
           <select id="f-time">
             <option>这周末</option><option>工作日晚间</option><option>下周</option><option>先线上聊</option>
@@ -319,9 +332,36 @@ h1 em{font-style:normal;color:var(--copper-soft)}
       <div class="result" id="result"></div>
 
       <div class="addr">
-        <span><b>展厅</b> nobilia house · 杭州滨江</span>
-        <span><b>地址</b> 兴耀潮起江南 城市展厅</span>
-        <span><b>接待</b> 预约制 · 每日 10:00–19:00</span>
+        <span><b>展厅</b> 柏丽家居 · 杭州三墩（红星美凯龙）</span>
+        <span><b>办公</b> 杭大路 1 号 黄龙世纪广场 C 区 8 层</span>
+        <span><b>接待</b> 预约制 · 时间以门店公示为准</span>
+      </div>
+
+
+      <div class="contact-strip">
+        <h4>官方联系方式 · 以柏丽家居书面确认为准</h4>
+        <div class="cs-grid">
+          <div class="cs-col">
+            <p><b>杭州柏丽贸易有限公司</b>（运营主体）<br>
+            统一社会信用代码：91330106720055536G<br>
+            注册地址：杭州市西湖区杭大路 1 号 C 区第八层 803、807 号（黄龙世纪广场）<br>
+            企业邮箱：<a href="mailto:panyiling@nobiliachina.com.cn">panyiling@nobiliachina.com.cn</a> / <a href="mailto:yangmingming@nobiliachina.com.cn">yangmingming@nobiliachina.com.cn</a><br>
+            公众号：柏欧新天地</p>
+          </div>
+          <div class="cs-col">
+            <p><b>柏丽（无锡）定制家居有限公司</b>（生产主体）<br>
+            统一社会信用代码：91320214MA2032RE91<br>
+            注册地址：无锡市新吴区里河东路 2 号<br>
+            官网：<a href="https://www.raumplus.cn" target="_blank" rel="noopener">www.raumplus.cn</a>（德禄 raumplus）<br>
+            企业邮箱：<a href="mailto:info@raumplus.cn">info@raumplus.cn</a></p>
+            <p><a href="https://sinyu1998-eng.github.io/boli/plan/live.html" style="color:var(--copper-soft)">→ 试试实时方案台：聊着天，方案与需求表同步生成</a></p>
+          </div>
+          <div class="cs-qr">
+            <img src="img/qr_boli.jpg" alt="柏丽家居官方微信公众号二维码">
+            <p>官方微信 · 扫码关注</p>
+          </div>
+        </div>
+        <p class="cs-blank">企查查页面联系电话需会员解锁、截图未包含，故不填写任何号码，也不猜测。门店直线 / 顾问手机号与对客业务邮箱请发我后统一补齐。</p>
       </div>
     </div>
   </section>
@@ -376,13 +416,13 @@ h1 em{font-style:normal;color:var(--copper-soft)}
     "这张长桌才是展厅的中心。色板、图纸、样品都摊在这儿谈。头顶的灯是手工吹制的，光落在木头上不刺眼，谈两个小时眼睛不累。",
     "深灰是底色，中间那段木纹是留给人的。常用的杯子伸手就够，玻璃柜里的东西不是样板，是这里平时真的在用的。",
     "最后是这方岛台。三米多的台面整块下料，中间不拼缝——水渗不进去，用十年也不会发黑。",
-    "就走到这儿。下次带户型图来，我们在这张桌子上把尺寸量了，四十八小时给您一版方案。"
+    "就走到这儿。下次带户型图来，我们一边聊，方案和需求表当场就出来了。"
   ];
 
   var QAS=[
-    "在杭州滨江，兴耀潮起江南的城市展厅，预约制。您来之前跟我说一声，我给您留位置。",
+    "在杭州三墩，红星美凯龙里的柏丽家居展厅，预约制。您来之前跟我说一声，我给您留位置。",
     "主体是德国原厂的板材，表面这层哑光深灰是饰面，中间那段是橡木开放格，玻璃柜是铝合金细框。现场能摸到，比我说得准。",
-    "按套算，柜体、台面、电器三块分开报。同样面积选材不同差得挺多，所以我一般不先给数字——量完尺，四十八小时给您一版明细。",
+    "按套算，柜体、台面、电器三块分开报。同样面积选材不同差得挺多，所以我一般不先给数字——现场聊着，方案和需求表当场就整理出来了。",
     "能。这展厅里没有一件是标准尺寸，全是按空间改的。您带户型图来，我们把转角、管道、梁的位置都避开。",
     "量尺出图两三周，生产和运输看柜体与台面的排期，安装一般两到三天。具体我按您家的方案给您排时间表。",
     "能，而且这是多数业主的情况。拆改、水电、台面开孔我们都会在现场先看一遍，再定哪些能留、哪些必须换。"
@@ -528,7 +568,7 @@ h1 em{font-style:normal;color:var(--copper-soft)}
     var a=document.getElementById('f-addr').value.trim()||'（未填）';
     var w=document.getElementById('f-time').value;
     var need=document.getElementById('f-need').value.trim()||'（未填）';
-    return '预约参观 nobilia house 滨江展厅\n称呼：'+n+'\n手机：'+t+'\n小区：'+a+'\n期望时间：'+w+'\n想先解决：'+need;
+    return '预约参观 柏丽家居 · 杭州三墩展厅\n称呼：'+n+'\n手机：'+t+'\n小区：'+a+'\n期望时间：'+w+'\n想先解决：'+need;
   }
   document.getElementById('submit').addEventListener('click',function(){
     var t=build();
@@ -547,7 +587,7 @@ h1 em{font-style:normal;color:var(--copper-soft)}
   });
   document.getElementById('share').addEventListener('click',function(){
     var url=location.href,btn=this;
-    if(navigator.share){navigator.share({title:'nobilia house · 滨江',text:'这个展厅可以先用手机走一遍。',url:url}).catch(function(){});}
+    if(navigator.share){navigator.share({title:'柏丽家居 · 三墩展厅',text:'这个展厅可以先用手机走一遍。',url:url}).catch(function(){});}
     else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){btn.textContent='链接已复制';setTimeout(function(){btn.textContent='分享给家人';},1800);});}
   });
 
