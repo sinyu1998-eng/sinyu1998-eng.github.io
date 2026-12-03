@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>柏丽家居 · 接待日报与复盘｜Demo 02</title>
+<meta name="description" content="把当天接待自动汇成日报：需求画像、留资、跟进任务与话术复盘要点，一键复制下发。">
+<meta name="theme-color" content="#0e1211">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e1211'/%3E%3Crect x='9' y='9' width='14' height='14' fill='%23b08a5a' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#0e1211;--ink-2:#161c1a;--paper:#efece4;--dim:#c9c3b6;--muted:#8f968f;--faint:#6f766f;
+  --copper:#b08a5a;--copper-soft:#d8bb92;--line:rgba(239,236,228,.14);--green:#7fa88f;--red:#c98b7a;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",ui-serif,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--ink);color:var(--paper);font-family:var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 26px}
+header.top{position:sticky;top:0;z-index:50;background:rgba(12,16,15,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:14px;height:60px}
+.brand{display:flex;align-items:baseline;gap:11px}.brand b{font-family:var(--serif);font-weight:400;font-size:16px;letter-spacing:.16em;color:#fff}
+.brand span{font-size:9.5px;letter-spacing:.24em;color:var(--muted)}
+.back{font-size:11px;letter-spacing:.1em;color:var(--dim);text-decoration:none}.back:hover{color:var(--copper-soft)}
+.hero{padding:46px 0 26px;border-bottom:1px solid var(--line)}
+.kicker{font-size:10px;letter-spacing:.4em;color:var(--copper-soft);margin-bottom:18px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(27px,4.4vw,44px);line-height:1.35;color:#fff;margin-bottom:14px}
+.hero p{font-size:13px;line-height:1.95;color:var(--dim);max-width:46em}
+.demo-tag{display:inline-block;margin-top:16px;font-size:10px;letter-spacing:.16em;color:var(--red);border:1px solid rgba(201,139,122,.4);padding:6px 11px}
+.board{padding:28px 0 44px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.kpi{background:var(--ink-2);border:1px solid var(--line);padding:18px}
+.kpi .lbl{font-size:10px;letter-spacing:.16em;color:var(--muted);margin-bottom:10px}
+.kpi .num{font-family:var(--serif);font-size:30px;color:#fff;line-height:1}
+.kpi .sub{font-size:10.5px;color:var(--faint);margin-top:8px;line-height:1.6}
+.cols{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
+.pane{background:var(--ink-2);border:1px solid var(--line)}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+.ph h2{font-family:var(--serif);font-weight:400;font-size:15px;letter-spacing:.08em}
+.ph span{font-size:10px;color:var(--muted)}
+.slist{padding:6px 18px 14px}
+.srow{padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer;transition:.2s}
+.srow:last-child{border-bottom:0}
+.srow:hover{background:rgba(176,138,90,.05)}
+.srow.on{background:rgba(176,138,90,.09);border-left:2px solid var(--copper);padding-left:12px;margin-left:-14px}
+.srow .t{font-size:12.5px;color:var(--paper);margin-bottom:5px}
+.srow .m{font-size:10.5px;color:var(--muted);line-height:1.7}
+.srow .m b{color:var(--copper-soft);font-weight:400}
+.badge{display:inline-block;font-size:9.5px;padding:2px 7px;border:1px solid var(--line);color:var(--muted);margin-right:5px}
+.badge.g{color:var(--green);border-color:rgba(127,168,143,.4)}
+.badge.r{color:var(--red);border-color:rgba(201,139,122,.4)}
+.detail{padding:18px}
+.detail h3{font-family:var(--serif);font-weight:400;font-size:19px;color:#fff;margin-bottom:4px}
+.detail .sub{font-size:10.5px;color:var(--muted);margin-bottom:18px;line-height:1.7}
+.sec{margin-bottom:18px}
+.sec h4{font-size:10px;letter-spacing:.18em;color:var(--copper-soft);margin-bottom:9px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:10.5px;padding:5px 9px;border:1px solid rgba(216,187,146,.35);color:var(--copper-soft);background:rgba(176,138,90,.08)}
+.chip.miss{border:1px dashed rgba(239,236,228,.22);color:var(--faint);background:none}
+.sec ul{list-style:none}
+.sec li{font-size:11.5px;line-height:1.85;color:var(--dim);padding-left:13px;position:relative;margin-bottom:5px}
+.sec li:before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;background:var(--copper);transform:rotate(45deg)}
+.sec li.warn:before{background:var(--red)}
+.sec li.ok:before{background:var(--green)}
+.review{background:rgba(127,168,143,.06);border:1px solid rgba(127,168,143,.25);padding:14px 16px}
+.review .score{font-family:var(--serif);font-size:26px;color:var(--green);margin-bottom:6px}
+.review p{font-size:11.5px;line-height:1.85;color:var(--dim)}
+.report{background:var(--ink);border:1px solid var(--line);padding:18px;margin-top:16px}
+.report h4{font-size:10px;letter-spacing:.18em;color:var(--copper-soft);margin-bottom:12px}
+.report pre{font-family:ui-monospace,Menlo,monospace;font-size:11px;line-height:1.85;color:var(--dim);white-space:pre-wrap;word-break:break-word;max-height:320px;overflow-y:auto}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{font-family:inherit;font-size:11px;letter-spacing:.06em;padding:10px 15px;cursor:pointer;background:none;border:1px solid var(--line);color:var(--dim)}
+button:hover{border-color:var(--copper);color:var(--copper-soft)}
+button.primary{background:var(--copper);border-color:var(--copper);color:#16110b}
+.toast{font-size:10.5px;color:var(--green);margin-top:10px;min-height:1em}
+.note{margin-top:22px;font-size:11px;line-height:1.9;color:var(--faint);border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:860px){
+  .wrap{padding:0 18px}.cols{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}
+  .hero{padding:34px 0 20px}.brand span{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <div class="brand"><b>柏丽家居</b><span>全链路 AI 管理 · 杭州试点</span></div>
+  <a class="back" href="index.html">← 返回方案总览</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="kicker">Demo 02 · Daily Reception Review</div>
+  <h1>接待日报，不用任何人填。</h1>
+  <p>12/2 沟通里说得很清楚：现有 CRM 要业务员手工录客户资料，业务员不愿输入，系统用不起来；接待质量参差不齐，设计师是否到位也难掌握。这一页演示的是另一条路——会话转写时客户档案与需求画像已经生成，日报由系统汇总，人只做确认和复盘。</p>
+  <div class="demo-tag">演示数据 · 模拟场次 · 不含真实客户信息</div>
+</div></section>
+
+<main class="board"><div class="wrap">
+  <div class="kpis">
+    <div class="kpi"><div class="lbl">今日接待</div><div class="num">4</div><div class="sub">三墩展厅 · 预约到店 3 / 自然客流 1</div></div>
+    <div class="kpi"><div class="lbl">有效留资</div><div class="num">3</div><div class="sub">均由会话自动建档，手工录入 0 条</div></div>
+    <div class="kpi"><div class="lbl">设计师 / 老客线索</div><div class="num">2</div><div class="sub">设计师推荐 1 · 老客转介绍 1</div></div>
+    <div class="kpi"><div class="lbl">待跟进任务</div><div class="num">6</div><div class="sub">系统按承诺自动提取并派发</div></div>
+  </div>
+
+  <div class="cols">
+    <section class="pane">
+      <div class="ph"><h2>今日接待场次</h2><span>2026-12-03 · 演示</span></div>
+      <div class="slist" id="slist"></div>
+    </section>
+
+    <section class="pane">
+      <div class="ph"><h2>单场复盘</h2><span id="detailTime">—</span></div>
+      <div class="detail" id="detail"></div>
+      <div class="report">
+        <h4>每日报告 · 可复制下发</h4>
+        <pre id="reportText"></pre>
+        <div class="acts">
+          <button class="primary" id="copyReport">复制每日报告</button>
+          <button id="copyTasks">复制跟进任务清单</button>
+        </div>
+        <div class="toast" id="toast"></div>
+      </div>
+    </section>
+  </div>
+
+  <p class="note"><b>口径说明：</b>复盘只回答两件事——「有没有把客户的生活场景讲清楚」「关键信息有没有补齐」，不做排名、不考核转化率，也不用它做硬性减员依据。这对应 12/2 纪要里「把事情做好，人自然而然就会少」和 12/3 现场「不是卖产品，而是创造生活体验」两句话。正式启用需客户对会话转写明示同意，并留存《门店录音与会话转写告知书》。</p>
+</div></main>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id);};
+  var DATA=[
+    {time:'10:20 · 约 42 分钟',name:'A 组 · 大平层整屋',src:'设计师推荐',tag:'g',
+     profile:['260㎡ 大平层 · 四房','夫妻二人 · 子女不常住','中西双厨 · 客餐厨一体','轻法式 · 浅色系','预算约 80 万','次年 3 月交房','顾虑：环保 / 工期'],
+     miss:['厨房净尺寸','电器品牌型号','采光朝向'],
+     good:['先走了橱窗与客餐厨动线，再坐下来聊需求，没有一上来报产品','问到了「想留一个独处放空的角落」，把心理需求记进了方案','主动说明板材等级与检测报告，顾虑当场交底'],
+     bad:['预算范围确认了，但「含不含电器」没当场说清，易留后续扯皮','未记录使用者身高，台面高度建议待量尺补','可变形餐桌的来客人数没问，配置只能给草稿'],
+     tasks:['48 小时内出方案初稿，交设计师用酷家乐深化','确认预算是否含电器，书面回传','约量尺时间，补身高与厨房净尺寸','把检测报告与质保条款一并发给客户'],
+     score:'B+',scoreNote:'信息补齐度较好，生活场景讲到了；主要缺口是「费用口径」和「现场尺寸」，下一步先补这两项，不急着谈配置。'},
+    {time:'13:05 · 约 28 分钟',name:'B 组 · 旧厨房改造',src:'老客转介绍',tag:'g',
+     profile:['旧房 / 小户型','两口之家','高频中式烹饪','预算 12 万以内','顾虑：工期 / 油烟'],
+     miss:['厨房面积','是否动水电','期望完工时间'],
+     good:['老客转介绍到店，跳过品牌背书直接问现状','先问「现在最不满意哪儿」，让客户自己说痛点'],
+     bad:['没问是否动水电，改造边界不清','没确认完工时间，无法倒排排期','只讲了柜体，没讲改造后的生活场景'],
+     tasks:['确认是否动水电与拆改范围','补厨房净尺寸与现有管线照片','按 12 万口径出两版：只换柜体 / 含台面电器'],
+     score:'C+',scoreNote:'接待节奏可以，但改造类订单最关键的三项边界都没问。建议用 AI 陪练补一课「旧厨改造开场三问」。'},
+    {time:'15:10 · 约 35 分钟',name:'C 组 · 新房厨房先行',src:'自然到店',tag:'',
+     profile:['139㎡ · 四房','三口之家 · 有学龄儿童','中式为主 · 偶尔烘焙','原木暖调','预算约 35 万','顾虑：甲醛 / 易清洁'],
+     miss:['风格色板确认','交付时间','是否全屋一起规划'],
+     good:['主动问到「家里有小孩」，把圆角与无拉手写进建议','讲了无接缝台面的清洁演示，比讲参数有效'],
+     bad:['没问交房时间，排期无从谈起','没确认是否只做厨房，可能漏掉门墙柜一体化机会','色板没让客户亲手摸，风格仍停在口头'],
+     tasks:['确认交房时间与是否全屋规划','约客户到色板区做一次现场选样','出儿童安全配置清单（圆角 / 阻尼 / 防坠）'],
+     score:'B',scoreNote:'需求识别不错，但「时间」和「范围」两个决定排期与客单的问题漏了。下一句建议直接问范围。'},
+    {time:'16:40 · 约 15 分钟',name:'D 组 · 到店未留资',src:'自然到店',tag:'r',
+     profile:['未提及面积 / 户型','只看了橱窗与岛台','未提及预算与时间'],
+     miss:['面积 / 户型','成员','风格','预算','交付时间'],
+     good:['接待礼仪到位，允许客户自己逛，未追单'],
+     bad:['全程未问一句需求，会话没有可归档信息','未留下任何可跟进的联系方式','未告知可免费出初稿，低成本体验入口没用上'],
+     tasks:['复盘「不打扰」与「不记录」的边界','在入口处放低成本体验邀约（扫码看一版初稿）'],
+     score:'—',scoreNote:'按「让客户自己决定」的原则，不追单是对的；但「不记录」不等于「不提供入口」。建议只补一个体验邀约，不改接待姿态。'}
+  ];
+  var cur=0;
+
+  function renderList(){
+    var box=$('slist');box.innerHTML='';
+    DATA.forEach(function(d,i){
+      var r=document.createElement('div');
+      r.className='srow'+(i===cur?' on':'');
+      r.innerHTML='<div class="t">'+d.name+'</div><div class="m">'+d.time+'　·　来源 <b>'+d.src+'</b>　·　已识别 <b>'+d.profile.length+'</b> 项 / 待补 <b>'+d.miss.length+'</b> 项</div>';
+      r.addEventListener('click',function(){cur=i;renderList();renderDetail();});
+      box.appendChild(r);
+    });
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function renderDetail(){
+    var d=DATA[cur];
+    $('detailTime').textContent=d.time;
+    var h='<h3>'+esc(d.name)+'</h3><div class="sub">来源：'+esc(d.src)+'　｜　会话转写自动归档，业务员手工录入 0 条</div>';
+    h+='<div class="sec"><h4>客户需求画像（自动识别）</h4><div class="chips">';
+    d.profile.forEach(function(p){h+='<span class="chip">'+esc(p)+'</span>';});
+    d.miss.forEach(function(p){h+='<span class="chip miss">待补：'+esc(p)+'</span>';});
+    h+='</div></div>';
+    h+='<div class="sec"><h4>接待做得好的</h4><ul>';
+    d.good.forEach(function(t){h+='<li class="ok">'+esc(t)+'</li>';});
+    h+='</ul></div>';
+    h+='<div class="sec"><h4>下次要注意</h4><ul>';
+    d.bad.forEach(function(t){h+='<li class="warn">'+esc(t)+'</li>';});
+    h+='</ul></div>';
+    h+='<div class="review"><div class="score">'+esc(d.score)+'　<span style="font-size:11px;color:var(--muted);font-family:var(--sans)">复盘结论</span></div><p>'+esc(d.scoreNote)+'</p></div>';
+    $('detail').innerHTML=h;
+    $('reportText').textContent=reportText();
+  }
+  function reportText(){
+    var out=['【柏丽家居 · 接待日报】2026-12-03（演示数据）','展厅：杭州三墩（红星美凯龙）',''];
+    out.push('一、今日概览');
+    out.push('接待 4 组｜有效留资 3 组｜设计师 / 老客线索 2 条｜待跟进任务 6 项');
+    out.push('客户档案均由会话转写自动生成，手工录入 0 条。');
+    out.push('');
+    out.push('二、分场纪要');
+    DATA.forEach(function(d,i){
+      out.push((i+1)+'. '+d.name+'（'+d.time+'｜'+d.src+'）');
+      out.push('   已识别：'+d.profile.join(' / '));
+      out.push('   待补：'+d.miss.join(' / '));
+      out.push('   复盘：'+d.scoreNote);
+      out.push('');
+    });
+    out.push('三、明日跟进任务');
+    DATA.forEach(function(d){d.tasks.forEach(function(t){out.push('· '+t);});});
+    out.push('');
+    out.push('四、需要店里确认');
+    out.push('· 预算是否含电器的统一口径');
+    out.push('· 旧厨改造「是否动水电」必须进开场三问');
+    out.push('· 到店未留资场景，只补一个低成本体验入口，不改「不追单」姿态');
+    out.push('');
+    out.push('说明：本日报为规则式演示，数据为模拟；复盘不排名、不考核转化率，不做硬性减员依据。');
+    return out.join('\n');
+  }
+  function tasksText(){
+    var out=['【柏丽家居 · 跟进任务清单】2026-12-03（演示）',''];
+    DATA.forEach(function(d){out.push('■ '+d.name+'（'+d.src+'）');d.tasks.forEach(function(t){out.push('  ☐ '+t);});out.push('');});
+    return out.join('\n');
+  }
+  function toast(t){$('toast').textContent=t;setTimeout(function(){if($('toast').textContent===t)$('toast').textContent='';},2600);}
+  function copy(txt,label){
+    var done=function(){toast(label+'已复制，可直接粘贴下发。');};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(fb);else fb();
+    function fb(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity=0;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast('复制失败，请长按选择文字。');}document.body.removeChild(ta);}
+  }
+  $('copyReport').addEventListener('click',function(){copy(reportText(),'每日报告');});
+  $('copyTasks').addEventListener('click',function(){copy(tasksText(),'任务清单');});
+  renderList();renderDetail();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>柏丽家居 · 全链路 AI 管理试点方案｜杭州试点</title>
+<meta name="description" content="基于 12/2 需求沟通、12/3 杭州展厅现场调研与高定家居行业调研，结合云帆系统已有能力形成的杭州试点方案、决议清单与可交互演示。">
+<meta name="theme-color" content="#0e1211">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e1211'/%3E%3Crect x='9' y='9' width='14' height='14' fill='%23b08a5a' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#0e1211; --ink-2:#161c1a; --ink-3:#1b2320;
+  --paper:#efece4; --paper-dim:#c9c3b6; --muted:#8f968f; --faint:#6f766f;
+  --copper:#b08a5a; --copper-soft:#d8bb92; --line:rgba(239,236,228,.14);
+  --green:#7fa88f; --red:#c98b7a;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",ui-serif,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:var(--copper);color:#12100d}
+.wrap{max-width:1080px;margin:0 auto;padding:0 26px}
+
+/* 顶栏 */
+header.top{position:sticky;top:0;z-index:60;background:rgba(12,16,15,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:14px;height:60px}
+.brand{display:flex;align-items:baseline;gap:11px;min-width:0}
+.brand b{font-family:var(--serif);font-weight:400;font-size:16px;letter-spacing:.16em;color:#fff;white-space:nowrap}
+.brand span{font-size:9.5px;letter-spacing:.24em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
+.nav{display:flex;gap:18px}
+.nav a{font-size:11px;letter-spacing:.08em;color:var(--paper-dim);text-decoration:none;white-space:nowrap}
+.nav a:hover{color:var(--copper-soft)}
+
+/* 封面 */
+.cover{padding:70px 0 46px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.cover:before{content:"";position:absolute;width:70vmax;height:70vmax;right:-20vmax;top:-32vmax;
+  background:radial-gradient(circle,rgba(176,138,90,.14),rgba(176,138,90,0) 62%);pointer-events:none}
+.kicker{font-size:10px;letter-spacing:.4em;color:var(--copper-soft);text-transform:uppercase;margin-bottom:22px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,5.2vw,54px);line-height:1.32;color:#fff;margin-bottom:20px}
+h1 em{font-style:normal;color:var(--copper-soft)}
+.cover .lede{font-size:14px;line-height:2;color:var(--paper-dim);max-width:44em}
+.cover .meta{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px}
+.cover .meta span{font-size:10.5px;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);padding:7px 12px}
+.cover .meta b{color:var(--copper-soft);font-weight:400}
+
+/* 修正声明 */
+.fix{margin-top:34px;padding:18px 20px;background:rgba(201,139,122,.07);border:1px solid rgba(201,139,122,.28)}
+.fix h4{font-size:11px;letter-spacing:.18em;color:var(--red);margin-bottom:10px;font-weight:500}
+.fix p{font-size:12px;line-height:1.9;color:var(--paper-dim)}
+.fix s{color:var(--faint)}
+.fix b{color:var(--paper);font-weight:500}
+
+/* 章节 */
+section{padding:56px 0;border-bottom:1px solid var(--line);scroll-margin-top:60px}
+.sec-hd{display:flex;gap:20px;align-items:baseline;margin-bottom:26px}
+.sec-no{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.1em;color:var(--copper);flex-shrink:0}
+.sec-hd h2{font-family:var(--serif);font-weight:400;font-size:clamp(23px,3.4vw,32px);line-height:1.4;color:#fff}
+.sec-hd .sub{font-size:11.5px;color:var(--muted);line-height:1.7;margin-top:8px}
+p.body{font-size:13px;line-height:2;color:var(--paper-dim);max-width:48em;margin-bottom:14px}
+p.body b{color:var(--paper);font-weight:500}
+.hint{font-size:11px;line-height:1.85;color:var(--faint);margin-top:12px}
+
+/* 表格 */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:540px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.75}
+th{font-size:10px;letter-spacing:.16em;color:var(--copper-soft);font-weight:500;background:rgba(176,138,90,.06);text-transform:uppercase;white-space:nowrap}
+td{color:var(--paper-dim)}
+td b{color:var(--paper);font-weight:500}
+td .mono{font-family:ui-monospace,Menlo,monospace;font-size:11px}
+.tag{display:inline-block;font-size:9.5px;letter-spacing:.06em;padding:3px 8px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tag.have{color:var(--green);border-color:rgba(127,168,143,.4);background:rgba(127,168,143,.07)}
+.tag.cfg{color:var(--copper-soft);border-color:rgba(216,187,146,.35);background:rgba(176,138,90,.08)}
+.tag.no{color:var(--faint)}
+.tag.later{color:var(--muted)}
+
+/* 引用 */
+blockquote{margin:20px 0;padding:18px 22px;border-left:2px solid var(--copper);background:rgba(176,138,90,.05)}
+blockquote p{font-family:var(--serif);font-size:16px;line-height:1.9;color:var(--paper)}
+blockquote cite{display:block;margin-top:10px;font-size:10.5px;letter-spacing:.1em;color:var(--muted);font-style:normal}
+
+/* 卡片网格 */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0}
+.card{background:var(--ink-2);border:1px solid var(--line);padding:20px}
+.card .n{font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.14em;color:var(--copper);margin-bottom:12px}
+.card h3{font-family:var(--serif);font-weight:400;font-size:17px;color:#fff;margin-bottom:10px;line-height:1.5}
+.card p{font-size:12px;line-height:1.9;color:var(--paper-dim)}
+.card ul{list-style:none;margin-top:10px}
+.card li{font-size:11.5px;line-height:1.85;color:var(--paper-dim);padding-left:13px;position:relative;margin-bottom:4px}
+.card li:before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;background:var(--copper);transform:rotate(45deg)}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+
+/* 架构 */
+.arch{margin:22px 0;border:1px solid var(--line);background:var(--ink-2)}
+.arch-row{display:grid;grid-template-columns:110px 1fr;border-bottom:1px solid var(--line);align-items:stretch}
+.arch-row:last-child{border-bottom:0}
+.arch-lbl{display:flex;align-items:center;justify-content:center;padding:14px 10px;font-size:10px;letter-spacing:.14em;
+  color:var(--copper-soft);background:rgba(176,138,90,.06);text-align:center;line-height:1.6}
+.arch-cells{display:flex;flex-wrap:wrap;gap:8px;padding:14px}
+.arch-cells span{font-size:11px;color:var(--paper-dim);border:1px solid var(--line);padding:8px 11px;line-height:1.5}
+.arch-cells span.hi{border-color:rgba(216,187,146,.4);color:var(--copper-soft);background:rgba(176,138,90,.06)}
+
+/* demo 卡 */
+.demos{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0}
+.demo{display:block;text-decoration:none;background:var(--ink-2);border:1px solid var(--line);padding:22px;
+  transition:.25s;position:relative}
+.demo:hover{border-color:var(--copper);transform:translateY(-2px)}
+.demo .badge{font-size:9.5px;letter-spacing:.18em;color:var(--copper-soft);text-transform:uppercase}
+.demo h3{font-family:var(--serif);font-weight:400;font-size:19px;color:#fff;margin:12px 0 8px;line-height:1.5}
+.demo p{font-size:11.5px;line-height:1.9;color:var(--paper-dim)}
+.demo .go{margin-top:14px;font-size:11px;letter-spacing:.1em;color:var(--copper-soft)}
+.demo.core{background:linear-gradient(140deg,rgba(176,138,90,.12),var(--ink-2) 62%);border-color:rgba(216,187,146,.36)}
+
+/* 决议 / 督办 */
+.decisions{margin:20px 0}
+.drow{display:grid;grid-template-columns:1fr 170px 130px;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);font-size:12px;line-height:1.8}
+.drow:first-child{border-top:1px solid var(--line)}
+.drow .d-t{color:var(--paper)}
+.drow .d-t b{color:#fff;font-weight:500}
+.drow .d-r,.drow .d-d{color:var(--paper-dim)}
+.drow .d-d{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--copper-soft)}
+
+.todo{margin:20px 0}
+.todo-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.todo-head span{font-size:11px;color:var(--muted)}
+.bar{height:3px;background:rgba(239,236,228,.1);margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--copper);width:0;transition:width .4s}
+.titem{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.titem input{appearance:none;width:16px;height:16px;flex-shrink:0;margin-top:3px;border:1px solid rgba(239,236,228,.35);
+  background:none;cursor:pointer;position:relative;border-radius:2px}
+.titem input:checked{background:var(--copper);border-color:var(--copper)}
+.titem input:checked:after{content:"";position:absolute;left:5px;top:1px;width:4px;height:8px;
+  border:solid #16110b;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.titem .tx{font-size:12.5px;line-height:1.8;color:var(--paper-dim)}
+.titem .tx b{color:var(--paper);font-weight:500}
+.titem .tx small{display:block;font-size:10.5px;color:var(--faint);margin-top:3px}
+.titem.done .tx{text-decoration:line-through;color:var(--faint)}
+.titem.done .tx b{color:var(--faint)}
+.treset{font-size:10.5px;color:var(--faint);background:none;border:0;cursor:pointer;font-family:inherit;text-decoration:underline}
+
+/* 待确认 */
+.open{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}
+.open div{border:1px dashed rgba(239,236,228,.22);padding:15px 16px}
+.open div b{display:block;font-size:12px;color:var(--paper);font-weight:500;margin-bottom:6px}
+.open div span{font-size:11px;line-height:1.8;color:var(--muted)}
+
+/* 联系方式 */
+.contact{padding:52px 0 40px;border-bottom:1px solid var(--line);background:var(--ink-2)}
+.contact h2{font-family:var(--serif);font-weight:400;font-size:26px;color:#fff;margin-bottom:8px}
+.contact .lead{font-size:12.5px;color:var(--muted);line-height:1.85;margin-bottom:24px;max-width:44em}
+.cgrid{display:grid;grid-template-columns:1fr 1fr .68fr;gap:14px}
+.ccard{background:var(--ink);border:1px solid var(--line);padding:20px}
+.ccard .badge{font-size:9.5px;letter-spacing:.2em;color:var(--copper-soft);text-transform:uppercase;margin-bottom:10px}
+.ccard h3{font-family:var(--serif);font-weight:400;font-size:16px;line-height:1.5;color:#fff;margin-bottom:14px}
+.ccard dl{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;font-size:11.5px;line-height:1.7}
+.ccard dt{color:var(--muted);white-space:nowrap}
+.ccard dd{color:var(--paper-dim);min-width:0;word-break:break-word}
+.ccard dd a{color:var(--copper-soft);text-decoration:none;border-bottom:1px solid rgba(216,187,146,.3)}
+.ccard .code{font-family:ui-monospace,Menlo,monospace;font-size:10.5px}
+.qr{text-align:center}
+.qr img{width:100%;max-width:180px;background:#fff;padding:8px;display:block;margin:0 auto 12px}
+.qr p{font-size:11px;color:var(--paper-dim);line-height:1.8}
+.qr a{font-size:10.5px;color:var(--copper-soft);text-decoration:none}
+.warn{margin-top:20px;padding:14px 16px;border:1px solid rgba(176,138,90,.22);background:rgba(176,138,90,.05);
+  font-size:11px;line-height:1.9;color:var(--paper-dim)}
+.warn b{color:var(--copper-soft);font-weight:500}
+
+footer.ft{padding:30px 0 50px;font-size:10.5px;color:var(--faint);line-height:2}
+footer.ft b{color:var(--paper-dim);font-weight:400}
+
+@media(max-width:900px){
+  .nav{display:none}
+  .cards,.cards.three,.demos,.open{grid-template-columns:1fr}
+  .cgrid{grid-template-columns:1fr}
+  .qr img{max-width:160px}
+  .drow{grid-template-columns:1fr;gap:3px}
+  .drow .d-r,.drow .d-d{padding-left:0}
+  .drow .d-d{color:var(--copper-soft)}
+  .arch-row{grid-template-columns:1fr}
+  .arch-lbl{justify-content:flex-start;padding:10px 14px}
+  section{padding:42px 0}
+  .cover{padding:48px 0 34px}
+}
+@media(max-width:420px){
+  .wrap{padding:0 18px}
+  .brand b{font-size:15px}
+  .ccard dl{grid-template-columns:1fr;gap:2px}
+  .ccard dt{margin-top:6px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand"><b>柏丽家居</b><span>全链路 AI 管理 · 杭州试点</span></div>
+    <nav class="nav">
+      <a href="#facts">事实校准</a>
+      <a href="#plan">整体方案</a>
+      <a href="#demos">演示</a>
+      <a href="#decisions">决议</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </div>
+</header>
+
+<div class="cover">
+  <div class="wrap">
+    <div class="kicker">Proposal · Hangzhou Pilot · v2 · 2026-12-03</div>
+    <h1>先把<em>前端销售端</em>做通，<br>再谈供应链。</h1>
+    <p class="lede">这是基于 12 月 2 日需求沟通、12 月 3 日杭州展厅现场调研，以及高定家居行业模式调研，为柏丽家居杭州试点整理的全链路 AI 管理方案。我们不重新开发系统，只把云帆系统已经跑起来的能力，接到您现有的流程和系统上。</p>
+    <div class="meta">
+      <span>版本 <b>v2 · 已按企查查公示信息与会议纪要校准</b></span>
+      <span>范围 <b>杭州试点 → 全国约 150 个展厅</b></span>
+      <span>顺序 <b>获客 / 接待 / 签约 → 供应链后置</b></span>
+      <span>阶段 <b>调研与规划一体，实施分阶段</b></span>
+    </div>
+
+    <div class="fix">
+      <h4>本版已修正（v1 有误，以这一版为准）</h4>
+      <p>品牌与位置此前写错了，现按您发来的企查查公示页与两份会议纪要更正：<br>
+      品牌：<s>nobilia house / 博丽</s> → <b>柏丽（nobilia · 德国柏丽厨具）／柏丽家居</b>，体系内另有德禄 raumplus；<br>
+      展厅：<s>杭州滨江 · 兴耀潮起江南</s> → <b>杭州三墩展厅（红星美凯龙）</b>；<br>
+      办公：<b>杭州西湖区杭大路 1 号 黄龙世纪广场 C 区 8 层</b>；生产：<b>无锡新吴区里河东路 2 号</b>；<br>
+      总部在上海，杭州公司、无锡工厂、全国约 150 个展厅为同一体系。所有页面与演示已同步替换。</p>
+    </div>
+  </div>
+</div>
+
+<!-- 00 事实校准 -->
+<section id="facts">
+  <div class="wrap">
+    <div class="sec-hd"><div class="sec-no">00</div><div>
+      <h2>先把事实对齐</h2>
+      <div class="sub">来源：企查查公示页截图、12/2 需求沟通纪要、12/3 展厅参观纪要、现场视频。AI 纪要可能有转写误差，以您书面确认为准。</div>
+    </div></div>
+
+    <div class="tw"><table>
+      <tr><th>项目</th><th>本版采用</th><th>来源 / 备注</th></tr>
+      <tr><td>对客品牌</td><td><b>柏丽家居</b>；德国厨具品牌 <b>nobilia（德国·柏丽厨具）</b></td><td>企查查页 logo、官方公众号二维码</td></tr>
+      <tr><td>体系内品牌</td><td><b>德禄 raumplus</b>（无锡主体官网）；代理约五六十个欧洲品牌，德国为主，部分法国品牌为中国总代</td><td>12/3 现场纪要 + 企查查官网栏</td></tr>
+      <tr><td>展厅</td><td><b>杭州三墩</b>（红星美凯龙商场）；线下自然客流约 <b>10%–15%</b>，行业 50% 以上来自线上引流</td><td>12/2「展厅在三墩新时代」、12/3 现场纪要</td></tr>
+      <tr><td>办公 / 注册</td><td><b>浙江省杭州市西湖区杭大路 1 号 C 区第八层 803、807 号</b>（黄龙世纪广场，311000）</td><td>企查查公示；12/2 纪要「公司在黄龙世纪广场」</td></tr>
+      <tr><td>生产</td><td><b>无锡市新吴区里河东路 2 号</b>（衣柜等）；厨房产品在德国生产</td><td>企查查公示；12/3 现场纪要</td></tr>
+      <tr><td>法人主体</td><td>杭州柏丽贸易有限公司（91330106720055536G）<br>柏丽（无锡）定制家居有限公司（91320214MA2032RE91）</td><td>企查查公示页</td></tr>
+      <tr><td>组织</td><td>上海总部；杭州公司；全国约 <b>150 个展厅</b>；安装售后团队二十余人</td><td>12/2 纪要（未做硬性减员目标）</td></tr>
+      <tr><td>业务</td><td>门墙柜一体化定制、软装与生活用品；to B 精装修（绿城、万科、中海、金茂、建发等）与 to C 零售并行，正从 B 端向 C 端转型</td><td>12/2、12/3 纪要</td></tr>
+      <tr><td>客单与周期</td><td>单值几十万到一两百万，5–20 年消费一次；设计商务 1–3 个月，供货安装 3–4 个月</td><td>12/2 纪要</td></tr>
+    </table></div>
+    <p class="hint">说明：企查查页面中的联系电话需会员权限解锁，截图未包含，因此本版不填写任何电话号码，也不做猜测。企业邮箱来自工商年报公示，未必是日常业务对接邮箱，需您确认。</p>
+  </div>
+</section>
+
+<!-- 01 我们听到的 -->
+<section id="voice">
+  <div class="wrap">
+    <div class="sec-hd"><div class="sec-no">01</div><div>
+      <h2>我们听到的，是这样几句话</h2>
+      <div class="sub">以下为会议纪要要点整理，尽量保留您的原话。方案围绕这些话来设计，不另外发明需求。</div>
+    </div></div>
+
+    <blockquote>
+      <p>「我的目标还是把事情做好，人自然而然就会少。」<br>「口碑是我们这个行业非常重要的，要想尽一切办法让客户来替我们销售。」</p>
+      <cite>— 12/2 需求沟通 · 海波老师</cite>
+    </blockquote>
+    <blockquote>
+      <p>「我们不是卖产品，而是为客户创造一种好的生活环境和生活体验。」<br>「好的销售要超出客户预期，讲出他们没听过但认同的生活理念。」</p>
+      <cite>— 12/3 展厅参观 · 销售理念交流</cite>
+    </blockquote>
+
+    <div class="cards">
+      <div class="card"><div class="n">A · 顺序</div><h3>先前端，后供应链</h3>
+        <p>先解决获客、客户接待和签约，有订单之后再谈供应链、物流、安装和售后。调研和规划一体，但实施分阶段分步骤。</p></div>
+      <div class="card"><div class="n">B · 痛点</div><h3>CRM 没人愿意录</h3>
+        <p>现有 CRM 要业务员手工录客户资料，业务员不愿输入，系统用不起来。接待质量参差不齐，设计师是否到位难以掌握。</p></div>
+      <div class="card"><div class="n">C · 期望</div><h3>AI 全程分析 + 每日报告</h3>
+        <p>希望 AI 全程分析接待语言、客户资料和需求，形成每日报告并辅助复盘。不是单纯减人，是把重复、有规律的工作交出去。</p></div>
+      <div class="card"><div class="n">D · 系统</div><h3>不重新开发，接管现有</h3>
+        <p>总部 CRM、供应商订货系统、杭州 ERP、钉钉、飞书、企业微信、用友财务多而分散，希望 AI agent 统一接管，并提供集成数据看板。</p></div>
+    </div>
+
+    <p class="body"><b>四条传统获客路径</b>（12/2 纪要）：门店自然客流、新媒体、社区运营（物业／业委会）、异业合作（设计师、浴缸商家、银行等客户画像高度一致的关联行业）。<b>展会策略</b>（12/3 纪要）：总部只参加广州设计周、上海建博会等全国性大展，并提出「聚合展」思路——联合合作方共用一个展位并制作名册。</p>
+    <p class="body"><b>关于线上 3D 体验馆</b>，您在现场说得很直白：目前没建，线上展示做不好反而适得其反，若收益只有 1、代价要 10，就没必要做。这一条我们照单接收，写进本方案的边界里（见第 05 节）。</p>
+  </div>
+</section>
+
+<!-- 02 云帆已有什么 -->
+<section id="capability">
+  <div class="wrap">
+    <div class="sec-hd"><div class="sec-no">02</div><div>
+      <h2>云帆系统现在就有的能力</h2>
+      <div class="sub">这一节只列已存在、可演示的功能。标注「需配置」的是接到柏丽现有系统上的适配工作，不是新造产品。</div>
+    </div></div>
+
+    <div class="tw"><table>
+      <tr><th>已有模块</th><th>能力</th><th>对应柏丽诉求</th><th>状态</th></tr>
+      <tr><td><b>会话理解 / 实时转写</b></td><td>接待对话实时转写，逐句抽取面积、成员、习惯、风格、预算、顾虑、交付时间</td><td>接待语言分析、客户资料自动成档</td><td><span class="tag have">已有 · 可演示</span></td></tr>
+      <tr><td><b>方案实时生成</b></td><td>按抽取到的信息生成空间配置、材质、设备、预算与交付节奏，并给顾问下一句建议</td><td>首次沟通即可出方案初稿</td><td><span class="tag have">已有 · 可演示</span></td></tr>
+      <tr><td><b>订单自动提取承诺</b></td><td>邮件／消息进来后自动提取价格、交期、付款条件，生成跟进任务，按本人语气起草回复</td><td>订货对接多个供应商系统、跟单</td><td><span class="tag have">已有</span></td></tr>
+      <tr><td><b>订单九步闭环</b></td><td>从询价到签收全程可追溯；订单监测、诊断、预警，按优先级展示每日数据流量，可看每单详情与毛利</td><td>生产质量、周期、物流、验收</td><td><span class="tag have">已有 · 已本地部署</span></td></tr>
+      <tr><td><b>云上工作台</b></td><td>渠道、ERP（合同管理＋跟单）、CRM、财务对账（兼容用友）、绩效四维</td><td>集成数据看板、不重新开发</td><td><span class="tag have">已有</span></td></tr>
+      <tr><td><b>销售管理日报</b></td><td>按日汇总接待、跟进、留资与复盘要点，形成可下发的每日报告</td><td>每日报告并辅助复盘</td><td><span class="tag cfg">需按柏丽口径配置</span></td></tr>
+      <tr><td><b>AI 陪练 / 话术训练</b></td><td>售货员与定制师傅售前话术训练，按真实接待记录出练习题</td><td>员工培训、接待质量标准化</td><td><span class="tag cfg">需灌入柏丽话术库</span></td></tr>
+      <tr><td><b>获客工具集</b></td><td>意图雷达、开发信、询价单、线索看板、30 天内容日历</td><td>新媒体、社区、异业四条路径</td><td><span class="tag cfg">需按设计师渠道重排</span></td></tr>
+      <tr><td><b>顾客决策机制</b></td><td>透明介绍员（KPI 不考转化率）、低成本体验入口、显性决策页、信任加固</td><td>让客户自己决定、口碑转介绍</td><td><span class="tag cfg">需与品牌口径对齐</span></td></tr>
+      <tr><td><b>AI 眼镜现场接入</b></td><td>现场量尺与客户记录的采集与回写</td><td>量尺、现场记录</td><td><span class="tag later">后置 · 阶段二</span></td></tr>
+      <tr><td><b>线上 3D 体验馆</b></td><td>—</td><td>—</td><td><span class="tag no">本方案不做重投入</span></td></tr>
+    </table></div>
+    <p class="hint">12/2 纪要记录：经营参谋系统已部署到本地、可通过微信打开，订单管理中的 AI 模块可监测所有订单，具备监听、诊断、预警与每单毛利查看。本方案直接沿用这套底座。</p>
+  </div>
+</section>
+
+<!-- 03 整体方案 -->
+<section id="plan">
+  <div class="wrap">
+    <div class="sec-hd"><div class="sec-no">03</div><div>
+      <h2>整体方案：一个试点，四条主线</h2>
+      <div class="sub">行业调研的核心判断：高定家居的 AI 价值不在买流量，而在设计前置与交付确定性。四条主线按这个判断排。</div>
+    </div></div>
+
+    <div class="arch">
+      <div class="arch-row"><div class="arch-lbl">数据源<br>（已有）</div><div class="arch-cells">
+        <span>门店接待会话</span><span>客户户型与需求</span><span>邮件 / 企微 / 钉钉</span><span>酷家乐效果图</span><span>总部 CRM</span><span>供应商订货系统</span><span>杭州 ERP</span><span>用友财务</span>
+      </div></div>
+      <div class="arch-row"><div class="arch-lbl">云帆<br>AI 中台</div><div class="arch-cells">
+        <span class="hi">实时转写</span><span class="hi">需求抽取</span><span class="hi">方案生成</span><span>承诺提取</span><span>跟进任务</span><span>诊断预警</span><span>每日汇总</span><span>指标计算</span>
+      </div></div>
+      <div class="arch-row"><div class="arch-lbl">四条<br>主线</div><div class="arch-cells">
+        <span class="hi">① 接待即建档</span><span class="hi">② 销售管理日报</span><span class="hi">③ 获客预算重排</span><span class="hi">④ 交付确定性</span>
+      </div></div>
+      <div class="arch-row"><div class="arch-lbl">交付物</div><div class="arch-cells">
+        <span>客户档案（免录入）</span><span>方案初稿 + 设计工单</span><span>接待日报 / 复盘</span><span>订单跟单与预警</span><span>四项交付指标看板</span><span>线索来源成交成本</span>
+      </div></div>
+    </div>
+
+    <div class="cards">
+      <div class="card"><div class="n">主线 ①</div><h3>接待即建档 · 边聊边出方案</h3>
+        <ul>
+          <li>接待对话经同意后实时转写，逐句抽取需求，自动填入客户档案——业务员不用再手工录 CRM</li>
+          <li>同步生成方案初稿（空间配置、材质、设备、预算与交付节奏），并把「下一句该问什么」提示给接待官</li>
+          <li>初稿交给设计师用酷家乐深化，不由 AI 替代设计师；记录首次沟通到方案确认的天数</li>
+        </ul></div>
+      <div class="card"><div class="n">主线 ②</div><h3>销售管理日报 · 复盘闭环</h3>
+        <ul>
+          <li>每日自动汇总接待场次、需求画像、跟进任务、留资与转介绍线索</li>
+          <li>接待质量按「是否讲清生活场景、是否补齐关键信息」复盘，不做硬性考核排名</li>
+          <li>AI 陪练从真实接待记录出题，训练售货员与定制师傅的售前话术</li>
+        </ul></div>
+      <div class="card"><div class="n">主线 ③</div><h3>获客预算重排 · 不买量</h3>
+        <ul>
+          <li>把社区团购、低价套餐类预算转向设计师维护与老客转介绍</li>
+          <li>聚合展思路落到可执行：共建展位名册、按线索来源核算成交成本</li>
+          <li>沿用意图雷达 / 开发信 / 询价单工具，但只做体验邀约与设计师联名内容，不做折扣引流</li>
+        </ul></div>
+      <div class="card"><div class="n">主线 ④</div><h3>交付确定性 · 四项指标</h3>
+        <ul>
+          <li>先测基线再定目标：齐单交付率、准时交付率、NPS、老客转介绍率</li>
+          <li>订单九步闭环 + 承诺提取，把生产质量、周期、物流、验收串成可预警的一条线</li>
+          <li>门店与工厂共用一套数据；财务对账兼容现有用友</li>
+        </ul></div>
+    </div>
+    <p class="hint">行业口径提示：调研中「设计师渠道贡献 50%–70%」「转介绍率 30%+」「齐单交付率 99.4%」「准时率 65%→95%」等多为企业或媒体披露口径，缺少第三方核验，仅作方向参考，不作为柏丽的承诺目标。柏丽自己的目标需先测基线。</p>
+  </div>
+</section>
+
+<!-- 04 分期 -->
+<section id="phases">
+  <div class="wrap">
+    <div class="sec-hd"><div class="sec-no">04</div><div>
+      <h2>分阶段：对齐您 1–3 月决策、3–4 月交付的节奏</h2>
+      <div class="sub">调研与规划一体，实施分步。每个阶段都写了「进入下一阶段的条件」，避免一次性铺开。</div>
+    </div></div>
+
+    <div class="tw"><table>
+      <tr><th>阶段</th><th>做什么</th><th>验收方式</th><th>进入下阶段的条件</th></tr>
+      <tr><td><b>0 · 小试点</b><br><span class="mono">2 周</span></td>
+        <td>选 3–5 个在谈客户，AI 出方案初稿、设计师深化；同步跑通接待转写与自动建档</td>
+        <td>记录「首次沟通 → 方案确认」天数，与过去同类型客户对比</td>
+        <td>设计师愿意改稿、报价能由系统直接生成、客户同意会话转写</td></tr>
+      <tr><td><b>1 · 前端销售端</b><br><span class="mono">1–3 月</span></td>
+        <td>杭州试点跑通获客 → 接待 → 方案 → 签约；上线接待日报、AI 陪练、线索看板</td>
+        <td>客户档案免录入率、留资率、按来源的成交成本</td>
+        <td>接待与签约环节稳定，门店愿意持续用</td></tr>
+      <tr><td><b>2 · 订单与交付</b><br><span class="mono">3–4 月</span></td>
+        <td>接供应商订货系统、ERP 跟单、安装排期；建立四项交付指标；AI 眼镜现场量尺后置试点</td>
+        <td>齐单交付率、准时交付率、NPS、老客转介绍率四项基线可查</td>
+        <td>门店与工厂共用一套数据，指标口径双方确认</td></tr>
+      <tr><td><b>3 · 复制</b><br><span class="mono">试点通过后</span></td>
+        <td>按杭州跑通的 SOP 与培训包，向全国约 150 个展厅分步复制</td>
+        <td>单店复用周期、培训合格率、同一套指标可比</td>
+        <td>单店模型成立，加盟 / 经销体系接口清单确认</td></tr>
+    </table></div>
+    <p class="body"><b>试点边界：</b>阶段 0–1 只动杭州一个展厅的前端销售端，不动总部 CRM 与供应商系统的底层数据，不替换任何现有系统，不做硬性减员目标。费用按阶段报范围，不做一次性总包报价；具体费用与周期在试点范围、接口清单确认后书面给出。</p>
+  </div>
+</section>
+
+<!-- 05 现场 -->
+<section id="onsite">
+  <div class="wrap">
+    <div class="sec-hd"><div class="sec-no">05</div><div>
+      <h2>今天在展厅逛到的，怎么用进方案</h2>
+      <div class="sub">12/3 现场从橱窗走到厨房、客餐厅、卧室、卫浴，这些观察直接改了方案里的几处设计。</div>
+    </div></div>
+
+    <div class="cards three">
+      <div class="card"><div class="n">橱窗 · 历史长廊</div><h3>先讲生活文化，再讲产品</h3>
+        <p>走道两边浓缩欧洲生活（科隆大教堂、威士忌、水晶、新天鹅堡、勃兰登堡门）。所以方案初稿里加了「生活场景」维度：功能布局、美学、心理需求（独处、疗愈放空），而不是一上来列柜体和五金。</p></div>
+      <div class="card"><div class="n">可变形餐桌</div><h3>按家庭人数与来客匹配</h3>
+        <p>现场用可变形餐桌演示「同一件产品如何匹配不同生活场景」。这成了方案生成器的规则之一：家庭成员、待客频率进来，配置就跟着变，不推固定套餐。</p></div>
+      <div class="card"><div class="n">线上 3D 的 ROI 门槛</div><h3>轻量预览，不做重投入</h3>
+        <p>您说线上展示做不好反而适得其反。因此现场实拍只做成一页轻量导览，供到店前看一眼、或接待时投屏辅助，<b>不作为获客主渠道、不建 3D 体验馆</b>，也不计入阶段 0 的必要投入。</p></div>
+    </div>
+    <p class="body"><b>其余现场事实已并入：</b>厨房德国生产、衣柜无锡工厂（德国流水线投资门槛高，不是授权问题）；效果图用酷家乐，客户提供户型与人口信息即可快速出方案——因此我们的方案初稿定位为「给设计师的输入」，而不是替代酷家乐出图。to B 与房企合作受市场下行影响，重心转向零售，这也是阶段 1 优先做 C 端接待的原因。</p>
+  </div>
+</section>
+
+<!-- 06 Demo -->
+<section id="demos">
+  <div class="wrap">
+    <div class="sec-hd"><div class="sec-no">06</div><div>
+      <h2>可以现在就点开看的东西</h2>
+      <div class="sub">四个可交互演示。全部使用模拟数据，不含任何真实客户信息；规则式推演，不构成报价或设计承诺。</div>
+    </div></div>
+    <div class="demos">
+      <a class="demo core" href="live.html">
+        <div class="badge">核心功能 · Demo 01</div>
+        <h3>实时方案台</h3>
+        <p>接待对话逐句进来，右侧同步长出需求画像与家居方案：空间配置、材质柜体、设备、预算交付、顾虑回应，并给接待官「下一句该问什么」。可播放模拟对话，也可自己输入一句客户的话试。</p>
+        <div class="go">打开演示 →</div>
+      </a>
+      <a class="demo" href="daily.html">
+        <div class="badge">Demo 02</div>
+        <h3>接待日报与复盘</h3>
+        <p>把当天接待自动汇成日报：需求画像、留资、跟进任务、话术复盘要点，一键复制下发。对应「CRM 没人愿意录」和「每日报告」两条诉求。</p>
+        <div class="go">打开演示 →</div>
+      </a>
+      <a class="demo" href="cockpit.html">
+        <div class="badge">Demo 03</div>
+        <h3>经营参谋 · 订单诊断预警</h3>
+        <p>沿用云帆已部署的经营参谋：订单监测、诊断、预警，按优先级展示每日数据，可看每单详情与毛利，附四项交付指标看板。</p>
+        <div class="go">打开演示 →</div>
+      </a>
+      <a class="demo" href="https://sinyu1998-eng.github.io/boli/workbench.html">
+        <div class="badge">Demo 04 · 已有站点</div>
+        <h3>云上工作台</h3>
+        <p>渠道、ERP（合同管理＋跟单）、CRM、财务对账（兼容用友）、绩效四维。对应「AI agent 统一接管现有系统、不重新开发」。</p>
+        <div class="go">打开工作台 →</div>
+      </a>
+    </div>
+    <p class="hint">另有一页现场实拍轻量导览：<a href="https://sinyu1998-eng.github.io/boli/experience/" style="color:var(--copper-soft)">boli/experience/</a>，已按本版更正品牌与位置，定位为到店前预览，不作为获客主渠道。</p>
+  </div>
+</section>
+
+<!-- 07 决议 -->
+<section id="decisions">
+  <div class="wrap">
+    <div class="sec-hd"><div class="sec-no">07</div><div>
+      <h2>决议清单</h2>
+      <div class="sub">按「决议 - 责任人 - 时限」记录。责任人写角色，具体人名待双方指定；时限以 2026-12-03 为基准。</div>
+    </div></div>
+    <div class="decisions">
+      <div class="drow"><div class="d-t"><b>以杭州为试点，先解决前端销售端（获客、接待、签约），供应链后置；调研与规划一体、实施分阶段</b></div><div class="d-r">双方 · 海波老师 / 云帆</div><div class="d-d">已定 · 12/03 起</div></div>
+      <div class="drow"><div class="d-t"><b>选 3–5 个在谈客户做设计前置小试点</b>，AI 出初稿、设计师深化，记录首次沟通到方案确认天数</div><div class="d-r">柏丽设计总监 / 云帆</div><div class="d-d">试点启动后 2 周</div></div>
+      <div class="drow"><div class="d-t"><b>按 8 类角色准备采访提纲并打印</b>：总经理、门店销售、设计师、设计总监、安装总监、售后客服、财务商务、仓库</div><div class="d-r">云帆</div><div class="d-d">12/04 前</div></div>
+      <div class="drow"><div class="d-t"><b>建立四项交付指标基线</b>：齐单交付率、准时交付率、NPS、老客转介绍率，先测基线再定目标</div><div class="d-r">柏丽商务 / 云帆</div><div class="d-d">阶段 2 启动前</div></div>
+      <div class="drow"><div class="d-t"><b>现有系统接口清单</b>：总部 CRM、供应商订货系统、杭州 ERP、钉钉／飞书／企业微信、用友财务</div><div class="d-r">柏丽 IT</div><div class="d-d">待提供</div></div>
+      <div class="drow"><div class="d-t"><b>门店录音与会话转写告知书、个人信息保护合规评估</b>，客户明示同意后方可启用实时转写</div><div class="d-r">云帆法务 / 柏丽</div><div class="d-d">试点启用前</div></div>
+      <div class="drow"><div class="d-t"><b>线上 3D 体验馆不做重投入</b>；现场实拍仅作轻量到店前预览与接待辅助</div><div class="d-r">双方</div><div class="d-d">已明确</div></div>
+      <div class="drow"><div class="d-t"><b>官网在线定制与多语言展示</b>待评估：先确认线上 3D 的 ROI 判断，再决定是否纳入阶段 1</div><div class="d-r">云帆 / 柏丽市场</div><div class="d-d">待确认</div></div>
+      <div class="drow"><div class="d-t"><b>试点复盘会</b>：对齐指标口径、确认是否进入阶段 2、决定是否向全国 150 展厅复制</div><div class="d-r">双方</div><div class="d-d">试点第 30 天</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 督办 -->
+<section id="todo">
+  <div class="wrap">
+    <div class="sec-hd"><div class="sec-no">08</div><div>
+      <h2>督办清单</h2>
+      <div class="sub">勾选状态保存在本机浏览器，可随时回来更新；下方进度条自动统计闭环情况。</div>
+    </div></div>
+    <div class="todo">
+      <div class="todo-head"><span id="todoCount">已完成 0 / 10</span><button class="treset" id="treset">重置勾选</button></div>
+      <div class="bar"><i id="todoBar"></i></div>
+      <div id="todoList"></div>
+    </div>
+    <p class="hint">督办口径：责任到人、时限到日；未完成项在下次沟通时逐条过，不并入新任务里稀释。</p>
+  </div>
+</section>
+
+<!-- 09 待确认 -->
+<section id="open">
+  <div class="wrap">
+    <div class="sec-hd"><div class="sec-no">09</div><div>
+      <h2>还需要您补的几样</h2>
+      <div class="sub">这些不补齐，方案就只能停在演示，无法进试点。我们宁可留白，不替您猜。</div>
+    </div></div>
+    <div class="open">
+      <div><b>门店直线电话 / 顾问手机号</b><span>企查查需会员解锁，截图未包含。用于预约闭环与接待官卡片。</span></div>
+      <div><b>对客业务邮箱</b><span>现有邮箱来自工商年报公示，未必是业务对接邮箱；需指定一个收方案与工单的地址。</span></div>
+      <div><b>展厅完整地址与门牌</b><span>纪要写「三墩新时代 / 红星美凯龙」，需具体到商场名、楼层、铺位号与营业时间。</span></div>
+      <div><b>现有系统接口清单与权限</b><span>总部 CRM、供应商订货、杭州 ERP、用友财务的对接方式与只读权限范围。</span></div>
+      <div><b>3–5 个在谈客户名单</b><span>小试点对象；需客户同意会话转写，且设计师愿意接 AI 初稿深化。</span></div>
+      <div><b>品牌与主体书面确认</b><span>本版按企查查公示页与纪要校准，对外发布前请由柏丽书面确认名称、地址与联系方式。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 联系方式 -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>联系方式</h2>
+    <p class="lead">以下为公开工商信息与企业年报公示的联系方式，供对接与核对使用；对外发布前请以柏丽家居书面确认为准。</p>
+    <div class="cgrid">
+      <div class="ccard">
+        <div class="badge">运营主体 · 杭州</div>
+        <h3>杭州柏丽贸易有限公司</h3>
+        <dl>
+          <dt>信用代码</dt><dd class="code">91330106720055536G</dd>
+          <dt>法定代表人</dt><dd>杨海波</dd>
+          <dt>成立时间</dt><dd>2000-03-02 · 注册资本 300 万元</dd>
+          <dt>注册地址</dt><dd>浙江省杭州市西湖区杭大路 1 号 C 区第八层 803、807 号（311000）</dd>
+          <dt>企业邮箱</dt><dd><a href="mailto:panyiling@nobiliachina.com.cn">panyiling@nobiliachina.com.cn</a><br><a href="mailto:yangmingming@nobiliachina.com.cn">yangmingming@nobiliachina.com.cn</a></dd>
+          <dt>公众号</dt><dd>柏欧新天地</dd>
+        </dl>
+      </div>
+      <div class="ccard">
+        <div class="badge">生产主体 · 无锡</div>
+        <h3>柏丽（无锡）定制家居有限公司</h3>
+        <dl>
+          <dt>信用代码</dt><dd class="code">91320214MA2032RE91</dd>
+          <dt>法定代表人</dt><dd>伍力</dd>
+          <dt>成立时间</dt><dd>2019-09-12 · 注册资本 9000 万美元</dd>
+          <dt>注册地址</dt><dd>无锡市新吴区里河东路 2 号（214100）</dd>
+          <dt>官网</dt><dd><a href="https://www.raumplus.cn" target="_blank" rel="noopener">www.raumplus.cn</a>（德禄 raumplus）</dd>
+          <dt>企业邮箱</dt><dd><a href="mailto:info@raumplus.cn">info@raumplus.cn</a></dd>
+          <dt>公众号</dt><dd>德国柏丽德禄亚太超级工厂<br>柏丽德禄阳光工厂</dd>
+        </dl>
+      </div>
+      <div class="ccard qr">
+        <div class="badge">官方微信</div>
+        <img src="img/qr_boli.jpg" alt="柏丽家居官方微信公众号二维码">
+        <p>扫码关注官方公众号</p>
+        <a href="http://weixin.qq.com/r/mp/DnVje0vEwha9rQ8Y9yAc" target="_blank" rel="noopener">也可点此打开 ↗</a>
+      </div>
+    </div>
+    <div class="warn"><b>一处留白：</b>企查查页面中的电话号码需会员权限解锁，截图未包含，因此这里没有填写任何号码——不猜、不编。请把门店直线 / 顾问手机号与一个对客业务邮箱发我，我十分钟补进所有页面。</div>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="wrap">
+    <b>柏丽家居 · 全链路 AI 管理试点方案（v2）</b>　编制：2026-12-03　适用范围：杭州试点沟通，不构成报价、承诺或合同附件。<br>
+    资料来源：企查查公示页截图（2026-12-03）、《家居企业 AI 降本增效需求沟通与内部协作》AI 纪要（12/02）、《德国高端家居展厅参观与销售理念交流》AI 纪要（12/03）、《家居行业 AI 降本增效与获客／销售管理的最佳模式调研》（5 专题 18 项来源）、现场视频与实拍照片。<br>
+    AI 生成纪要可能不准确，行业效果数据多为企业披露口径且缺少第三方核验，均已标注；本页所有演示数据为模拟，不含真实客户信息。品牌、地址与联系方式对外发布前请经柏丽家居书面确认。
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var ITEMS=[
+    ['确认小试点 3–5 个在谈客户名单，并取得会话转写同意','柏丽设计总监 · 试点启动前'],
+    ['按 8 类角色定稿采访提纲并打印带到现场','云帆 · 12/04 前'],
+    ['确认展厅完整地址、楼层门牌与营业时间','柏丽门店 · 12/05 前'],
+    ['补门店直线电话与对客业务邮箱','柏丽 · 12/05 前'],
+    ['出具《门店录音与会话转写告知书》并完成合规评估','云帆法务 · 试点启用前'],
+    ['提供现有系统接口清单与只读权限范围','柏丽 IT · 12/10 前'],
+    ['确认四项交付指标口径并测基线','柏丽商务 / 云帆 · 阶段 2 前'],
+    ['确认线上 3D 体验馆不重投入、实拍仅作轻量预览','双方 · 已明确'],
+    ['官网在线定制与多语言展示是否纳入阶段 1','柏丽市场 / 云帆 · 待评估'],
+    ['试点第 30 天复盘，决定是否向 150 个展厅复制','双方 · 试点第 30 天']
+  ];
+  var KEY='boli_plan_todo_v2';
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){saved={};}
+  var box=document.getElementById('todoList');
+  ITEMS.forEach(function(it,i){
+    var lab=document.createElement('label');
+    lab.className='titem'+(saved[i]?' done':'');
+    var cb=document.createElement('input');
+    cb.type='checkbox'; cb.checked=!!saved[i]; cb.dataset.i=i;
+    var tx=document.createElement('span');
+    tx.className='tx';
+    tx.innerHTML='<b>'+it[0]+'</b><small>'+it[1]+'</small>';
+    lab.appendChild(cb); lab.appendChild(tx); box.appendChild(lab);
+    cb.addEventListener('change',function(){
+      saved[i]=cb.checked;
+      lab.classList.toggle('done',cb.checked);
+      try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}
+      update();
+    });
+  });
+  function update(){
+    var n=0;
+    Object.keys(saved).forEach(function(k){if(saved[k])n++;});
+    document.getElementById('todoCount').textContent='已完成 '+n+' / '+ITEMS.length;
+    document.getElementById('todoBar').style.width=(n/ITEMS.length*100)+'%';
+  }
+  document.getElementById('treset').addEventListener('click',function(){
+    saved={};
+    try{localStorage.removeItem(KEY);}catch(e){}
+    [].forEach.call(box.querySelectorAll('input'),function(c){c.checked=false;c.closest('.titem').classList.remove('done');});
+    update();
+  });
+  update();
+})();
+</script>
+</body>
+</html>

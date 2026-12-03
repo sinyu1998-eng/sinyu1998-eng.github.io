@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>柏丽家居 · 经营参谋｜订单诊断预警 Demo 03</title>
+<meta name="description" content="沿用云帆已部署的经营参谋能力：订单监测、诊断预警、按优先级展示每日数据、每单详情与毛利，附四项交付指标看板。">
+<meta name="theme-color" content="#0e1211">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e1211'/%3E%3Crect x='9' y='9' width='14' height='14' fill='%23b08a5a' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#0e1211;--ink-2:#161c1a;--paper:#efece4;--dim:#c9c3b6;--muted:#8f968f;--faint:#6f766f;
+  --copper:#b08a5a;--copper-soft:#d8bb92;--line:rgba(239,236,228,.14);--green:#7fa88f;--red:#c98b7a;--amber:#d3a95f;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",ui-serif,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--ink);color:var(--paper);font-family:var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 26px}
+header.top{position:sticky;top:0;z-index:50;background:rgba(12,16,15,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:14px;height:60px}
+.brand{display:flex;align-items:baseline;gap:11px}.brand b{font-family:var(--serif);font-weight:400;font-size:16px;letter-spacing:.16em;color:#fff}
+.brand span{font-size:9.5px;letter-spacing:.24em;color:var(--muted)}
+.back{font-size:11px;letter-spacing:.1em;color:var(--dim);text-decoration:none}.back:hover{color:var(--copper-soft)}
+.hero{padding:46px 0 26px;border-bottom:1px solid var(--line)}
+.kicker{font-size:10px;letter-spacing:.4em;color:var(--copper-soft);margin-bottom:18px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(27px,4.4vw,44px);line-height:1.35;color:#fff;margin-bottom:14px}
+.hero p{font-size:13px;line-height:1.95;color:var(--dim);max-width:48em}
+.demo-tag{display:inline-block;margin-top:16px;font-size:10px;letter-spacing:.16em;color:var(--red);border:1px solid rgba(201,139,122,.4);padding:6px 11px}
+.board{padding:28px 0 44px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.kpi{background:var(--ink-2);border:1px solid var(--line);padding:18px}
+.kpi .lbl{font-size:10px;letter-spacing:.16em;color:var(--muted);margin-bottom:10px}
+.kpi .num{font-family:var(--serif);font-size:28px;color:#fff;line-height:1}
+.kpi .sub{font-size:10.5px;color:var(--faint);margin-top:8px;line-height:1.6}
+.kpi .num.base{color:var(--muted);font-size:20px}
+.baseline{font-size:11px;line-height:1.85;color:var(--faint);padding:12px 16px;border:1px dashed rgba(239,236,228,.18);margin-bottom:22px}
+.baseline b{color:var(--copper-soft);font-weight:500}
+.cols{display:grid;grid-template-columns:1fr .82fr;gap:16px;align-items:start}
+.pane{background:var(--ink-2);border:1px solid var(--line)}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:8px}
+.ph h2{font-family:var(--serif);font-weight:400;font-size:15px;letter-spacing:.08em}
+.ph .filter{display:flex;gap:5px}
+.ph .filter button{font-family:inherit;font-size:10px;padding:5px 9px;cursor:pointer;background:none;border:1px solid var(--line);color:var(--muted)}
+.ph .filter button.on{background:var(--copper);border-color:var(--copper);color:#16110b}
+.olist{padding:6px 18px 14px}
+.orow{padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.orow:last-child{border-bottom:0}
+.orow:hover .t{color:var(--copper-soft)}
+.orow .t{font-size:12.5px;color:var(--paper);margin-bottom:6px;transition:.2s}
+.orow .m{font-size:10.5px;color:var(--muted);line-height:1.7}
+.steps{display:flex;gap:3px;margin-top:9px}
+.steps i{flex:1;height:4px;background:rgba(239,236,228,.12)}
+.steps i.done{background:var(--green)}
+.steps i.now{background:var(--amber)}
+.steps i.late{background:var(--red)}
+.lvl{display:inline-block;font-size:9.5px;padding:2px 7px;margin-right:6px;border:1px solid var(--line);color:var(--muted)}
+.lvl.h{color:var(--red);border-color:rgba(201,139,122,.45);background:rgba(201,139,122,.08)}
+.lvl.m{color:var(--amber);border-color:rgba(211,169,95,.45)}
+.lvl.n{color:var(--green);border-color:rgba(127,168,143,.4)}
+.detail{padding:18px}
+.detail h3{font-family:var(--serif);font-weight:400;font-size:18px;color:#fff;margin-bottom:4px}
+.detail .sub{font-size:10.5px;color:var(--muted);margin-bottom:16px;line-height:1.7}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.dcell{border:1px solid var(--line);padding:11px 12px}
+.dcell .l{font-size:9.5px;letter-spacing:.14em;color:var(--muted);margin-bottom:6px}
+.dcell .v{font-size:14px;color:var(--paper)}
+.dcell .v.g{color:var(--green)}.dcell .v.r{color:var(--red)}
+.sec{margin-bottom:16px}
+.sec h4{font-size:10px;letter-spacing:.18em;color:var(--copper-soft);margin-bottom:9px;font-weight:500}
+.sec ul{list-style:none}
+.sec li{font-size:11.5px;line-height:1.85;color:var(--dim);padding-left:13px;position:relative;margin-bottom:5px}
+.sec li:before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;background:var(--copper);transform:rotate(45deg)}
+.sec li.warn:before{background:var(--red)}.sec li.ok:before{background:var(--green)}
+.alerts{padding:6px 18px 14px}
+.alert{padding:12px 0;border-bottom:1px solid var(--line);font-size:11.5px;line-height:1.8;color:var(--dim)}
+.alert:last-child{border-bottom:0}
+.alert b{color:var(--paper);font-weight:500}
+.alert .a-t{font-size:9.5px;letter-spacing:.12em;color:var(--red);margin-bottom:4px}
+.alert.m .a-t{color:var(--amber)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+button.act{font-family:inherit;font-size:11px;letter-spacing:.06em;padding:10px 15px;cursor:pointer;background:none;border:1px solid var(--line);color:var(--dim)}
+button.act:hover{border-color:var(--copper);color:var(--copper-soft)}
+button.act.primary{background:var(--copper);border-color:var(--copper);color:#16110b}
+.toast{font-size:10.5px;color:var(--green);margin-top:10px;min-height:1em}
+.note{margin-top:22px;font-size:11px;line-height:1.9;color:var(--faint);border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:860px){.wrap{padding:0 18px}.cols{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.hero{padding:34px 0 20px}.brand span{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <div class="brand"><b>柏丽家居</b><span>全链路 AI 管理 · 杭州试点</span></div>
+  <a class="back" href="index.html">← 返回方案总览</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="kicker">Demo 03 · Operations Cockpit</div>
+  <h1>订单监测、诊断、预警，按优先级摆出来。</h1>
+  <p>12/2 纪要记录：云帆的经营参谋系统已部署到本地、可通过微信打开，订单管理里的 AI 模块能监测所有订单，按优先级展示每日数据流量，可看每单详情、赚取金额和毛利。这一页把同一套能力映射到柏丽的订单九步闭环——从询价到签收，哪一单卡住、哪一单要亏、哪一单该催，进页面就知道。</p>
+  <div class="demo-tag">演示数据 · 模拟订单 · 不含真实经营数据</div>
+</div></section>
+
+<main class="board"><div class="wrap">
+  <div class="kpis">
+    <div class="kpi"><div class="lbl">今日需处理</div><div class="num">6</div><div class="sub">高优先级 2 · 中 2 · 常规 2</div></div>
+    <div class="kpi"><div class="lbl">在途订单</div><div class="num">18</div><div class="sub">设计商务 7 · 生产 6 · 安装 5</div></div>
+    <div class="kpi"><div class="lbl">本月预计毛利</div><div class="num">¥ 186 万</div><div class="sub">演示口径，毛利按单核算</div></div>
+    <div class="kpi"><div class="lbl">今日异常</div><div class="num">3</div><div class="sub">交期 1 · 验收 1 · 毛利 1</div></div>
+  </div>
+
+  <div class="baseline"><b>四项交付指标 —— 先测基线，再定目标。</b>齐单交付率、准时交付率、NPS、老客转介绍率：目前均为「待接入」，因为柏丽的实际基线数据尚未提供。行业里顾家 99.4%、威法 95% 等数字为企业披露口径、缺少第三方核验，只作方向参考，不写进本页当目标。<b>接入顺序：</b>门店与工厂共用一套数据 → 测四周基线 → 双方确认口径 → 才设目标值。</div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="lbl">齐单交付率</div><div class="num base">待接入</div><div class="sub">基线测量中</div></div>
+    <div class="kpi"><div class="lbl">准时交付率</div><div class="num base">待接入</div><div class="sub">基线测量中</div></div>
+    <div class="kpi"><div class="lbl">NPS</div><div class="num base">待接入</div><div class="sub">基线测量中</div></div>
+    <div class="kpi"><div class="lbl">老客转介绍率</div><div class="num base">待接入</div><div class="sub">基线测量中</div></div>
+  </div>
+
+  <div class="cols">
+    <section class="pane">
+      <div class="ph"><h2>订单监测 · 按优先级</h2>
+        <div class="filter" id="filter">
+          <button class="on" data-f="all">全部</button><button data-f="h">高</button><button data-f="m">中</button><button data-f="n">常规</button>
+        </div>
+      </div>
+      <div class="olist" id="olist"></div>
+    </section>
+
+    <div>
+      <section class="pane" style="margin-bottom:16px">
+        <div class="ph"><h2>诊断与预警</h2><span>今日 3 条</span></div>
+        <div class="alerts">
+          <div class="alert"><div class="a-t">高 · 交期</div><b>ORD-2411</b> 德国原产柜体报关比计划晚 6 天，按当前排期会压到客户 3 月交房节点。建议今天确认是否改走现货柜体 + 定制台面组合。</div>
+          <div class="alert m"><div class="a-t">中 · 验收</div><b>ORD-2387</b> 安装完成 4 天，验收单未回传，NPS 无法计入基线。建议今日由售后回访并补单。</div>
+          <div class="alert m"><div class="a-t">中 · 毛利</div><b>ORD-2402</b> 电器临时升级为进口型号，毛利由 31% 降至 19%。建议确认是否已与客户书面确认差价。</div>
+        </div>
+      </section>
+      <section class="pane">
+        <div class="ph"><h2>每单详情</h2><span id="detailId">—</span></div>
+        <div class="detail" id="detail"></div>
+        <div style="padding:0 18px 18px">
+          <div class="acts">
+            <button class="act primary" id="copyAlert">复制今日预警</button>
+            <button class="act" id="copyOrder">复制订单明细</button>
+          </div>
+          <div class="toast" id="toast"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <p class="note"><b>边界说明：</b>云帆现有底座已具备监测 / 诊断 / 预警 / 每单毛利，本页只做「接到柏丽订单口径」的演示映射，不重新开发系统。订单九步为询价 → 方案确认 → 签约 → 订货 → 生产 → 物流 → 安装 → 验收 → 签收；设计商务 1–3 个月、供货安装 3–4 个月的节奏来自 12/2 纪要。AI 从邮件与消息中自动提取价格、交期、付款条件并生成跟进任务，人只需确认。所有金额与比率均为演示数据。</p>
+</div></main>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id);};
+  var STEPS=['询价','方案确认','签约','订货','生产','物流','安装','验收','签收'];
+  var DATA=[
+    {id:'ORD-2411',name:'A 组 · 大平层整屋',lvl:'h',lvlTxt:'高',step:4,late:true,amount:82,gross:26,rate:'31.7%',
+     src:'设计师推荐',node:'德国原产柜体在途 · 报关延误',
+     diag:['承诺交期：次年 3 月安装，客户 3 月底交房','当前风险：报关比计划晚 6 天，缓冲已用完','关联系统：供应商订货系统 / 杭州 ERP / 用友财务'],
+     todo:['今日确认是否改现货柜体 + 定制台面组合','把新排期写进合同并同步客户','向工厂要一次书面的批次与到港时间']},
+    {id:'ORD-2402',name:'C 组 · 新房厨房先行',lvl:'h',lvlTxt:'高',step:5,late:false,amount:36,gross:6.8,rate:'18.9%',
+     src:'自然到店',node:'电器临时升级 · 毛利下滑',
+     diag:['原预算 35 万，电器升级进口型号后成本上浮','毛利由 31% 降至 19%，低于同类型订单均值','差价是否已书面确认，系统中暂无凭证'],
+     todo:['核对差价确认单是否回传','若无书面确认，今日补客户签字','复盘报价模板里的电器可选项口径']},
+    {id:'ORD-2387',name:'B 组 · 旧厨房改造',lvl:'m',lvlTxt:'中',step:7,late:false,amount:11.6,gross:3.4,rate:'29.3%',
+     src:'老客转介绍',node:'已安装 · 验收单未回',
+     diag:['安装完成 4 天，验收单与 NPS 未回传','售后回访尚未派发','转介绍线索 1 条待跟进'],
+     todo:['今日安排售后回访并补验收单','把 NPS 计入基线','跟进老客转介绍线索']},
+    {id:'ORD-2395',name:'D 组 · 厨房 + 衣帽间',lvl:'m',lvlTxt:'中',step:2,late:false,amount:58,gross:17.2,rate:'29.7%',
+     src:'设计师推荐',node:'方案确认中 · 待客户回',
+     diag:['方案初稿已出，设计师用酷家乐深化中','首次沟通到方案确认已 9 天','客户尚未确认预算是否含电器'],
+     todo:['催一次方案确认，记录天数','确认费用口径','深化稿回来后约客户到店看色板']},
+    {id:'ORD-2370',name:'E 组 · 精装修配套',lvl:'n',lvlTxt:'常规',step:8,late:false,amount:124,gross:28.5,rate:'23.0%',
+     src:'to B · 房企配套',node:'待签收 · 一切正常',
+     diag:['to B 工程单，交付按楼盘节点排','验收已回，齐单交付','无异常'],
+     todo:['归档验收与签收凭证','把齐单记录计入基线']},
+    {id:'ORD-2418',name:'F 组 · 到店咨询',lvl:'n',lvlTxt:'常规',step:0,late:false,amount:0,gross:0,rate:'—',
+     src:'自然到店',node:'询价阶段 · 无承诺',
+     diag:['客户只看了橱窗与岛台，未留户型与预算','系统中无价格 / 交期 / 付款条件可提取','按「不追单」原则，不生成催单任务'],
+     todo:['保留低成本体验邀约入口即可','不派发跟进任务']}
+  ];
+  var cur=0,filter='all';
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function renderList(){
+    var box=$('olist');box.innerHTML='';
+    DATA.forEach(function(d,i){
+      if(filter!=='all'&&d.lvl!==filter)return;
+      var r=document.createElement('div');r.className='orow';
+      var steps='';
+      for(var j=0;j<9;j++){
+        var cls=j<d.step?'done':(j===d.step?'now':'');
+        if(d.late&&j===d.step)cls='late';
+        steps+='<i class="'+cls+'"></i>';
+      }
+      r.innerHTML='<div class="t"><span class="lvl '+d.lvl+'">'+d.lvlTxt+'</span>'+esc(d.name)+'　<span style="color:var(--muted);font-size:10.5px">'+d.id+'</span></div>'+
+        '<div class="m">'+esc(d.node)+'　·　当前节点 <b style="color:var(--copper-soft);font-weight:400">'+STEPS[d.step]+'</b>　·　金额 ¥'+d.amount+' 万　·　毛利 '+(d.gross?('¥'+d.gross+' 万 / '+d.rate):'—')+'</div>'+
+        '<div class="steps">'+steps+'</div>';
+      r.addEventListener('click',function(){cur=i;renderDetail();});
+      box.appendChild(r);
+    });
+  }
+  function renderDetail(){
+    var d=DATA[cur];
+    $('detailId').textContent=d.id;
+    var h='<h3>'+esc(d.name)+'</h3><div class="sub">来源 '+esc(d.src)+'　｜　当前节点：'+STEPS[d.step]+' / 九步闭环</div>';
+    h+='<div class="dgrid">';
+    h+='<div class="dcell"><div class="l">订单金额</div><div class="v">'+(d.amount?'¥ '+d.amount+' 万':'—')+'</div></div>';
+    h+='<div class="dcell"><div class="l">赚取金额 / 毛利</div><div class="v '+(d.rate==='18.9%'?'r':'g')+'">'+(d.gross?'¥ '+d.gross+' 万 · '+d.rate:'—')+'</div></div>';
+    h+='<div class="dcell"><div class="l">优先级别</div><div class="v">'+d.lvlTxt+'</div></div>';
+    h+='<div class="dcell"><div class="l">节点状态</div><div class="v '+(d.late?'r':'')+'">'+(d.late?'延误预警':'正常')+'</div></div>';
+    h+='</div>';
+    h+='<div class="sec"><h4>诊断</h4><ul>';d.diag.forEach(function(t){h+='<li'+(d.late?' class="warn"':'')+'>'+esc(t)+'</li>';});h+='</ul></div>';
+    h+='<div class="sec"><h4>系统生成的跟进任务</h4><ul>';d.todo.forEach(function(t){h+='<li class="ok">'+esc(t)+'</li>';});h+='</ul></div>';
+    $('detail').innerHTML=h;
+  }
+  function alertText(){
+    return ['【柏丽家居 · 今日订单预警】2026-12-03（演示）','',
+      '高 · 交期｜ORD-2411 德国原产柜体报关晚 6 天，压到客户 3 月交房节点。建议今日确认是否改现货柜体 + 定制台面组合，并把新排期写进合同。',
+      '中 · 验收｜ORD-2387 安装完成 4 天验收单未回，NPS 无法计入基线。建议今日售后回访补单。',
+      '中 · 毛利｜ORD-2402 电器升级进口型号，毛利由 31% 降至 19%。建议确认差价是否已书面确认。','',
+      '说明：演示数据；四项交付指标基线待接入，不设目标值。'].join('\n');
+  }
+  function orderText(){var d=DATA[cur];
+    return ['【订单明细 · '+d.id+'】'+d.name+'（演示）','来源：'+d.src+'　当前节点：'+STEPS[d.step],'订单金额：¥'+d.amount+' 万　赚取金额：¥'+d.gross+' 万　毛利率：'+d.rate,'','诊断：',...d.diag.map(function(x){return '· '+x;}),'','跟进任务：',...d.todo.map(function(x){return '· '+x;})].join('\n');
+  }
+  function toast(t){$('toast').textContent=t;setTimeout(function(){if($('toast').textContent===t)$('toast').textContent='';},2600);}
+  function copy(txt,label){var done=function(){toast(label+'已复制。');};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(fb);else fb();
+    function fb(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity=0;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast('复制失败，请长按选择文字。');}document.body.removeChild(ta);}}
+  [].slice.call(document.querySelectorAll('#filter button')).forEach(function(b){
+    b.addEventListener('click',function(){
+      [].slice.call(document.querySelectorAll('#filter button')).forEach(function(x){x.classList.toggle('on',x===b);});
+      filter=b.dataset.f;renderList();
+    });
+  });
+  $('copyAlert').addEventListener('click',function(){copy(alertText(),'今日预警');});
+  $('copyOrder').addEventListener('click',function(){copy(orderText(),'订单明细');});
+  renderList();renderDetail();
+})();
+</script>
+</body>
+</html>
