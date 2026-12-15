@@ -8,7 +8,7 @@
  *   已填值        = 来自已上线页面 / 注册局核验的可验证事实
  * ========================================================================= */
 window.CPK_CONFIG = {
-  version: '1.0.0',
+  version: '1.0.1',
   kitBase: 'https://sinyu1998-eng.github.io/pay/kit/',
 
   brand: {
@@ -70,13 +70,17 @@ window.CPK_CONFIG = {
     storageKey: 'cpk_ab_v1',
     eventEndpoint: null,   // TODO_可选：自建埋点接收端点；未配时事件只存本地队列，不外发
     /* A = 联系方式优先；B = 付款/询价优先 */
+    /* key = hostname + 第一级路径（无尾斜杠）；根站用 hostname + '/' */
     experiments: {
-      'sinyu1998-eng.github.io/':            'EXP-01',
-      'sinyu1998-eng.github.io/qianru-huang-bio/': 'EXP-02',
-      'sinyu1998-eng.github.io/cloudsail-products/': 'EXP-03',
-      'sinyu1998-eng.github.io/pay/':        'EXP-04',
-      'margueriteasbury.com':                'EXP-05',
-      'sinoways':                            'EXP-06'
+      'sinyu1998-eng.github.io/':                   'EXP-01',
+      'sinyu1998-eng.github.io/qianru-huang-bio':  'EXP-02',
+      'sinyu1998-eng.github.io/cloudsail-products':'EXP-03',
+      'sinyu1998-eng.github.io/pay':               'EXP-04',
+      'margueriteasbury.com':                      'EXP-05',
+      'www.margueriteasbury.com':                  'EXP-05',
+      'sinoways.com':                              'EXP-06',
+      'sinoways.cn':                               'EXP-06',
+      'www.sinoways.com.cn':                       'EXP-06'
     },
     /* 判定规则：主指标 = 付款入口点击率；护栏指标 = 联系点击率不得下降 >10% */
     primaryMetric: 'pay_click',

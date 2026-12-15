@@ -23,7 +23,9 @@
   /* ---------- 站点与实验编号 ---------- */
   var sitePath = location.hostname + (location.pathname === '/' ? '/' : '/' + (location.pathname.split('/')[1] || ''));
   var expMap = AB.experiments || {};
-  var expId = expMap[sitePath] || expMap[location.hostname] || 'EXP-00';
+  var expId = expMap[sitePath] || expMap[sitePath.replace(/\/$/, '')]
+           || expMap[location.hostname] || expMap[location.hostname.replace(/^www\./, '')]
+           || 'EXP-00';
 
   /* ---------- 稳定分桶 ---------- */
   function variant() {
