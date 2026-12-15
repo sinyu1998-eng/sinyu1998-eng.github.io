@@ -1,0 +1,93 @@
+/* =========================================================================
+ * CPK 统一配置源 · Contact / Pay / Agent / A-B Test
+ * 唯一需要改的文件。改完推到 GitHub Pages 后，所有接入站点同时生效。
+ * 最后更新：2026-12-16  GMT+8
+ *
+ * 标记说明：
+ *   null + TODO  = 必须由你（Qianru）提供，AI 不得编造、不得占位成假链接
+ *   已填值        = 来自已上线页面 / 注册局核验的可验证事实
+ * ========================================================================= */
+window.CPK_CONFIG = {
+  version: '1.0.0',
+  kitBase: 'https://sinyu1998-eng.github.io/pay/kit/',
+
+  brand: {
+    name: 'Qianru (Carol) Huang · CloudSail',
+    entity: '杭州青袖科技有限公司',
+    entityCode: '91330110MAKRCGJ88C',
+    tagline: 'Cross-border commerce & AI agent systems'
+  },
+
+  /* ---------- 联系方式：已核验，可直接对外 ---------- */
+  contact: {
+    email: 'sinyu1998@gmail.com',              // 已在线上使用，主联系入口
+    phone: '+86 181-0654-7185',                // 来自英文 Bio 站 schema.org / Contact 区
+    wechatId: '+86 181-0654-7185',             // 同号；微信号是否另设，待你确认
+    github: 'https://github.com/sinyu1998-eng',
+    portfolio: 'https://sinyu1998-eng.github.io/',
+    bio: 'https://sinyu1998-eng.github.io/qianru-huang-bio/',
+    store: 'https://workbuddy.link/p/WhsHTHHEAgLWW1ZgMypvry',
+    whatsapp: null,                            // TODO_需你提供：WhatsApp Business 号码（国际客户）
+    telegram: null,                            // TODO_需你提供
+    booking: null,                             // TODO_需你提供：Calendly / 腾讯会议预约链接
+    domainEmail: 'cofounder@margueriteasbury.com', // 域名已注册，但 MX 未配 → 暂时不可收信，故不作为主入口
+    domainEmailReady: false                    // MX/SPF 生效后由大管家改为 true
+  },
+
+  /* ---------- 收款方式：当前全部缺失，这是第一优先阻塞项 ---------- */
+  pay: {
+    /* 中资客户：微信 / 支付宝收款码图片，放进 pay/assets/ 后填文件名 */
+    wechatQr: null,        // TODO_需你提供：微信收款码 PNG/JPG（建议 800x800 以上，去掉个人头像可打码）
+    alipayQr: null,        // TODO_需你提供：支付宝收款码 PNG/JPG
+    /* 国际客户：以下任一即可，优先 PayPal / Stripe Payment Link */
+    paypal: null,          // TODO_需你提供：paypal.me/xxx 或 PayPal 收款链接
+    stripe: null,          // TODO_需你提供：Stripe Payment Link (buy.stripe.com/...)
+    wise: null,            // TODO_需你提供：Wise 收款链接
+    bank: null,            // TODO_需你提供：对公账户（户名/开户行/账号/SWIFT），用于合同与形式发票
+    /* 未配齐时的兜底：绝不显示假二维码，改为「按订单索取安全收款信息」 */
+    fallback: {
+      enabled: true,
+      subject: 'Request payment details — CloudSail / 索取收款方式',
+      note: 'For order security, payment details are issued per order / 为保障订单安全，收款信息按订单提供'
+    }
+  },
+
+  /* ---------- AI Agent：只做接口挂载，不代登录任何账号 ---------- */
+  agent: {
+    name: 'CloudSail Assistant',
+    endpoint: null,        // TODO_需你提供：已部署的 Agent chat webhook (HTTPS, POST JSON)
+    apiKeyPublic: null,    // TODO 仅可放公开可暴露的 key；私密凭证一律不得写入前端
+    provider: null,        // TODO 'workbuddy' | 'openai' | 'deepseek' | 'self-host' ...
+    greeting: 'Hi! Ask me about products, pricing or cooperation. / 咨询产品、报价与合作',
+    fallbackToEmail: true  // endpoint 未配时，降级为邮件留言，不伪装成 AI
+  },
+
+  /* ---------- A/B 测试：上线前已铺好，每个项目/站点一个实验号 ---------- */
+  ab: {
+    enabled: true,
+    variants: ['A', 'B'],
+    weights: [0.5, 0.5],
+    storageKey: 'cpk_ab_v1',
+    eventEndpoint: null,   // TODO_可选：自建埋点接收端点；未配时事件只存本地队列，不外发
+    /* A = 联系方式优先；B = 付款/询价优先 */
+    experiments: {
+      'sinyu1998-eng.github.io/':            'EXP-01',
+      'sinyu1998-eng.github.io/qianru-huang-bio/': 'EXP-02',
+      'sinyu1998-eng.github.io/cloudsail-products/': 'EXP-03',
+      'sinyu1998-eng.github.io/pay/':        'EXP-04',
+      'margueriteasbury.com':                'EXP-05',
+      'sinoways':                            'EXP-06'
+    },
+    /* 判定规则：主指标 = 付款入口点击率；护栏指标 = 联系点击率不得下降 >10% */
+    primaryMetric: 'pay_click',
+    guardrailMetric: 'contact_click',
+    minSamplePerArm: 200,
+    minRunDays: 14
+  },
+
+  ui: {
+    position: 'bottom-right',
+    lang: 'auto',          // 'auto' | 'zh' | 'en'
+    showAdmin: false       // ?admin=1 时显示「待你提供」清单，仅给内部看，客户不可见
+  }
+};
