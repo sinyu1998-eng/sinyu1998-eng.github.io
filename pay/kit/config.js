@@ -30,8 +30,8 @@ window.CPK_CONFIG = {
     whatsapp: null,                            // TODO_需你提供：WhatsApp Business 号码（国际客户）
     telegram: null,                            // TODO_需你提供
     booking: null,                             // TODO_需你提供：Calendly / 腾讯会议预约链接
-    domainEmail: 'cofounder@margueriteasbury.com', // 域名已注册，但 MX 未配 → 暂时不可收信，故不作为主入口
-    domainEmailReady: false                    // MX/SPF 生效后由大管家改为 true
+    domainEmail: 'cofounder@margueriteasbury.com', // MX/SPF/DMARC 已配（Tucows hosted email），但邮箱账户是否开通待确认 → 暂不作主入口
+    domainEmailReady: false                    // A 记录/证书/邮箱测试信全绿后由大管家改为 true
   },
 
   /* ---------- 收款方式：当前全部缺失，这是第一优先阻塞项 ---------- */
