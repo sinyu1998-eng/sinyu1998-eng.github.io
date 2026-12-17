@@ -8,7 +8,7 @@
  *   已填值        = 来自已上线页面 / 注册局核验的可验证事实
  * ========================================================================= */
 window.CPK_CONFIG = {
-  version: '1.0.2',
+  version: '1.0.3',
   kitBase: 'https://sinyu1998-eng.github.io/pay/kit/',
 
   brand: {
@@ -79,6 +79,7 @@ window.CPK_CONFIG = {
       'sinyu1998-eng.github.io/boli':              'EXP-07',
       'sinyu1998-eng.github.io/raumplus':          'EXP-08',
       'sinyu1998-eng.github.io/ai-steam':          'EXP-10',
+      'sinyu1998-eng.github.io/ai-frontier-under-30': 'EXP-12',
       'margueriteasbury.github.io/boli-home':      'EXP-09',
       'margueriteasbury.com':                      'EXP-05',
       'www.margueriteasbury.com':                  'EXP-05',
