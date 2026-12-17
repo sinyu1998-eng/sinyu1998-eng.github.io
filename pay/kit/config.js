@@ -1,14 +1,14 @@
 /* =========================================================================
  * CPK 统一配置源 · Contact / Pay / Agent / A-B Test
  * 唯一需要改的文件。改完推到 GitHub Pages 后，所有接入站点同时生效。
- * 最后更新：2026-12-16  GMT+8
+ * 最后更新：2026-12-18  GMT+8
  *
  * 标记说明：
  *   null + TODO  = 必须由你（Qianru）提供，AI 不得编造、不得占位成假链接
  *   已填值        = 来自已上线页面 / 注册局核验的可验证事实
  * ========================================================================= */
 window.CPK_CONFIG = {
-  version: '1.0.3',
+  version: '1.0.4',
   kitBase: 'https://sinyu1998-eng.github.io/pay/kit/',
 
   brand: {
@@ -27,6 +27,7 @@ window.CPK_CONFIG = {
     portfolio: 'https://sinyu1998-eng.github.io/',
     bio: 'https://sinyu1998-eng.github.io/qianru-huang-bio/',
     store: 'https://workbuddy.link/p/WhsHTHHEAgLWW1ZgMypvry',
+    coursework: 'https://sinyu1998-eng.github.io/ai-frontier-under-30/courses/', // 课程与训练页（2026-12-18 上线）
     whatsapp: null,                            // TODO_需你提供：WhatsApp Business 号码（国际客户）
     telegram: null,                            // TODO_需你提供
     booking: null,                             // TODO_需你提供：Calendly / 腾讯会议预约链接
