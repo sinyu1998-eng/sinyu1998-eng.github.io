@@ -1,14 +1,14 @@
 /* =========================================================================
  * CPK 统一配置源 · Contact / Pay / Agent / A-B Test
  * 唯一需要改的文件。改完推到 GitHub Pages 后，所有接入站点同时生效。
- * 最后更新：2026-12-18  GMT+8
+ * 最后更新：2026-12-18  GMT+8（v1.0.5：新增 research 研究档案页与 EXP-13）
  *
  * 标记说明：
  *   null + TODO  = 必须由你（Qianru）提供，AI 不得编造、不得占位成假链接
  *   已填值        = 来自已上线页面 / 注册局核验的可验证事实
  * ========================================================================= */
 window.CPK_CONFIG = {
-  version: '1.0.4',
+  version: '1.0.5',
   kitBase: 'https://sinyu1998-eng.github.io/pay/kit/',
 
   brand: {
@@ -28,6 +28,7 @@ window.CPK_CONFIG = {
     bio: 'https://sinyu1998-eng.github.io/qianru-huang-bio/',
     store: 'https://workbuddy.link/p/WhsHTHHEAgLWW1ZgMypvry',
     coursework: 'https://sinyu1998-eng.github.io/ai-frontier-under-30/courses/', // 课程与训练页（2026-12-18 上线）
+    research: 'https://sinyu1998-eng.github.io/research/',  // 研究档案页（据 20251024CV，2026-12-18 上线）
     whatsapp: null,                            // TODO_需你提供：WhatsApp Business 号码（国际客户）
     telegram: null,                            // TODO_需你提供
     booking: null,                             // TODO_需你提供：Calendly / 腾讯会议预约链接
@@ -74,6 +75,7 @@ window.CPK_CONFIG = {
     /* key = hostname + 第一级路径（无尾斜杠）；根站用 hostname + '/' */
     experiments: {
       'sinyu1998-eng.github.io/':                   'EXP-01',
+      'sinyu1998-eng.github.io/research':           'EXP-13',
       'sinyu1998-eng.github.io/qianru-huang-bio':  'EXP-02',
       'sinyu1998-eng.github.io/cloudsail-products':'EXP-03',
       'sinyu1998-eng.github.io/pay':               'EXP-04',

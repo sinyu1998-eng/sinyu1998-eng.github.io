@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Qianru Huang — Building commerce systems people can verify</title>
-<meta name="description" content="Qianru (Carol) Huang, founder & CEO of CloudSail. Cross-border commerce operating backbone, auditable AI decisions and verifiable trade evidence.">
+<meta name="description" content="Qianru (Carol) Huang, researcher and founder of CloudSail. Computational social science, human-AI interaction, auditable AI decisions and verifiable trade evidence.">
 <meta property="og:title" content="Qianru Huang — Building commerce systems people can verify">
 <meta property="og:description" content="Founder & CEO, CloudSail. Every order's profit legible, every decision traceable.">
 <meta property="og:image" content="https://sinyu1998-eng.github.io/og.png">
@@ -197,9 +197,61 @@ button{font:inherit}
   .footer-bottom{justify-content:center;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+
+
+/* ---- research page additions (inherits the portfolio design tokens) ---- */
+.stats.four{grid-template-columns:repeat(4,1fr);max-width:1000px}
+.rsec{padding:64px 0;border-top:1px solid var(--line)}
+.rsec-head{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:end;margin-bottom:38px}
+.rsec-head h2{font-size:clamp(34px,4.4vw,58px);line-height:1.05;letter-spacing:-.045em;font-weight:700;margin:14px 0 0}
+.rsec-head p{color:var(--muted);font-size:14px;line-height:1.75;margin:0 0 6px}
+.rlist{display:grid;gap:14px}
+.entry{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 26px;display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:start}
+.entry h3{font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.35;margin:0 0 6px}
+.entry .meta{font-size:12.5px;color:var(--muted);line-height:1.6}
+.entry .meta b{color:var(--ink);font-weight:600}
+.entry p{grid-column:1/-1;color:#57534e;font-size:13.5px;line-height:1.7;margin:8px 0 0}
+.entry .period{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);white-space:nowrap;text-align:right;padding-top:5px}
+.chips{grid-column:1/-1;display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;border-radius:999px;padding:5px 11px;background:#f6f4f0;border:1px solid var(--line);color:#57534e}
+.chip.b{background:var(--lavender);border-color:transparent;color:#4c4475}
+.chip.p{background:var(--green);border-color:transparent;color:#33563c}
+.chip.r{background:#f9e2d5;border-color:transparent;color:#8a4b2f}
+.chip.n{background:#f6ded7;border-color:transparent;color:#8a4b3f}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.plain{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}
+.plain h3{font-size:17px;font-weight:600;margin:0 0 14px;letter-spacing:-.02em}
+.plain ul{margin:0;padding-left:18px}
+.plain li{font-size:13.5px;line-height:1.8;color:#57534e;margin-bottom:6px}
+.plain li b{color:var(--ink);font-weight:600}
+.note{background:#faf7f2;border:1px solid var(--line);border-left:3px solid var(--coral);border-radius:14px;padding:18px 22px;font-size:13px;line-height:1.75;color:#57534e;margin-top:22px}
+.note b{color:var(--ink)}
+.research-band{background:linear-gradient(to bottom,transparent,#faf7f2 12%,#faf7f2 88%,transparent);padding:76px 0}
+.rb-inner{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:44px 46px;display:grid;grid-template-columns:1.3fr .7fr;gap:36px;align-items:center}
+.rb-inner h2{font-size:clamp(30px,3.6vw,46px);line-height:1.08;letter-spacing:-.04em;font-weight:700;margin:12px 0 16px}
+.rb-inner p{color:var(--muted);font-size:14.5px;line-height:1.75;margin:0 0 20px}
+.rb-facts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rb-fact{background:#faf7f2;border:1px solid var(--line);border-radius:16px;padding:18px}
+.rb-fact b{display:block;font-size:26px;font-weight:700;letter-spacing:-.04em}
+.rb-fact span{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:6px;line-height:1.5}
+.toc{display:flex;gap:9px;flex-wrap:wrap;margin-top:26px;justify-content:center}
+.toc a{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;color:#57534e}
+.toc a:hover{background:var(--pink-soft);border-color:transparent}
+@media(max-width:900px){
+  .stats.four{grid-template-columns:1fr}
+  .rsec{padding:44px 0}
+  .rsec-head,.rb-inner{grid-template-columns:1fr;gap:18px}
+  .rb-inner{padding:30px 24px}
+  .grid2{grid-template-columns:1fr}
+  .entry{grid-template-columns:1fr;padding:20px}
+  .entry .period{text-align:left;padding-top:0}
+}
+
+
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Qianru (Carol) Huang","alternateName":"黄倩如","jobTitle":"Founder & CEO, CloudSail","url":"https://sinyu1998-eng.github.io/","email":"mailto:sinyu1998@gmail.com","sameAs":["https://github.com/sinyu1998-eng","https://sinyu1998-eng.github.io/qianru-huang-bio/"],"knowsAbout":["Cross-border commerce","AI agent systems","Verifiable trade evidence","Computational social science"]}
+{"@context":"https://schema.org","@type":"Person","name":"Qianru (Carol) Huang","alternateName":"黄倩如","jobTitle":"Founder & CEO, CloudSail","url":"https://sinyu1998-eng.github.io/","email":"mailto:sinyu1998@gmail.com","sameAs":["https://github.com/sinyu1998-eng","https://sinyu1998-eng.github.io/qianru-huang-bio/"],"knowsAbout":["Computational social science","Human-AI interaction","Cross-border commerce","AI agent systems","Verifiable trade evidence"]}
 </script>
 </head>
 <body>
@@ -208,7 +260,8 @@ button{font:inherit}
   <div class="nav-inner">
     <a class="brand" href="#top"><span class="mark">Q</span><span>Qianru Huang</span></a>
     <div class="nav-links">
-      <a href="#experience">Experience</a><a href="#work">Work</a><a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="/research/">Research</a><a href="#work">Work</a><a href="#skills">Skills</a>
     </div>
     <a class="btn-dark" href="https://github.com/sinyu1998-eng" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
@@ -216,12 +269,13 @@ button{font:inherit}
 
 <header class="hero" id="top">
   <div class="wrap">
-    <span class="badge"><span class="dot"></span>Qianru Huang · Founder &amp; AI systems</span>
+    <span class="badge"><span class="dot"></span>Qianru Huang · Researcher &amp; Founder</span>
     <h1>Building commerce systems people can verify.</h1>
     <p class="lede">I build the operating layer for cross-border commerce. Six years inside Yiwu's e-commerce villages turned into one backbone where every order's profit is legible and every decision traceable.</p>
     <div class="cta-row">
       <a class="btn-pink" href="#experience">See my impact</a>
       <a class="btn-white" href="#work">View selected work</a>
+      <a class="btn-white" href="/research/">Research record ↗</a>
     </div>
     <div class="stats reveal">
       <div class="stat"><b>6</b><span>Cost lines booked per order</span></div>
@@ -322,6 +376,7 @@ button{font:inherit}
   </div>
 </section>
 
+<section class="research-band" id="research"><div class="wrap"><div class="rb-inner reveal"><div><div class="eyebrow">Research record · CV of 24 Oct 2025</div><h2>Eight research projects, six conference items, and a stated evidence boundary.</h2><p>Before the operating layer came the research training: memetic analysis, Python crawling, Cohen's Kappa reliability, EEG/ECG/EOG measurement, ANOVA and 20+ semi-structured interviews. The full record is transcribed from the CV with a status on every item — presented, in programme, under review, or original not on file.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn-pink" href="/research/">Read the research record ↗</a><a class="btn-white" href="https://sinyu1998-eng.github.io/ai-frontier-under-30/papers/PUBLICATIONS.md" target="_blank" rel="noopener">Evidence index ↗</a></div></div><div class="rb-facts"><div class="rb-fact"><b>8</b><span>Research projects</span></div><div class="rb-fact"><b>6</b><span>Conference items</span></div><div class="rb-fact"><b>7</b><span>Education entries</span></div><div class="rb-fact"><b>3</b><span>TA appointments</span></div></div></div></div></section>
 <section class="section wrap" id="skills">
   <div class="eyebrow reveal">What I bring</div>
   <div class="skills-card reveal">
@@ -329,7 +384,7 @@ button{font:inherit}
     <div class="skills-grid">
       <div><span class="num">01</span><h3>Cross-border commerce</h3><p>Six years of fieldwork in Yiwu's e-commerce villages, six per-order cost lines, and a bilingual rooftop salon putting factory owners, traders and overseas buyers at one table.</p></div>
       <div><span class="num">02</span><h3>AI systems</h3><p>Four algorithmic agents plus an orchestrator, recoverable workflows and SSE-auditable logs — with one rule: AI augments, the money path never depends on AI.</p></div>
-      <div><span class="num">03</span><h3>Evidence &amp; research</h3><p>Communication scholar turned computer scientist. Conference work at AEJMC and IAMCR, and verifiable credentials that turn claims into checkable evidence.</p></div>
+      <div><span class="num">03</span><h3>Evidence &amp; research</h3><p>Communication scholar turned computer scientist. Conference work at AEJMC and IAMCR, and verifiable credentials that turn claims into checkable evidence. <a href="/research/" style="text-decoration:underline;text-underline-offset:3px">Full research record ↗</a></p></div>
     </div>
   </div>
 </section>
@@ -344,7 +399,7 @@ button{font:inherit}
       <a class="btn-white" href="https://github.com/sinyu1998-eng" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </div>
-  <div class="footer-bottom"><span>Qianru Huang · 2026</span><span>AI systems · Cross-border commerce · Verifiable ledger</span></div>
+  <div class="footer-bottom"><span>Qianru Huang · 2026</span><span>Research · AI systems · Cross-border commerce · Verifiable ledger</span></div>
 </footer>
 
 <script>
@@ -359,8 +414,8 @@ button{font:inherit}
 
 
 
-<!-- CPK v1.0.4 · Contact / Pay / Agent / A-B · 一处配置全站生效 -->
-<script src="https://sinyu1998-eng.github.io/pay/kit/config.js?v=1.0.4"></script>
-<script src="https://sinyu1998-eng.github.io/pay/kit/contact-pay-kit.js?v=1.0.4"></script>
+<!-- CPK v1.0.5 · Contact / Pay / Agent / A-B · 一处配置全站生效 -->
+<script src="https://sinyu1998-eng.github.io/pay/kit/config.js?v=1.0.5"></script>
+<script src="https://sinyu1998-eng.github.io/pay/kit/contact-pay-kit.js?v=1.0.5"></script>
 </body>
 </html>
