@@ -1,0 +1,35 @@
+name: 合作意向登记 / Cooperation intent
+description: 产品试用、渠道合作、投资评审或研究合作意向登记（公开 issue，请勿填写敏感信息）
+title: "[意向] "
+labels: ["intent"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 意向类型 / Intent type
+      options:
+        - 产品试用 / 报价咨询
+        - 渠道合作 / 生态集成
+        - 投资与评审对接
+        - 研究合作
+    validations:
+      required: true
+  - type: input
+    id: org
+    attributes:
+      label: 机构 / 团队（可公开）
+      placeholder: 公司、机构或团队名称；个人可填「个人」
+  - type: textarea
+    id: need
+    attributes:
+      label: 你想要什么 / What you need
+      description: 场景、目标、期望时间、可公开的联系邮箱
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 确认
+      options:
+        - label: 我理解此 issue 公开可见，未填写敏感信息
+          required: true
