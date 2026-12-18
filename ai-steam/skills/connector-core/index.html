@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>连接器基座 · AI STEAM</title>
+<meta name="description" content="AI STEAM：每个 skill / agent 独立可点开，付费授权后直接使用。真实资产，不虚构数据。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e1116'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle' fill='%23e3b341'%3EA%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#0e1116;--card:#171b22;--line:#272d38;--fg:#e7ebf2;--mut:#97a1b2;--acc:#e3b341;--ok:#4ec9a8;--warn:#e08b6a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","PingFang SC",sans-serif}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:32px 20px 90px}
+header.top{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:28px}
+.brand{font-weight:700;letter-spacing:.14em;color:var(--acc);font-size:13px}
+h1{font-size:30px;line-height:1.3;margin:10px 0 8px}h2{font-size:19px;margin:34px 0 12px;border-left:3px solid var(--acc);padding-left:12px}
+p.lead{color:var(--mut);margin:0 0 18px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:2px 9px;font-size:12px;color:var(--mut);margin-right:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--acc);transform:translateY(-2px);text-decoration:none}
+.card .id{font-size:12px;color:var(--acc);letter-spacing:.1em}
+.card h3{font-size:17px;margin:8px 0 6px}
+.card p{font-size:13px;color:var(--mut);margin:0 0 10px}
+.card .more{font-size:12px;color:var(--acc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:16px 0}
+.locked{border-color:#4a3c25;background:#1b1a16}
+.btn{display:inline-block;background:var(--acc);color:#141414;border:0;border-radius:6px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--fg);font-weight:400}
+input.code{width:100%;background:#0b0e13;border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:11px 12px;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;margin:10px 0}
+.hint{font-size:12.5px;color:var(--mut)}
+pre{background:#0b0e13;border:1px solid var(--line);border-radius:8px;padding:16px;overflow:auto;font:12.5px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;max-height:520px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600;width:150px}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-top:18px;color:var(--mut);font-size:12.5px}
+.notice{border-left:3px solid var(--warn);padding:10px 14px;background:#1c1714;color:#d9c6b6;font-size:13px;border-radius:0 6px 6px 0;margin:14px 0}
+.ok{color:var(--ok)}.warn{color:var(--warn)}
+#useArea{display:none}.unlocked #lockArea{display:none}.unlocked #useArea{display:block}
+.crumb{font-size:13px;color:var(--mut);margin-bottom:16px}
+</style>
+</head>
+<body data-item="S04">
+<div class="wrap">
+<div class="crumb"><a href="/ai-steam/">← 返回目录</a> / skills / connector-core</div><header class="top"><div class="brand">S04 · SKILL</div><h1>连接器基座</h1><p class="lead">Connector Base</p><div><span class="tag">集成 / 基座</span><span class="tag">付费后使用</span><span class="tag">EXP-10</span></div></header><h2>能做什么</h2><div class="box"><p>统一的连接器抽象：把店铺、邮件、聊天等外部数据源收敛成同一套结构化事件契约。</p></div><h2>输入 / 输出</h2><table><tr><th>输入</th><td>来源标识、原始载荷、凭据（由调用方注入，代码不内置密钥）</td></tr><tr><th>输出</th><td>规范化事件对象、错误状态、可重试标记</td></tr></table><h2>可核验证据</h2><table><tr><th>证据 1</th><td><a href="https://sinyu1998-eng.github.io/ai-frontier-under-30/code/core.py" rel="noopener" target="_blank">公开代码样本 ↗</a></td></tr><tr><th>证据 2</th><td><a href="https://sinyu1998-eng.github.io/ai-frontier-under-30/code/" rel="noopener" target="_blank">代码资产索引 ↗</a></td></tr></table><h2>付费后使用</h2><div class="box locked" id="lockArea"><p><b>状态：<span id="state">未解锁</span></b></p><p class="hint">报价与收款信息按订单提供，不预设价格、不显示二维码、不显示收款链接。点击下方按钮索取开通，付款确认后会收到一条 <code>STEAM1.</code> 开头的授权码。</p><button class="btn" id="request">索取开通与报价</button><input class="code" id="code" placeholder="粘贴授权码 STEAM1.xxx.xxx" autocomplete="off"><button class="btn ghost" id="go">验证并解锁</button><div class="hint" id="msg"></div><p class="notice">授权码由签发方用离线私钥按订单签发，本页仅用公钥本地验签（Ed25519），不上传你的信息、不调用支付接口。这解决「不可伪造」；「已付款自动签发」要等收款方式与商户接口齐备后接上，目前靠人工按订单签发。</p></div><div id="useArea"><div class="box"><h2 style="margin-top:0;border:0;padding:0">使用 · 已解锁</h2><p class="hint">零依赖。作为 S01 状态机与 S02 账本的上游数据入口，按你的渠道实现 fetch() 即可。</p><div style="margin:12px 0"><button class="btn ghost" id="copy">复制源码</button> <a class="btn" href="source.py" download>下载源码</a></div><pre id="src">&quot;&quot;&quot;CloudSail Connectors · 统一数据模型与连接器基座
+
+所有平台连接器把数据归一化为同一套模型，供 CloudSail 内核（账本/库存/流转）消费。
+&quot;&quot;&quot;
+from __future__ import annotations
+
+import dataclasses
+from dataclasses import dataclass, field
+from typing import Any, Optional, Protocol
+
+
+@dataclass
+class Product:
+    sku: str
+    title: str
+    price: float
+    currency: str = &quot;USD&quot;
+    qty: Optional[int] = None          # 平台侧可售数量，可能拿不到则 None
+    platform: str = &quot;&quot;
+    url: str = &quot;&quot;
+    raw: dict = field(default_factory=dict)
+
+
+@dataclass
+class OrderItem:
+    sku: str
+    qty: int
+    unit_price: float
+    currency: str = &quot;USD&quot;
+
+
+@dataclass
+class Order:
+    order_id: str
+    platform: str
+    status: str                         # 归一化：pending/paid/shipped/delivered/cancelled/returned
+    placed_at: str = &quot;&quot;
+    currency: str = &quot;USD&quot;
+    total: float = 0.0
+    buyer_country: str = &quot;&quot;
+    items: list[OrderItem] = field(default_factory=list)
+    raw: dict = field(default_factory=dict)
+
+
+@dataclass
+class InventoryItem:
+    sku: str
+    qty: int
+    warehouse: str = &quot;platform&quot;
+    platform: str = &quot;&quot;
+
+
+STATUS_MAP = {
+    # 平台原始状态 → 统一状态
+    &quot;pending&quot;: &quot;pending&quot;, &quot;unshipped&quot;: &quot;paid&quot;, &quot;partiallyshipped&quot;: &quot;paid&quot;,
+    &quot;shipped&quot;: &quot;shipped&quot;, &quot;delivered&quot;: &quot;delivered&quot;, &quot;canceled&quot;: &quot;cancelled&quot;,
+    &quot;cancelled&quot;: &quot;cancelled&quot;, &quot;returned&quot;: &quot;returned&quot;, &quot;new&quot;: &quot;paid&quot;,
+    &quot;accepted&quot;: &quot;paid&quot;, &quot;packed&quot;: &quot;paid&quot;, &quot;handed_over&quot;: &quot;shipped&quot;,
+    &quot;in_transit&quot;: &quot;shipped&quot;, &quot;out_for_delivery&quot;: &quot;shipped&quot;,
+}
+
+
+def normalize_status(raw_status: str) -&gt; str:
+    return STATUS_MAP.get((raw_status or &quot;&quot;).strip().lower(), (raw_status or &quot;unknown&quot;).lower())
+
+
+class PlatformConnector(Protocol):
+    &quot;&quot;&quot;连接器协议：实现 pull_products / pull_orders / pull_inventory 三个方法。&quot;&quot;&quot;
+    name: str
+
+    def pull_products(self) -&gt; list[Product]: ...
+    def pull_orders(self, since: str = &quot;&quot;) -&gt; list[Order]: ...
+    def pull_inventory(self) -&gt; list[InventoryItem]: ...
+
+
+def to_dicts(objs: list[Any]) -&gt; list[dict]:
+    return [dataclasses.asdict(o) if dataclasses.is_dataclass(o) else dict(o) for o in objs]
+</pre></div><script>document.getElementById("copy").addEventListener("click",function(){navigator.clipboard.writeText(document.getElementById("src").textContent).then(function(){document.getElementById("copy").textContent="已复制";});});</script></div><footer>S04 · AI STEAM 逐条付费可用版 ｜ 统一联系与付款组件已接入 ｜ 事件仅存本地队列</footer>
+</div>
+<script src="/ai-steam/kit/unlock.js"></script>
+<!-- CPK v1.0.4 · Contact / Pay / Agent / A-B · 一处配置全站生效 -->
+<script src="https://sinyu1998-eng.github.io/pay/kit/config.js?v=1.0.4"></script>
+<script src="https://sinyu1998-eng.github.io/pay/kit/contact-pay-kit.js?v=1.0.4"></script>
+</body>
+</html>

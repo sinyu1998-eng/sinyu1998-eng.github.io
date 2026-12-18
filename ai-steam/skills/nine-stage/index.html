@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>九段跟单状态机 · AI STEAM</title>
+<meta name="description" content="AI STEAM：每个 skill / agent 独立可点开，付费授权后直接使用。真实资产，不虚构数据。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e1116'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle' fill='%23e3b341'%3EA%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#0e1116;--card:#171b22;--line:#272d38;--fg:#e7ebf2;--mut:#97a1b2;--acc:#e3b341;--ok:#4ec9a8;--warn:#e08b6a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","PingFang SC",sans-serif}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:32px 20px 90px}
+header.top{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:28px}
+.brand{font-weight:700;letter-spacing:.14em;color:var(--acc);font-size:13px}
+h1{font-size:30px;line-height:1.3;margin:10px 0 8px}h2{font-size:19px;margin:34px 0 12px;border-left:3px solid var(--acc);padding-left:12px}
+p.lead{color:var(--mut);margin:0 0 18px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:2px 9px;font-size:12px;color:var(--mut);margin-right:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--acc);transform:translateY(-2px);text-decoration:none}
+.card .id{font-size:12px;color:var(--acc);letter-spacing:.1em}
+.card h3{font-size:17px;margin:8px 0 6px}
+.card p{font-size:13px;color:var(--mut);margin:0 0 10px}
+.card .more{font-size:12px;color:var(--acc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:16px 0}
+.locked{border-color:#4a3c25;background:#1b1a16}
+.btn{display:inline-block;background:var(--acc);color:#141414;border:0;border-radius:6px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--fg);font-weight:400}
+input.code{width:100%;background:#0b0e13;border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:11px 12px;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;margin:10px 0}
+.hint{font-size:12.5px;color:var(--mut)}
+pre{background:#0b0e13;border:1px solid var(--line);border-radius:8px;padding:16px;overflow:auto;font:12.5px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;max-height:520px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600;width:150px}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-top:18px;color:var(--mut);font-size:12.5px}
+.notice{border-left:3px solid var(--warn);padding:10px 14px;background:#1c1714;color:#d9c6b6;font-size:13px;border-radius:0 6px 6px 0;margin:14px 0}
+.ok{color:var(--ok)}.warn{color:var(--warn)}
+#useArea{display:none}.unlocked #lockArea{display:none}.unlocked #useArea{display:block}
+.crumb{font-size:13px;color:var(--mut);margin-bottom:16px}
+</style>
+</head>
+<body data-item="S01">
+<div class="wrap">
+<div class="crumb"><a href="/ai-steam/">← 返回目录</a> / skills / nine-stage</div><header class="top"><div class="brand">S01 · SKILL</div><h1>九段跟单状态机</h1><p class="lead">Nine-Stage Follow-up State Machine</p><div><span class="tag">履约 / 状态机</span><span class="tag">付费后使用</span><span class="tag">EXP-10</span></div></header><h2>能做什么</h2><div class="box"><p>把一笔外贸询盘从线索到收汇拆成九个可复用状态，状态迁移由纯函数驱动，超时与责任人显式可查。</p></div><h2>输入 / 输出</h2><table><tr><th>输入</th><td>当前状态、事件类型（询盘/报价/跟单/验货/报关/收汇）、时间戳与责任人</td></tr><tr><th>输出</th><td>新状态、下一步动作、超时标记、可审计的迁移记录</td></tr></table><h2>可核验证据</h2><table><tr><th>证据 1</th><td><a href="https://sinyu1998-eng.github.io/ai-frontier-under-30/code/nine_stage.py" rel="noopener" target="_blank">公开代码样本 ↗</a></td></tr><tr><th>证据 2</th><td><a href="https://sinyu1998-eng.github.io/ai-frontier-under-30/code/" rel="noopener" target="_blank">代码资产索引 ↗</a></td></tr></table><h2>付费后使用</h2><div class="box locked" id="lockArea"><p><b>状态：<span id="state">未解锁</span></b></p><p class="hint">报价与收款信息按订单提供，不预设价格、不显示二维码、不显示收款链接。点击下方按钮索取开通，付款确认后会收到一条 <code>STEAM1.</code> 开头的授权码。</p><button class="btn" id="request">索取开通与报价</button><input class="code" id="code" placeholder="粘贴授权码 STEAM1.xxx.xxx" autocomplete="off"><button class="btn ghost" id="go">验证并解锁</button><div class="hint" id="msg"></div><p class="notice">授权码由签发方用离线私钥按订单签发，本页仅用公钥本地验签（Ed25519），不上传你的信息、不调用支付接口。这解决「不可伪造」；「已付款自动签发」要等收款方式与商户接口齐备后接上，目前靠人工按订单签发。</p></div><div id="useArea"><div class="box"><h2 style="margin-top:0;border:0;padding:0">使用 · 已解锁</h2><p class="hint">Python 3.9+ 零第三方依赖。下载后 python3 nine_stage.py 可看状态迁移示例；把 transition() 接进你的订单服务即可。</p><div style="margin:12px 0"><button class="btn ghost" id="copy">复制源码</button> <a class="btn" href="source.py" download>下载源码</a></div><pre id="src">&quot;&quot;&quot;外贸九段状态机 —— 确定性关键路径，不使用 AI。
+
+设计要点：
+1. 九个阶段严格单向推进，非法迁移直接拒绝（而不是「猜」）。
+2. 每一次迁移都写事件流水（from / to / ts），这份流水就是未来
+   经验转移矩阵（马尔可夫链）与 ETA 预测模型的训练数据地基。
+3. 停留时长预警同样是确定性规则：可解释、可关停、能讲给客户听。
+&quot;&quot;&quot;
+from __future__ import annotations
+
+import time
+from dataclasses import dataclass, field
+from enum import Enum
+from typing import Any
+
+
+class Stage(str, Enum):
+    INQUIRY = &quot;inquiry&quot;        # 询单
+    QUOTED = &quot;quoted&quot;          # 已报价
+    CONFIRMED = &quot;confirmed&quot;    # 订单确认
+    SOURCING = &quot;sourcing&quot;      # 采购中
+    INSPECTED = &quot;inspected&quot;    # 验货
+    BOOKED = &quot;booked&quot;          # 已订舱
+    CLEARING = &quot;clearing&quot;      # 报关中
+    SHIPPED = &quot;shipped&quot;        # 已出运
+    SETTLED = &quot;settled&quot;        # 已收汇（吸收态）
+
+
+# 合法推进顺序
+ORDER: list[Stage] = [
+    Stage.INQUIRY, Stage.QUOTED, Stage.CONFIRMED, Stage.SOURCING,
+    Stage.INSPECTED, Stage.BOOKED, Stage.CLEARING, Stage.SHIPPED, Stage.SETTLED,
+]
+
+STAGE_ZH: dict[Stage, str] = {
+    Stage.INQUIRY: &quot;询单&quot;, Stage.QUOTED: &quot;已报价&quot;, Stage.CONFIRMED: &quot;订单确认&quot;,
+    Stage.SOURCING: &quot;采购中&quot;, Stage.INSPECTED: &quot;验货&quot;, Stage.BOOKED: &quot;已订舱&quot;,
+    Stage.CLEARING: &quot;报关中&quot;, Stage.SHIPPED: &quot;已出运&quot;, Stage.SETTLED: &quot;已收汇&quot;,
+}
+
+# 确定性预警规则：进入某阶段后超过阈值天数仍未推进 → 预警
+ALERT_RULES: dict[Stage, tuple[float, str, str]] = {
+    # 阶段: (阈值秒数, 预警名, 优先级)
+    Stage.CONFIRMED: (14 * 86400, &quot;交期风险&quot;, &quot;high&quot;),
+    Stage.SHIPPED:   (30 * 86400, &quot;收汇逾期&quot;, &quot;high&quot;),
+    Stage.BOOKED:    (10 * 86400, &quot;舱位超期&quot;, &quot;medium&quot;),
+}
+
+
+class IllegalTransition(Exception):
+    pass
+
+
+@dataclass
+class Order:
+    order_id: str
+    customer: str = &quot;&quot;
+    amount_usd: float = 0.0
+    stage: Stage = Stage.INQUIRY
+    entered_at: float = field(default_factory=time.time)
+    events: list[dict[str, Any]] = field(default_factory=list)
+
+    def advance(self, to: Stage) -&gt; dict[str, Any]:
+        &quot;&quot;&quot;推进到下一阶段，只允许顺序前进一步。&quot;&quot;&quot;
+        cur_idx = ORDER.index(self.stage)
+        to_idx = ORDER.index(to)
+        if to_idx != cur_idx + 1:
+            raise IllegalTransition(
+                f&quot;非法迁移：{self.stage.value}({STAGE_ZH[self.stage]}) -&gt; &quot;
+                f&quot;{to.value}({STAGE_ZH[to]})，只允许推进到 &quot;
+                f&quot;{ORDER[cur_idx + 1].value if cur_idx + 1 &lt; len(ORDER) else &#x27;终态&#x27;}&quot;
+            )
+        now = time.time()
+        evt = {
+            &quot;from&quot;: self.stage.value,
+            &quot;to&quot;: to.value,
+            &quot;from_zh&quot;: STAGE_ZH[self.stage],
+            &quot;to_zh&quot;: STAGE_ZH[to],
+            &quot;ts&quot;: now,
+            &quot;dwell_seconds&quot;: round(now - self.entered_at, 1),
+        }
+        self.events.append(evt)
+        self.stage = to
+        self.entered_at = now
+        return evt
+
+    def check_alerts(self, now: float | None = None) -&gt; list[dict[str, str]]:
+        &quot;&quot;&quot;确定性预警：命中即返回，不做概率判断。&quot;&quot;&quot;
+        now = now or time.time()
+        rule = ALERT_RULES.get(self.stage)
+        if not rule:
+            return []
+        threshold, name, prio = rule
+        if now - self.entered_at &gt; threshold:
+            return [{
+                &quot;stage&quot;: self.stage.value,
+                &quot;alert&quot;: name,
+                &quot;priority&quot;: prio,
+                &quot;dwell_days&quot;: round((now - self.entered_at) / 86400, 1),
+            }]
+        return []
+
+    def to_dict(self) -&gt; dict[str, Any]:
+        return {
+            &quot;order_id&quot;: self.order_id,
+            &quot;customer&quot;: self.customer,
+            &quot;amount_usd&quot;: self.amount_usd,
+            &quot;stage&quot;: self.stage.value,
+            &quot;stage_zh&quot;: STAGE_ZH[self.stage],
+            &quot;dwell_days&quot;: round((time.time() - self.entered_at) / 86400, 2),
+            &quot;events&quot;: self.events,
+            &quot;alerts&quot;: self.check_alerts(),
+        }
+
+
+def next_stage(stage: Stage) -&gt; Stage | None:
+    i = ORDER.index(stage)
+    return ORDER[i + 1] if i + 1 &lt; len(ORDER) else None
+
+
+def transition_counts(orders: list[Order]) -&gt; dict[tuple[str, str], int]:
+    &quot;&quot;&quot;统计所有订单的转移频数 —— 经验转移矩阵的分子。&quot;&quot;&quot;
+    counts: dict[tuple[str, str], int] = {}
+    for o in orders:
+        for e in o.events:
+            key = (e[&quot;from&quot;], e[&quot;to&quot;])
+            counts[key] = counts.get(key, 0) + 1
+    return counts
+
+
+def empirical_transition_matrix(orders: list[Order]) -&gt; dict[str, dict[str, float]]:
+    &quot;&quot;&quot;由事件流水估计一步转移概率 P(to | from)。
+
+    这是「现在没用马尔可夫链，但架构为它准备好」的证据：
+    数据攒够后可直接喂给 ETA / 流失 / LTV 模型。
+    &quot;&quot;&quot;
+    counts = transition_counts(orders)
+    row_totals: dict[str, int] = {}
+    for (f, _t), c in counts.items():
+        row_totals[f] = row_totals.get(f, 0) + c
+    matrix: dict[str, dict[str, float]] = {}
+    for (f, t), c in counts.items():
+        matrix.setdefault(f, {})[t] = round(c / row_totals[f], 4)
+    return matrix
+</pre></div><script>document.getElementById("copy").addEventListener("click",function(){navigator.clipboard.writeText(document.getElementById("src").textContent).then(function(){document.getElementById("copy").textContent="已复制";});});</script></div><footer>S01 · AI STEAM 逐条付费可用版 ｜ 统一联系与付款组件已接入 ｜ 事件仅存本地队列</footer>
+</div>
+<script src="/ai-steam/kit/unlock.js"></script>
+<!-- CPK v1.0.4 · Contact / Pay / Agent / A-B · 一处配置全站生效 -->
+<script src="https://sinyu1998-eng.github.io/pay/kit/config.js?v=1.0.4"></script>
+<script src="https://sinyu1998-eng.github.io/pay/kit/contact-pay-kit.js?v=1.0.4"></script>
+</body>
+</html>

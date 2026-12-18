@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全站统一接入组件 · AI STEAM</title>
+<meta name="description" content="AI STEAM：每个 skill / agent 独立可点开，付费授权后直接使用。真实资产，不虚构数据。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e1116'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle' fill='%23e3b341'%3EA%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#0e1116;--card:#171b22;--line:#272d38;--fg:#e7ebf2;--mut:#97a1b2;--acc:#e3b341;--ok:#4ec9a8;--warn:#e08b6a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","PingFang SC",sans-serif}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:32px 20px 90px}
+header.top{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:28px}
+.brand{font-weight:700;letter-spacing:.14em;color:var(--acc);font-size:13px}
+h1{font-size:30px;line-height:1.3;margin:10px 0 8px}h2{font-size:19px;margin:34px 0 12px;border-left:3px solid var(--acc);padding-left:12px}
+p.lead{color:var(--mut);margin:0 0 18px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:2px 9px;font-size:12px;color:var(--mut);margin-right:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--acc);transform:translateY(-2px);text-decoration:none}
+.card .id{font-size:12px;color:var(--acc);letter-spacing:.1em}
+.card h3{font-size:17px;margin:8px 0 6px}
+.card p{font-size:13px;color:var(--mut);margin:0 0 10px}
+.card .more{font-size:12px;color:var(--acc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:16px 0}
+.locked{border-color:#4a3c25;background:#1b1a16}
+.btn{display:inline-block;background:var(--acc);color:#141414;border:0;border-radius:6px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--fg);font-weight:400}
+input.code{width:100%;background:#0b0e13;border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:11px 12px;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;margin:10px 0}
+.hint{font-size:12.5px;color:var(--mut)}
+pre{background:#0b0e13;border:1px solid var(--line);border-radius:8px;padding:16px;overflow:auto;font:12.5px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;max-height:520px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600;width:150px}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-top:18px;color:var(--mut);font-size:12.5px}
+.notice{border-left:3px solid var(--warn);padding:10px 14px;background:#1c1714;color:#d9c6b6;font-size:13px;border-radius:0 6px 6px 0;margin:14px 0}
+.ok{color:var(--ok)}.warn{color:var(--warn)}
+#useArea{display:none}.unlocked #lockArea{display:none}.unlocked #useArea{display:block}
+.crumb{font-size:13px;color:var(--mut);margin-bottom:16px}
+</style>
+</head>
+<body data-item="S06">
+<div class="wrap">
+<div class="crumb"><a href="/ai-steam/">← 返回目录</a> / skills / cpk-unified-kit</div><header class="top"><div class="brand">S06 · SKILL</div><h1>全站统一接入组件</h1><p class="lead">Unified Contact / Pay / A-B Kit</p><div><span class="tag">接入 / 增长</span><span class="tag">付费后使用</span><span class="tag">EXP-10</span></div></header><h2>能做什么</h2><div class="box"><p>一处配置、全站生效的联系/付款/A-B 组件：config.js 是唯一配置源，contact-pay-kit.js 注入任意站点即可用。</p></div><h2>输入 / 输出</h2><table><tr><th>输入</th><td>一处 config.js（联系方式、收款方式、Agent 端点、实验号映射）</td></tr><tr><th>输出</th><td>全站浮标、稳定的 A/B 分桶、本地事件队列（不采身份信息）</td></tr></table><h2>可核验证据</h2><table><tr><th>证据 1</th><td><a href="https://sinyu1998-eng.github.io/pay/" rel="noopener" target="_blank">官方联系与付款中心 ↗</a></td></tr><tr><th>证据 2</th><td><a href="https://sinyu1998-eng.github.io/pay/kit/contact-pay-kit.js" rel="noopener" target="_blank">组件源码（线上） ↗</a></td></tr></table><h2>付费后使用</h2><div class="box locked" id="lockArea"><p><b>状态：<span id="state">未解锁</span></b></p><p class="hint">报价与收款信息按订单提供，不预设价格、不显示二维码、不显示收款链接。点击下方按钮索取开通，付款确认后会收到一条 <code>STEAM1.</code> 开头的授权码。</p><button class="btn" id="request">索取开通与报价</button><input class="code" id="code" placeholder="粘贴授权码 STEAM1.xxx.xxx" autocomplete="off"><button class="btn ghost" id="go">验证并解锁</button><div class="hint" id="msg"></div><p class="notice">授权码由签发方用离线私钥按订单签发，本页仅用公钥本地验签（Ed25519），不上传你的信息、不调用支付接口。这解决「不可伪造」；「已付款自动签发」要等收款方式与商户接口齐备后接上，目前靠人工按订单签发。</p></div><div id="useArea"><div class="box"><h2 style="margin-top:0;border:0;padding:0">使用 · 已解锁</h2><p class="hint">把页面底部两行 script 贴进任意 HTML 的 &lt;/body&gt; 前；改 config.js 一处，所有接入站点同时生效。</p><div style="margin:12px 0"><button class="btn ghost" id="copy">复制源码</button> <a class="btn" href="source.js" download>下载源码</a></div><pre id="src">/* =========================================================================
+ * CPK 统一配置源 · Contact / Pay / Agent / A-B Test
+ * 唯一需要改的文件。改完推到 GitHub Pages 后，所有接入站点同时生效。
+ * 最后更新：2026-12-18  GMT+8
+ *
+ * 标记说明：
+ *   null + TODO  = 必须由你（Qianru）提供，AI 不得编造、不得占位成假链接
+ *   已填值        = 来自已上线页面 / 注册局核验的可验证事实
+ * ========================================================================= */
+window.CPK_CONFIG = {
+  version: &#x27;1.0.4&#x27;,
+  kitBase: &#x27;https://sinyu1998-eng.github.io/pay/kit/&#x27;,
+
+  brand: {
+    name: &#x27;Qianru (Carol) Huang · CloudSail&#x27;,
+    entity: &#x27;杭州青袖科技有限公司&#x27;,
+    entityCode: &#x27;91330110MAKRCGJ88C&#x27;,
+    tagline: &#x27;Cross-border commerce &amp; AI agent systems&#x27;
+  },
+
+  /* ---------- 联系方式：已核验，可直接对外 ---------- */
+  contact: {
+    email: &#x27;sinyu1998@gmail.com&#x27;,              // 已在线上使用，主联系入口
+    phone: &#x27;+86 181-0654-7185&#x27;,                // 来自英文 Bio 站 schema.org / Contact 区
+    wechatId: &#x27;+86 181-0654-7185&#x27;,             // 同号；微信号是否另设，待你确认
+    github: &#x27;https://github.com/sinyu1998-eng&#x27;,
+    portfolio: &#x27;https://sinyu1998-eng.github.io/&#x27;,
+    bio: &#x27;https://sinyu1998-eng.github.io/qianru-huang-bio/&#x27;,
+    store: &#x27;https://workbuddy.link/p/WhsHTHHEAgLWW1ZgMypvry&#x27;,
+    coursework: &#x27;https://sinyu1998-eng.github.io/ai-frontier-under-30/courses/&#x27;, // 课程与训练页（2026-12-18 上线）
+    whatsapp: null,                            // TODO_需你提供：WhatsApp Business 号码（国际客户）
+    telegram: null,                            // TODO_需你提供
+    booking: null,                             // TODO_需你提供：Calendly / 腾讯会议预约链接
+    domainEmail: &#x27;cofounder@margueriteasbury.com&#x27;, // MX/SPF/DMARC 已配（Tucows hosted email），但邮箱账户是否开通待确认 → 暂不作主入口
+    domainEmailReady: false                    // A 记录/证书/邮箱测试信全绿后由大管家改为 true
+  },
+
+  /* ---------- 收款方式：当前全部缺失，这是第一优先阻塞项 ---------- */
+  pay: {
+    /* 中资客户：微信 / 支付宝收款码图片，放进 pay/assets/ 后填文件名 */
+    wechatQr: null,        // TODO_需你提供：微信收款码 PNG/JPG（建议 800x800 以上，去掉个人头像可打码）
+    alipayQr: null,        // TODO_需你提供：支付宝收款码 PNG/JPG
+    /* 国际客户：以下任一即可，优先 PayPal / Stripe Payment Link */
+    paypal: null,          // TODO_需你提供：paypal.me/xxx 或 PayPal 收款链接
+    stripe: null,          // TODO_需你提供：Stripe Payment Link (buy.stripe.com/...)
+    wise: null,            // TODO_需你提供：Wise 收款链接
+    bank: null,            // TODO_需你提供：对公账户（户名/开户行/账号/SWIFT），用于合同与形式发票
+    /* 未配齐时的兜底：绝不显示假二维码，改为「按订单索取安全收款信息」 */
+    fallback: {
+      enabled: true,
+      subject: &#x27;Request payment details — CloudSail / 索取收款方式&#x27;,
+      note: &#x27;For order security, payment details are issued per order / 为保障订单安全，收款信息按订单提供&#x27;
+    }
+  },
+
+  /* ---------- AI Agent：只做接口挂载，不代登录任何账号 ---------- */
+  agent: {
+    name: &#x27;CloudSail Assistant&#x27;,
+    endpoint: null,        // TODO_需你提供：已部署的 Agent chat webhook (HTTPS, POST JSON)
+    apiKeyPublic: null,    // TODO 仅可放公开可暴露的 key；私密凭证一律不得写入前端
+    provider: null,        // TODO &#x27;workbuddy&#x27; | &#x27;openai&#x27; | &#x27;deepseek&#x27; | &#x27;self-host&#x27; ...
+    greeting: &#x27;Hi! Ask me about products, pricing or cooperation. / 咨询产品、报价与合作&#x27;,
+    fallbackToEmail: true  // endpoint 未配时，降级为邮件留言，不伪装成 AI
+  },
+
+  /* ---------- A/B 测试：上线前已铺好，每个项目/站点一个实验号 ---------- */
+  ab: {
+    enabled: true,
+    variants: [&#x27;A&#x27;, &#x27;B&#x27;],
+    weights: [0.5, 0.5],
+    storageKey: &#x27;cpk_ab_v1&#x27;,
+    eventEndpoint: null,   // TODO_可选：自建埋点接收端点；未配时事件只存本地队列，不外发
+    /* A = 联系方式优先；B = 付款/询价优先 */
+    /* key = hostname + 第一级路径（无尾斜杠）；根站用 hostname + &#x27;/&#x27; */
+    experiments: {
+      &#x27;sinyu1998-eng.github.io/&#x27;:                   &#x27;EXP-01&#x27;,
+      &#x27;sinyu1998-eng.github.io/qianru-huang-bio&#x27;:  &#x27;EXP-02&#x27;,
+      &#x27;sinyu1998-eng.github.io/cloudsail-products&#x27;:&#x27;EXP-03&#x27;,
+      &#x27;sinyu1998-eng.github.io/pay&#x27;:               &#x27;EXP-04&#x27;,
+      &#x27;sinyu1998-eng.github.io/boli&#x27;:              &#x27;EXP-07&#x27;,
+      &#x27;sinyu1998-eng.github.io/raumplus&#x27;:          &#x27;EXP-08&#x27;,
+      &#x27;sinyu1998-eng.github.io/ai-steam&#x27;:          &#x27;EXP-10&#x27;,
+      &#x27;sinyu1998-eng.github.io/ai-frontier-under-30&#x27;: &#x27;EXP-12&#x27;,
+      &#x27;margueriteasbury.github.io/boli-home&#x27;:      &#x27;EXP-09&#x27;,
+      &#x27;margueriteasbury.com&#x27;:                      &#x27;EXP-05&#x27;,
+      &#x27;www.margueriteasbury.com&#x27;:                  &#x27;EXP-05&#x27;,
+      &#x27;sinoways.com&#x27;:                              &#x27;EXP-06&#x27;,
+      &#x27;sinoways.cn&#x27;:                               &#x27;EXP-06&#x27;,
+      &#x27;www.sinoways.com.cn&#x27;:                       &#x27;EXP-06&#x27;
+    },
+    /* 判定规则：主指标 = 付款入口点击率；护栏指标 = 联系点击率不得下降 &gt;10% */
+    primaryMetric: &#x27;pay_click&#x27;,
+    guardrailMetric: &#x27;contact_click&#x27;,
+    minSamplePerArm: 200,
+    minRunDays: 14
+  },
+
+  ui: {
+    position: &#x27;bottom-right&#x27;,
+    lang: &#x27;auto&#x27;,          // &#x27;auto&#x27; | &#x27;zh&#x27; | &#x27;en&#x27;
+    showAdmin: false       // ?admin=1 时显示「待你提供」清单，仅给内部看，客户不可见
+  }
+};
+</pre></div><script>document.getElementById("copy").addEventListener("click",function(){navigator.clipboard.writeText(document.getElementById("src").textContent).then(function(){document.getElementById("copy").textContent="已复制";});});</script></div><footer>S06 · AI STEAM 逐条付费可用版 ｜ 统一联系与付款组件已接入 ｜ 事件仅存本地队列</footer>
+</div>
+<script src="/ai-steam/kit/unlock.js"></script>
+<!-- CPK v1.0.4 · Contact / Pay / Agent / A-B · 一处配置全站生效 -->
+<script src="https://sinyu1998-eng.github.io/pay/kit/config.js?v=1.0.4"></script>
+<script src="https://sinyu1998-eng.github.io/pay/kit/contact-pay-kit.js?v=1.0.4"></script>
+</body>
+</html>
