@@ -69,7 +69,7 @@
     sub: V === 'A' ? 'Contact & Pay' : 'Pay first, talk anytime',
     cContact: '联系方式', cPay: '付款方式', cAgent: 'AI 助手',
     email: '邮件', phone: '电话 / 微信', copy: '复制', copied: '已复制',
-    gh: 'GitHub', store: '产品货架', coursework: '课程与训练', research: '研究档案',
+    gh: 'GitHub', store: '产品货架', coursework: '课程与训练', research: '研究档案', sdk: 'SDK 接入台',
     payPending: '按订单提供安全收款信息',
     payPendingDesc: '为避免错付，微信/支付宝/对公/国际收款通道按订单与合同发放。点下方按钮，我会在 1 个工作日内回复完整收款信息。',
     requestPay: '索取收款方式',
@@ -82,7 +82,7 @@
     sub: V === 'A' ? 'One door for everything' : 'Payment first, talk anytime',
     cContact: 'Contact', cPay: 'Payment', cAgent: 'AI assistant',
     email: 'Email', phone: 'Phone / WeChat', copy: 'Copy', copied: 'Copied',
-    gh: 'GitHub', store: 'Product shelf', coursework: 'Coursework', research: 'Research',
+    gh: 'GitHub', store: 'Product shelf', coursework: 'Coursework', research: 'Research', sdk: 'SDK console',
     payPending: 'Secure payment details, issued per order',
     payPendingDesc: 'To protect your order, WeChat / Alipay / bank / international rails are issued against a confirmed order or contract. Request them below and I will reply within one business day.',
     requestPay: 'Request payment details',
@@ -169,12 +169,13 @@
     if(C.email) row(T.email, C.email, 'mailto:'+C.email, true);
     if(C.phone) row(T.phone, C.phone, 'tel:'+C.phone.replace(/[^+\d]/g,''), true);
     if(C.whatsapp) row('WhatsApp', C.whatsapp, 'https://wa.me/'+String(C.whatsapp).replace(/[^+\d]/g,''), false);
-    if(C.github || C.store || C.coursework || C.research){
+    if(C.github || C.store || C.coursework || C.research || C.sdk){
       var l = el('div','links');
       if(C.github){ var g=el('a','',T.gh); g.href=C.github; g.target='_blank'; g.rel='noopener'; l.appendChild(g); }
       if(C.store){ var st=el('a','',T.store); st.href=C.store; st.target='_blank'; st.rel='noopener'; l.appendChild(st); }
       if(C.coursework){ var cw=el('a','',T.coursework); cw.href=C.coursework; cw.target='_blank'; cw.rel='noopener'; l.appendChild(cw); }
       if(C.research){ var rs=el('a','',T.research); rs.href=C.research; rs.target='_blank'; rs.rel='noopener'; l.appendChild(rs); }
+      if(C.sdk){ var sk=el('a','',T.sdk); sk.href=C.sdk; sk.target='_blank'; sk.rel='noopener'; l.appendChild(sk); }
       s.appendChild(l);
     }
     return s;
