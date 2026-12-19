@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "title": "OpenAI API 公开定价快照 / Public pricing snapshot",
+    "captured_at": "2026-12-19 19:30 GMT+8",
+    "currency": "USD",
+    "unit": "per 1M tokens unless noted",
+    "sources": [
+      "https://openai.com/api/pricing/",
+      "https://platform.openai.com/docs/pricing",
+      "https://developers.openai.com/api/docs/pricing",
+      "https://openai.com/policies/terms-of-use/"
+    ],
+    "note": "本文件为官方公开页面的结构化快照，不含任何本站售价、渠道费率或利润率。价格随官方调整，以来源页为准。"
+  },
+  "modifiers": [
+    {"name": "Batch", "value": "-50%", "note": "批量处理，官方 Business Pricing 页 Standard / Batch / Data residency 三档之一"},
+    {"name": "Data residency / Regional processing", "value": "+10%", "note": "对 2026-03-05 及之后发布的模型；FedRAMP 另 +10%"},
+    {"name": "Private Inference (alpha)", "value": "+40%", "note": "机密计算处理 prompts 与 responses"},
+    {"name": "Background requests", "value": "-30% / -40%", "note": "符合条件的后台请求，2 小时完成窗口 -30%，8 小时 -40%"},
+    {"name": "Long context", "value": "Long rates", "note": "单次请求输入（含缓存）超过 272,000 tokens 时，全部输入与输出按 Long 费率"}
+  ],
+  "flagship": [
+    {"model": "gpt-6.3-astra", "label": "GPT-6.3 Astra", "short": {"input": 8.00, "output": 40.00, "cached": 0.40, "cache_write_30m": 10.00, "cache_write_12h": 20.00}, "long": {"input": 16.00, "output": 60.00, "cached": 0.80, "cache_write_30m": 20.00, "cache_write_12h": 40.00}, "tag": "Flagship · hardest projects"},
+    {"model": "gpt-6.2-sol", "label": "GPT-6.2 Sol", "short": {"input": 2.00, "output": 10.00, "cached": 0.10, "cache_write_30m": 2.50, "cache_write_12h": 5.00}, "long": {"input": 4.00, "output": 15.00, "cached": 0.20, "cache_write_30m": 5.00, "cache_write_12h": 10.00}, "tag": "Everyday · coding & agents"},
+    {"model": "gpt-6.1-terra", "label": "GPT-6.1 Terra", "short": {"input": 1.00, "output": 5.00, "cached": 0.05, "cache_write_30m": 1.25, "cache_write_12h": 2.50}, "long": {"input": 2.00, "output": 7.50, "cached": 0.10, "cache_write_30m": 2.50, "cache_write_12h": 5.00}, "tag": "Visual reasoning · computer use"},
+    {"model": "gpt-6-luna", "label": "GPT-6 Luna", "short": {"input": 0.10, "output": 0.50, "cached": 0.01, "cache_write_30m": 0.125, "cache_write_12h": 0.25}, "long": {"input": 0.20, "output": 0.75, "cached": 0.02, "cache_write_30m": 0.25, "cache_write_12h": 0.50}, "tag": "High-volume · focused tasks"}
+  ],
+  "specialized": [
+    {"model": "gpt-6-cyber", "label": "GPT-6 Cyber", "category": "Cyber · Trusted Access: Daybreak", "short": {"input": 20.00, "output": 100.00, "cached": 2.00, "cache_write_30m": 25.00, "cache_write_12h": 50.00}, "long": {"input": 40.00, "output": 150.00, "cached": 4.00, "cache_write_30m": 50.00, "cache_write_12h": 100.00}},
+    {"model": "gpt-6-rosalind", "label": "GPT-6 Rosalind", "category": "Life Sciences · Trusted Access", "short": {"input": 10.00, "output": 50.00, "cached": 1.00, "cache_write_30m": 12.50, "cache_write_12h": 25.00}, "long": {"input": 20.00, "output": 75.00, "cached": 2.00, "cache_write_30m": 25.00, "cache_write_12h": 50.00}},
+    {"model": "gpt-6.2-astra-law", "label": "GPT-6.2 Astra · Law", "category": "Legal model configurations", "short": {"input": 8.00, "output": 40.00, "cached": 0.40, "cache_write_30m": 20.00, "cache_write_12h": 40.00}, "long": {"input": 16.00, "output": 60.00, "cached": 0.80, "cache_write_30m": 40.00, "cache_write_12h": 40.00}},
+    {"model": "gpt-6.3-astra-healthcare", "label": "GPT-6.3 Astra · Healthcare", "category": "Healthcare model configurations", "short": {"input": 8.00, "output": 40.00, "cached": 0.40, "cache_write_30m": 20.00, "cache_write_12h": 40.00}, "long": {"input": 16.00, "output": 60.00, "cached": 0.80, "cache_write_30m": 40.00, "cache_write_12h": 40.00}},
+    {"model": "gpt-6.2-astra-healthcare", "label": "GPT-6.2 Astra · Healthcare", "category": "Healthcare model configurations", "short": {"input": 8.00, "output": 40.00, "cached": 0.40, "cache_write_30m": 20.00, "cache_write_12h": 40.00}, "long": {"input": 16.00, "output": 60.00, "cached": 0.80, "cache_write_30m": 40.00, "cache_write_12h": 40.00}},
+    {"model": "chat-latest", "label": "chat-latest", "category": "ChatGPT", "short": {"input": 5.00, "output": 30.00, "cached": 0.50}, "long": null}
+  ],
+  "images": [
+    {"model": "gpt-image-2.6-sunburst", "modality": "Image", "input": 8.00, "output": 30.00, "cached": 2.00},
+    {"model": "gpt-image-2.6-sunburst", "modality": "Text", "input": 5.00, "output": null, "cached": 1.25},
+    {"model": "gpt-image-2.6-flare", "modality": "Image", "input": 8.00, "output": 30.00, "cached": 2.00},
+    {"model": "gpt-image-2.6-flare", "modality": "Text", "input": 5.00, "output": null, "cached": 1.25}
+  ],
+  "audio": [
+    {"model": "gpt-live-1.2", "item": "Active audio", "price": 0.05, "unit": "per minute"},
+    {"model": "gpt-live-1.2", "item": "Active audio and video", "price": 0.07, "unit": "per minute"},
+    {"model": "gpt-live-1.2", "item": "Standby", "price": 0.02, "unit": "per minute"},
+    {"model": "gpt-realtime-2.1", "item": "Audio input", "price": 32.00, "unit": "per 1M tokens"},
+    {"model": "gpt-realtime-2.1", "item": "Audio output", "price": 64.00, "unit": "per 1M tokens"},
+    {"model": "gpt-realtime-2.1", "item": "Audio cached input", "price": 0.40, "unit": "per 1M tokens"},
+    {"model": "gpt-realtime-2.1", "item": "Text input", "price": 4.00, "unit": "per 1M tokens"},
+    {"model": "gpt-realtime-2.1", "item": "Text output", "price": 24.00, "unit": "per 1M tokens"},
+    {"model": "gpt-realtime-2.1", "item": "Text cached input", "price": 0.40, "unit": "per 1M tokens"},
+    {"model": "gpt-realtime-2.1", "item": "Image input", "price": 5.00, "unit": "per 1M tokens"},
+    {"model": "gpt-realtime-2.1", "item": "Image cached input", "price": 0.50, "unit": "per 1M tokens"},
+    {"model": "gpt-realtime-2.1-mini", "item": "Audio input", "price": 10.00, "unit": "per 1M tokens"},
+    {"model": "gpt-realtime-2.1-mini", "item": "Audio output", "price": 20.00, "unit": "per 1M tokens"},
+    {"model": "gpt-realtime-2.1-mini", "item": "Audio cached input", "price": 0.30, "unit": "per 1M tokens"},
+    {"model": "gpt-realtime-2.1-mini", "item": "Text input", "price": 0.60, "unit": "per 1M tokens"},
+    {"model": "gpt-realtime-2.1-mini", "item": "Text output", "price": 2.40, "unit": "per 1M tokens"},
+    {"model": "gpt-realtime-2.1-mini", "item": "Text cached input", "price": 0.06, "unit": "per 1M tokens"},
+    {"model": "gpt-realtime-2.1-mini", "item": "Image input", "price": 0.80, "unit": "per 1M tokens"},
+    {"model": "gpt-realtime-2.1-mini", "item": "Image cached input", "price": 0.08, "unit": "per 1M tokens"},
+    {"model": "gpt-audio-1.5", "item": "Audio input", "price": 32.00, "unit": "per 1M tokens"},
+    {"model": "gpt-audio-1.5", "item": "Audio output", "price": 64.00, "unit": "per 1M tokens"},
+    {"model": "gpt-audio-1.5", "item": "Text input", "price": 2.50, "unit": "per 1M tokens"},
+    {"model": "gpt-audio-1.5", "item": "Text output", "price": 10.00, "unit": "per 1M tokens"},
+    {"model": "gpt-realtime-translate", "item": "Live translation", "price": 0.034, "unit": "per minute (estimated)"},
+    {"model": "gpt-live-transcribe", "item": "Live transcription", "price": 0.017, "unit": "per minute (estimated)"},
+    {"model": "gpt-6.3-astra", "item": "Audio understanding input", "price": 8.00, "unit": "per 1M tokens"},
+    {"model": "gpt-6.3-astra", "item": "Audio understanding cached input", "price": 0.40, "unit": "per 1M tokens"}
+  ],
+  "tools": [
+    {"item": "Web search (incl. images)", "price": "$10.00 / 1k calls", "note": "Search content tokens billed at model rates"},
+    {"item": "Web search preview · reasoning models", "price": "$10.00 / 1k calls", "note": "Search content tokens billed at model rates"},
+    {"item": "Web search preview · other models", "price": "$25.00 / 1k calls", "note": "Search content tokens are free"},
+    {"item": "Containers · 1 GB", "price": "$0.03", "note": "per 20-minute session per container"},
+    {"item": "Containers · 4 GB", "price": "$0.12", "note": "per 20-minute session per container"},
+    {"item": "Containers · 16 GB", "price": "$0.48", "note": "per 20-minute session per container"},
+    {"item": "Containers · 64 GB", "price": "$1.92", "note": "per 20-minute session per container"},
+    {"item": "File search storage", "price": "$0.10 / GB per day", "note": "1 GB free"},
+    {"item": "File search tool call", "price": "$2.50 / 1k calls", "note": "Responses API only"},
+    {"item": "Agent Kit · ChatKit upload storage", "price": "$0.10 / GB-day", "note": "1 GB free"},
+    {"item": "Video understanding", "price": "Model input rates", "note": "No additional fee per call"},
+    {"item": "Tokens used by built-in tools", "price": "Model per-token rates", "note": "按所选模型 token 费率计费"}
+  ],
+  "fine_tuning": [
+    {"model": "gpt-4.1-2025-04-14 (Deprecated)", "training": 25.00, "input": 3.00, "output": 12.00, "cached": 0.75},
+    {"model": "gpt-4.1-mini-2025-04-14 (Deprecated)", "training": 5.00, "input": 0.80, "output": 3.20, "cached": 0.20}
+  ],
+  "fine_tuning_note": "自 2026-12-15 起不再接受新的自助微调任务；已微调模型在基础模型下线前仍可推理。",
+  "cloud_platforms": [
+    {"name": "Amazon Bedrock", "url": "https://aws.amazon.com/bedrock/pricing/"},
+    {"name": "Google Cloud Vertex AI", "url": "https://cloud.google.com/model-garden/partner-models/pricing#openais-models"},
+    {"name": "Microsoft Azure", "url": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/"}
+  ],
+  "cloud_note": "OpenAI 模型在 Bedrock / Vertex AI / Azure 上由对应云厂商计费，不由 OpenAI 直接计费。",
+  "enterprise": ["Data residency", "Scale Tier", "Reserved Capacity"],
+  "promotional_note": "GPT-6 Astra for Law、GPT-6.2 Astra for Law、GPT-6 Rosalind 与 Healthcare 配置的促销价至少持续至 2026-12-31。"
+}
