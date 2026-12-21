@@ -1,14 +1,14 @@
 /* =========================================================================
  * CPK 统一配置源 · Contact / Pay / Agent / A-B Test
  * 唯一需要改的文件。改完推到 GitHub Pages 后，所有接入站点同时生效。
- * 最后更新：2026-12-19  GMT+8（v1.0.8：新增算力价格台与 EXP-16）
+ * 最后更新：2026-12-21  GMT+8（v1.0.9：新增 OpenSilicon 与 EXP-17）
  *
  * 标记说明：
  *   null + TODO  = 必须由你（Qianru）提供，AI 不得编造、不得占位成假链接
  *   已填值        = 来自已上线页面 / 注册局核验的可验证事实
  * ========================================================================= */
 window.CPK_CONFIG = {
-  version: '1.0.8',
+  version: '1.0.9',
   kitBase: 'https://sinyu1998-eng.github.io/pay/kit/',
 
   brand: {
@@ -30,6 +30,7 @@ window.CPK_CONFIG = {
     coursework: 'https://sinyu1998-eng.github.io/ai-frontier-under-30/courses/', // 课程与训练页（2026-12-18 上线）
     research: 'https://sinyu1998-eng.github.io/research/',
     compute: 'https://sinyu1998-eng.github.io/compute/',  // GPT 算力价格台（2026-12-19 上线）
+    opensilicon: 'https://sinyu1998-eng.github.io/opensilicon/', // OpenSilicon 对标项目（2026-12-21 上线）
     sdk: 'https://sinyu1998-eng.github.io/sdk/',       // SDK / broker 接入台（2026-12-19 上线）
     intent: 'https://sinyu1998-eng.github.io/intent/',   // 客户意向登记页（2026-12-18 上线）  // 研究档案页（据 20251024CV，2026-12-18 上线）
     whatsapp: null,                            // TODO_需你提供：WhatsApp Business 号码（国际客户）
@@ -82,6 +83,7 @@ window.CPK_CONFIG = {
       'sinyu1998-eng.github.io/intent':             'EXP-14',
       'sinyu1998-eng.github.io/sdk':                'EXP-15',
       'sinyu1998-eng.github.io/compute':            'EXP-16',
+      'sinyu1998-eng.github.io/opensilicon':       'EXP-17',
       'sinyu1998-eng.github.io/qianru-huang-bio':  'EXP-02',
       'sinyu1998-eng.github.io/cloudsail-products':'EXP-03',
       'sinyu1998-eng.github.io/pay':               'EXP-04',
