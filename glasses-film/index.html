@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="https://sinyu1998-eng.github.io/pay/kit/config.js?v=1.0.10"></script>
+<script src="https://sinyu1998-eng.github.io/pay/kit/contact-pay-kit.js?v=1.0.10"></script>
+<title>CloudSail 验货官眼镜 · 宣传片分镜</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#08131f}
+body{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;color:#eaf2f8}
+.scene{position:absolute;inset:0;width:100vw;height:100vh;display:none;overflow:hidden}
+.scene.on{display:block}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 50%,#000 20%,transparent 78%)}
+.glow{position:absolute;left:50%;top:50%;width:1100px;height:1100px;transform:translate(-50%,-50%);background:radial-gradient(circle,color-mix(in srgb,var(--ac) 16%,transparent) 0%,transparent 62%);pointer-events:none}
+.frame{position:absolute;inset:64px 96px;display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:22px;letter-spacing:2px}
+.brand{color:var(--ac);font-weight:700}
+.chapter{color:#8fa6b8;font-size:20px;letter-spacing:3px;font-family:ui-monospace,monospace}
+.mid{padding-left:24px;border-left:4px solid var(--ac);max-width:1480px}
+.ttl{font-size:88px;font-weight:800;line-height:1.18;letter-spacing:1px;text-shadow:0 6px 40px rgba(0,0,0,.5)}
+.hero .ttl{font-size:104px}
+.sub{font-size:34px;color:var(--ac);margin-top:22px;font-weight:600;letter-spacing:1px}
+.pts{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:22px 60px;max-width:1500px}
+.pt{display:flex;align-items:flex-start;gap:16px;font-size:27px;color:#dce8f0;line-height:1.5}
+.dot{flex:0 0 auto;width:12px;height:12px;margin-top:14px;border-radius:50%;background:var(--ac);box-shadow:0 0 16px var(--ac)}
+.bot{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.badge{font-size:21px;font-weight:700;color:var(--ac);border:1px solid color-mix(in srgb,var(--ac) 55%,transparent);border-radius:40px;padding:10px 26px;background:color-mix(in srgb,var(--ac) 9%,transparent);white-space:nowrap}
+.ev{font-size:17px;color:#7f95a8;text-align:right;max-width:900px;line-height:1.5}
+.corner{position:absolute;width:34px;height:34px;border:2px solid color-mix(in srgb,var(--ac) 60%,transparent)}
+.tl{top:40px;left:60px;border-right:0;border-bottom:0}.tr{top:40px;right:60px;border-left:0;border-bottom:0}
+.bl{bottom:40px;left:60px;border-right:0;border-top:0}.br{bottom:40px;right:60px;border-left:0;border-top:0}
+.sn{position:absolute;right:104px;bottom:66px;font-family:ui-monospace,monospace;font-size:18px;color:#5d768a}
+/* 交互层 */
+.bar{position:fixed;left:0;bottom:0;height:5px;background:var(--ac,#4dd0e1);width:0;z-index:50;transition:width .1s linear;box-shadow:0 0 14px var(--ac,#4dd0e1)}
+.ui{position:fixed;right:28px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:10px;opacity:.25;transition:opacity .3s}
+.ui:hover{opacity:1}
+.ui button{width:44px;height:44px;border-radius:50%;border:1px solid #4a6070;background:#0d1b28;color:#cfe0ec;font-size:18px;cursor:pointer}
+.tip{position:fixed;left:28px;bottom:22px;z-index:60;font-size:14px;color:#6f8798;opacity:.5}
+</style></head><body>
+<div class="scene hero" id="s0" data-theme="hero"
+     style="background:radial-gradient(ellipse at 50% 40%,#123a52 0%,#0a1424 68%);--ac:#4dd0e1;--bg:#0a1424">
+  <div class="grid"></div><div class="glow"></div>
+  <div class="frame">
+    <div class="top"><span class="brand">◈ CloudSail · Fideight</span><span class="chapter">00 / 开场</span></div>
+    <div class="mid">
+      <div class="ttl">CloudSail 验货官眼镜</div>
+      <div class="sub">全球首款「会作证的」AI 眼镜</div>
+      
+    </div>
+    <div class="bot"><span class="badge">不是消费级玩具 · 是可信贸易的入口</span><span class="ev">来源：OEM/ODM 功能规格书 v2 · Fideight 商业计划书</span></div>
+  </div>
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+  <div class="sn">01 / 16</div>
+</div>
+<div class="scene" id="s1" data-theme="core"
+     style="background:radial-gradient(ellipse at 50% 45%,#0d3b36 0%,#071a20 70%);--ac:#26e0a6;--bg:#071a20">
+  <div class="grid"></div><div class="glow"></div>
+  <div class="frame">
+    <div class="top"><span class="brand">◈ CloudSail · Fideight</span><span class="chapter">01 / 核心闭环</span></div>
+    <div class="mid">
+      <div class="ttl">拍一张货，说一句「验货完成」</div>
+      <div class="sub">证据哈希立刻上链 · 托管款自动放行</div>
+      <div class="pts"><div class="pt"><span class="dot"></span><span>一键采集证据</span></div><div class="pt"><span class="dot"></span><span>端侧哈希 + Merkle</span></div><div class="pt"><span class="dot"></span><span>EAS 链上作证</span></div><div class="pt"><span class="dot"></span><span>MilestoneEscrow 自动放款</span></div></div>
+    </div>
+    <div class="bot"><span class="badge">眼镜不是卖点 · 眼镜是可信贸易的入口</span><span class="ev">闭环为产品目标；软件与协议已在 v1 参考设计跑通</span></div>
+  </div>
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+  <div class="sn">02 / 16</div>
+</div>
+<div class="scene" id="s2" data-theme="who"
+     style="background:radial-gradient(ellipse at 50% 45%,#1b2a52 0%,#0d1526 70%);--ac:#7aa2ff;--bg:#0d1526">
+  <div class="grid"></div><div class="glow"></div>
+  <div class="frame">
+    <div class="top"><span class="brand">◈ CloudSail · Fideight</span><span class="chapter">02 / 服务谁</span></div>
+    <div class="mid">
+      <div class="ttl">三类一线人员，一副眼镜</div>
+      <div class="sub">把四本账搬到业务员的耳朵边和眼前</div>
+      <div class="pts"><div class="pt"><span class="dot"></span><span>销售/业务员：见客户即收录、当场报价与交期</span></div><div class="pt"><span class="dot"></span><span>维修工人：口述报修，结构化入工单</span></div><div class="pt"><span class="dot"></span><span>产线工人：口述产量与异常，实时回传产能看板</span></div></div>
+    </div>
+    <div class="bot"><span class="badge">已实现 · 现场版可运行项目</span><span class="ev">来源：AGENTS.md · 云帆出海 AI 眼镜方案 v1.0</span></div>
+  </div>
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+  <div class="sn">03 / 16</div>
+</div>
+<div class="scene" id="s3" data-theme="feat"
+     style="background:radial-gradient(ellipse at 50% 45%,#123152 0%,#0a1626 70%);--ac:#58a6ff;--bg:#0a1626">
+  <div class="grid"></div><div class="glow"></div>
+  <div class="frame">
+    <div class="top"><span class="brand">◈ CloudSail · Fideight</span><span class="chapter">03 / 现场助手</span></div>
+    <div class="mid">
+      <div class="ttl">说一句话，当场出结果</div>
+      <div class="sub">语音 → 结构化 → CRM → 报价，全在现场完成</div>
+      <div class="pts"><div class="pt"><span class="dot"></span><span>语音主动触发（不静默录音）</span></div><div class="pt"><span class="dot"></span><span>拜访信息抽成公司/联系人/产品/数量</span></div><div class="pt"><span class="dot"></span><span>自动进 CRM，同屏出三档报价</span></div><div class="pt"><span class="dot"></span><span>客户档案 + 风险等级即刻回灌</span></div></div>
+    </div>
+    <div class="bot"><span class="badge">已实现 · 13 项能力</span><span class="ev">来源：现场版 backend/main.py · pages/index/index.ink</span></div>
+  </div>
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+  <div class="sn">04 / 16</div>
+</div>
+<div class="scene" id="s4" data-theme="num"
+     style="background:radial-gradient(ellipse at 50% 45%,#3a3216 0%,#101a24 70%);--ac:#ffd166;--bg:#101a24">
+  <div class="grid"></div><div class="glow"></div>
+  <div class="frame">
+    <div class="top"><span class="brand">◈ CloudSail · Fideight</span><span class="chapter">04 / 确定性</span></div>
+    <div class="mid">
+      <div class="ttl">数字，不交给大模型</div>
+      <div class="sub">价格、交期、产量一律后端确定性计算</div>
+      <div class="pts"><div class="pt"><span class="dot"></span><span>三档报价 ideal / deal / floor</span></div><div class="pt"><span class="dot"></span><span>数量分档 + 急单系数 + 交期天数</span></div><div class="pt"><span class="dot"></span><span>产能上报自动识别线体/产量/异常</span></div><div class="pt"><span class="dot"></span><span>大模型只做转写与结构化</span></div></div>
+    </div>
+    <div class="bot"><span class="badge">已实现 · /api/quote · /api/report</span><span class="ev">大模型不碰数字，是这条产品线的硬边界</span></div>
+  </div>
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+  <div class="sn">05 / 16</div>
+</div>
+<div class="scene" id="s5" data-theme="lang"
+     style="background:radial-gradient(ellipse at 50% 45%,#16381f 0%,#0d1622 70%);--ac:#8ce99a;--bg:#0d1622">
+  <div class="grid"></div><div class="glow"></div>
+  <div class="frame">
+    <div class="top"><span class="brand">◈ CloudSail · Fideight</span><span class="chapter">05 / 语言</span></div>
+    <div class="mid">
+      <div class="ttl">15 国语言，实时翻译</div>
+      <div class="sub">中↔英及多语种，屏幕显示 + 语音播报</div>
+      <div class="pts"><div class="pt"><span class="dot"></span><span>自动识别 / 指定目标语言</span></div><div class="pt"><span class="dot"></span><span>端侧大模型翻译，后端兜底</span></div><div class="pt"><span class="dot"></span><span>语音识别 + 语音播报</span></div><div class="pt"><span class="dot"></span><span>眼镜屏幕一次最多 3–4 行</span></div></div>
+    </div>
+    <div class="bot"><span class="badge">已实现 · 翻译页 + /api/translate</span><span class="ev">来源：pages/translate/index.ink</span></div>
+  </div>
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+  <div class="sn">06 / 16</div>
+</div>
+<div class="scene" id="s6" data-theme="api"
+     style="background:radial-gradient(ellipse at 50% 45%,#103247 0%,#0a1420 70%);--ac:#63d9ff;--bg:#0a1420">
+  <div class="grid"></div><div class="glow"></div>
+  <div class="frame">
+    <div class="top"><span class="brand">◈ CloudSail · Fideight</span><span class="chapter">06 / 接口</span></div>
+    <div class="mid">
+      <div class="ttl">18 个真实 API，撑起现场</div>
+      <div class="sub">不是概念演示，是可运行的代码</div>
+      <div class="pts"><div class="pt"><span class="dot"></span><span>visits / extract / quote / capacity / report</span></div><div class="pt"><span class="dot"></span><span>profile / insight / ocr / translate</span></div><div class="pt"><span class="dot"></span><span>products / orders / notifications / convos</span></div><div class="pt"><span class="dot"></span><span>语音采集须主动触发 · 不做人脸识别</span></div></div>
+    </div>
+    <div class="bot"><span class="badge">已实现 · 可核验</span><span class="ev">来源：AI眼镜现场版/cloudsail-glasses/backend/main.py</span></div>
+  </div>
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+  <div class="sn">07 / 16</div>
+</div>
+<div class="scene" id="s7" data-theme="hw"
+     style="background:radial-gradient(ellipse at 50% 45%,#2a2250 0%,#121420 70%);--ac:#b197fc;--bg:#121420">
+  <div class="grid"></div><div class="glow"></div>
+  <div class="frame">
+    <div class="top"><span class="brand">◈ CloudSail · Fideight</span><span class="chapter">07 / 硬件 · 采集</span></div>
+    <div class="mid">
+      <div class="ttl">看清序列号，才叫验货</div>
+      <div class="sub">微距 + 弱光 + 上下文，为验货而生</div>
+      <div class="pts"><div class="pt"><span class="dot"></span><span>12–16MP 自动对焦，5cm 微距读序列号</span></div><div class="pt"><span class="dot"></span><span>≥1080p@30fps，仓储弱光可用</span></div><div class="pt"><span class="dot"></span><span>可选 120° 上下文镜头：货在哪一排、和谁同框</span></div><div class="pt"><span class="dot"></span><span>波导 MicroLED ≥1200 nits，阳光下可读</span></div></div>
+    </div>
+    <div class="bot"><span class="badge">工程目标 · v2 ODM</span><span class="ev">规格为工程目标值，非量产实测</span></div>
+  </div>
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+  <div class="sn">08 / 16</div>
+</div>
+<div class="scene" id="s8" data-theme="hw"
+     style="background:radial-gradient(ellipse at 50% 45%,#2a2250 0%,#121420 70%);--ac:#b197fc;--bg:#121420">
+  <div class="grid"></div><div class="glow"></div>
+  <div class="frame">
+    <div class="top"><span class="brand">◈ CloudSail · Fideight</span><span class="chapter">08 / 硬件 · 佩戴</span></div>
+    <div class="mid">
+      <div class="ttl">戴一整天，按一下</div>
+      <div class="sub">≤50g，手套也能操作</div>
+      <div class="pts"><div class="pt"><span class="dot"></span><span>骨传导麦（鼻托位）隔离工厂/码头噪音</span></div><div class="pt"><span class="dot"></span><span>物理抓拍键必备，手套可操作</span></div><div class="pt"><span class="dot"></span><span>六轴 IMU · GPS/北斗 证据带地理位置</span></div><div class="pt"><span class="dot"></span><span>≥300mAh，亮屏 ≥4h，常规 ≥8h</span></div></div>
+    </div>
+    <div class="bot"><span class="badge">工程目标 · v2 ODM</span><span class="ev">物理抓拍键是对消费级眼镜的核心差异点</span></div>
+  </div>
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+  <div class="sn">09 / 16</div>
+</div>
+<div class="scene" id="s9" data-theme="hw"
+     style="background:radial-gradient(ellipse at 50% 45%,#2a2250 0%,#121420 70%);--ac:#b197fc;--bg:#121420">
+  <div class="grid"></div><div class="glow"></div>
+  <div class="frame">
+    <div class="top"><span class="brand">◈ CloudSail · Fideight</span><span class="chapter">09 / 硬件 · 底座</span></div>
+    <div class="mid">
+      <div class="ttl">断网也能作证</div>
+      <div class="sub">端侧优先，回传兜底</div>
+      <div class="pts"><div class="pt"><span class="dot"></span><span>Snapdragon AR1 + NPU ≥2 TOPS 端侧初筛</span></div><div class="pt"><span class="dot"></span><span>离线哈希 + 回传，现场常无网</span></div><div class="pt"><span class="dot"></span><span>libsodium sealed box，选配 Nym mixnet</span></div><div class="pt"><span class="dot"></span><span>CCC/CE/FCC + IEC 62471 光生物安全 + OTA</span></div></div>
+    </div>
+    <div class="bot"><span class="badge">工程目标 · v2 ODM</span><span class="ev">认证为强制要求，非已取得</span></div>
+  </div>
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+  <div class="sn">10 / 16</div>
+</div>
+<div class="scene" id="s10" data-theme="chain"
+     style="background:radial-gradient(ellipse at 50% 45%,#0c3a44 0%,#08181c 70%);--ac:#22d3ee;--bg:#08181c">
+  <div class="grid"></div><div class="glow"></div>
+  <div class="frame">
+    <div class="top"><span class="brand">◈ CloudSail · Fideight</span><span class="chapter">10 / 作证</span></div>
+    <div class="mid">
+      <div class="ttl">链上只存哈希和状态</div>
+      <div class="sub">原始证据加密存 IPFS / Arweave</div>
+      <div class="pts"><div class="pt"><span class="dot"></span><span>端侧 SHA-256 + Merkle 打包</span></div><div class="pt"><span class="dot"></span><span>Fideight SDK → POST /api/evidence</span></div><div class="pt"><span class="dot"></span><span>EAS 盖章（Base/Sepolia）返回 Attestation UID</span></div><div class="pt"><span class="dot"></span><span>任何人可公开核验，服务端只见密文</span></div></div>
+    </div>
+    <div class="bot"><span class="badge">协议层 · 部分已实现</span><span class="ev">attest_api.py 与 eas/attest.js 已在仓库</span></div>
+  </div>
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+  <div class="sn">11 / 16</div>
+</div>
+<div class="scene" id="s11" data-theme="chain"
+     style="background:radial-gradient(ellipse at 50% 45%,#0c3a44 0%,#08181c 70%);--ac:#22d3ee;--bg:#08181c">
+  <div class="grid"></div><div class="glow"></div>
+  <div class="frame">
+    <div class="top"><span class="brand">◈ CloudSail · Fideight</span><span class="chapter">11 / 结算</span></div>
+    <div class="mid">
+      <div class="ttl">证据成立，钱自动走</div>
+      <div class="sub">从作证到放款，一条链路</div>
+      <div class="pts"><div class="pt"><span class="dot"></span><span>一键作证流触发里程碑放款</span></div><div class="pt"><span class="dot"></span><span>MilestoneEscrow · USDC</span></div><div class="pt"><span class="dot"></span><span>ERC-4337 无感钱包，扫码 EIP-712 限额授权</span></div><div class="pt"><span class="dot"></span><span>合规 Oracle 前置筛查，拒单也链上留痕</span></div></div>
+    </div>
+    <div class="bot"><span class="badge">规划 · 协议闭环</span><span class="ev">来源：MilestoneEscrow.sol · tech.html L3</span></div>
+  </div>
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+  <div class="sn">12 / 16</div>
+</div>
+<div class="scene" id="s12" data-theme="stack"
+     style="background:radial-gradient(ellipse at 50% 45%,#3a1e48 0%,#0e1420 70%);--ac:#f0a5e0;--bg:#0e1420">
+  <div class="grid"></div><div class="glow"></div>
+  <div class="frame">
+    <div class="top"><span class="brand">◈ CloudSail · Fideight</span><span class="chapter">12 / 架构</span></div>
+    <div class="mid">
+      <div class="ttl">六层，只有哈希和状态上链</div>
+      <div class="sub">L0 采集 → L5 核算</div>
+      <div class="pts"><div class="pt"><span class="dot"></span><span>L0 采集 · L1 证据 · L2 隐私</span></div><div class="pt"><span class="dot"></span><span>L3 结算 · L4 市场 · L5 核算</span></div><div class="pt"><span class="dot"></span><span>与云帆现有能力 6 个联通点</span></div><div class="pt"><span class="dot"></span><span>链上双向分录 / 质押验货 / ZK 偿付证明</span></div></div>
+    </div>
+    <div class="bot"><span class="badge">架构设计 · tech.html</span><span class="ev">来源：fideight-site/tech.html</span></div>
+  </div>
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+  <div class="sn">13 / 16</div>
+</div>
+<div class="scene" id="s13" data-theme="vs"
+     style="background:radial-gradient(ellipse at 50% 45%,#43241c 0%,#161318 70%);--ac:#ff9f68;--bg:#161318">
+  <div class="grid"></div><div class="glow"></div>
+  <div class="frame">
+    <div class="top"><span class="brand">◈ CloudSail · Fideight</span><span class="chapter">13 / 差异化</span></div>
+    <div class="mid">
+      <div class="ttl">同代硬件，不同的活</div>
+      <div class="sub">硬件代际与消费级同档，差异全在协议闭环</div>
+      <div class="pts"><div class="pt"><span class="dot"></span><span>消费级：拍 vlog、跑 Agent、看通知</span></div><div class="pt"><span class="dot"></span><span>我们：验货 + 链上作证 + 自动放款</span></div><div class="pt"><span class="dot"></span><span>必备抓拍键 / 微距读码 / GPS 地理标记</span></div><div class="pt"><span class="dot"></span><span>变现：硬件 + 存证订阅 + 协议分成</span></div></div>
+    </div>
+    <div class="bot"><span class="badge">对标 Monako 等消费级</span><span class="ev">来源：OEM 规格书 §8</span></div>
+  </div>
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+  <div class="sn">14 / 16</div>
+</div>
+<div class="scene" id="s14" data-theme="biz"
+     style="background:radial-gradient(ellipse at 50% 45%,#1c3a2c 0%,#101a18 70%);--ac:#9ae6b4;--bg:#101a18">
+  <div class="grid"></div><div class="glow"></div>
+  <div class="frame">
+    <div class="top"><span class="brand">◈ CloudSail · Fideight</span><span class="chapter">14 / 制造与商业</span></div>
+    <div class="mid">
+      <div class="ttl">工厂拿到的不只是加工费</div>
+      <div class="sub">每卖一副 = 一个已验证的链上验货端点</div>
+      <div class="pts"><div class="pt"><span class="dot"></span><span>BOM ≤$160，守住 $399 档 ~35% 毛利</span></div><div class="pt"><span class="dot"></span><span>EVT→DVT→PVT 逐阶段验收</span></div><div class="pt"><span class="dot"></span><span>存证订阅 + 托管协议费长期分成</span></div><div class="pt"><span class="dot"></span><span>众筹 Kickstarter / Product Hunt / 服务商网络</span></div></div>
+    </div>
+    <div class="bot"><span class="badge">规划 · 商业模型</span><span class="ev">为 ODM 合作条件，非已达成</span></div>
+  </div>
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+  <div class="sn">15 / 16</div>
+</div>
+<div class="scene hero" id="s15" data-theme="end"
+     style="background:radial-gradient(ellipse at 50% 42%,#123244 0%,#08131f 68%);--ac:#4dd0e1;--bg:#08131f">
+  <div class="grid"></div><div class="glow"></div>
+  <div class="frame">
+    <div class="top"><span class="brand">◈ CloudSail · Fideight</span><span class="chapter">15 / 收尾</span></div>
+    <div class="mid">
+      <div class="ttl">眼镜是入口，可信才是产品</div>
+      <div class="sub">CloudSail × Fideight · 会作证的 AI 验货眼镜</div>
+      <div class="pts"><div class="pt"><span class="dot"></span><span>已实现：现场助手 18 API · 存证 SDK · EAS 盖章</span></div><div class="pt"><span class="dot"></span><span>工程目标：v2 ODM 硬件规格</span></div><div class="pt"><span class="dot"></span><span>规划：一键作证 → 自动放款 → 协议分成</span></div></div>
+    </div>
+    <div class="bot"><span class="badge">researcher 口径 · 状态如实标注</span><span class="ev">宣传片内所有功能均来自 /workspace 真实材料，未编造跑分或量产状态</span></div>
+  </div>
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+  <div class="sn">16 / 16</div>
+</div>
+<div class="bar" id="bar"></div>
+<div class="ui"><button id="prev" title="上一幕">‹</button><button id="play" title="播放/暂停">❚❚</button><button id="next" title="下一幕">›</button></div>
+<div class="tip">← → 切换 · 空格 播放/暂停 · 点击画面下一幕</div>
+<script>
+const N=16, DUR=4.2;
+let cur=0, playing=true, t0=performance.now(), elapsed=0;
+function show(i){cur=(i+N)%N;document.querySelectorAll('.scene').forEach((e,k)=>e.classList.toggle('on',k===cur));
+ document.documentElement.style.setProperty('--ac',getComputedStyle(document.getElementById('s'+cur)).getPropertyValue('--ac'));
+ elapsed=0;t0=performance.now();document.getElementById('bar').style.width='0%';}
+function tick(now){if(playing){elapsed=now-t0;const p=Math.min(1,elapsed/(DUR*1000));
+ document.getElementById('bar').style.width=(p*100)+'%';if(p>=1)show(cur+1);}requestAnimationFrame(tick);}
+document.getElementById('next').onclick=e=>{e.stopPropagation();show(cur+1)};
+document.getElementById('prev').onclick=e=>{e.stopPropagation();show(cur-1)};
+document.getElementById('play').onclick=e=>{e.stopPropagation();playing=!playing;if(playing)t0=performance.now()-elapsed;
+ e.target.textContent=playing?'❚❚':'▶';};
+document.body.onclick=()=>show(cur+1);
+document.onkeydown=e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);
+ if(e.key===' '){e.preventDefault();playing=!playing;if(playing)t0=performance.now()-elapsed;
+ document.getElementById('play').textContent=playing?'❚❚':'▶';}};
+const q=new URLSearchParams(location.search);
+if(q.has('s')){playing=false;show(parseInt(q.get('s'))||0);document.getElementById('play').textContent='▶';
+ document.getElementById('bar').style.display='none';document.querySelector('.ui').style.display='none';document.querySelector('.tip').style.display='none';}
+else show(0);
+requestAnimationFrame(tick);
+</script></body></html>
