@@ -1,14 +1,14 @@
 /* =========================================================================
  * CPK 统一配置源 · Contact / Pay / Agent / A-B Test
  * 唯一需要改的文件。改完推到 GitHub Pages 后，所有接入站点同时生效。
- * 最后更新：2026-12-22  GMT+8（v1.0.13：新增 A2A 交付柜台与 EXP-21）
+ * 最后更新：2026-12-22  GMT+8（v1.0.14：新增 FDE 社区 / 统一交付台与 EXP-22 / EXP-23）
  *
  * 标记说明：
  *   null + TODO  = 必须由你（Qianru）提供，AI 不得编造、不得占位成假链接
  *   已填值        = 来自已上线页面 / 注册局核验的可验证事实
  * ========================================================================= */
 window.CPK_CONFIG = {
-  version: '1.0.13',
+  version: '1.0.14',
   kitBase: 'https://sinyu1998-eng.github.io/pay/kit/',
 
   brand: {
@@ -35,6 +35,8 @@ window.CPK_CONFIG = {
     repro: 'https://sinyu1998-eng.github.io/research-repro/', // 科研成果复现台（2026-12-22 上线）
     buildlog: 'https://sinyu1998-eng.github.io/buildinpublic/', // Build in Public 站点（2026-12-22 上线）
     a2a: 'https://sinyu1998-eng.github.io/a2a/', // A2A 交付柜台（2026-12-22 上线）
+    community: 'https://sinyu1998-eng.github.io/fde-community/', // FDE 社区 / AI STEAM 社区版（2026-12-22 上线）
+    delivery: 'https://sinyu1998-eng.github.io/delivery/', // 统一交付台（2026-12-22 上线）
     sdk: 'https://sinyu1998-eng.github.io/sdk/',       // SDK / broker 接入台（2026-12-19 上线）
     intent: 'https://sinyu1998-eng.github.io/intent/',   // 客户意向登记页（2026-12-18 上线）  // 研究档案页（据 20251024CV，2026-12-18 上线）
     whatsapp: null,                            // TODO_需你提供：WhatsApp Business 号码（国际客户）
@@ -92,6 +94,8 @@ window.CPK_CONFIG = {
       'sinyu1998-eng.github.io/research-repro':     'EXP-19',
       'sinyu1998-eng.github.io/buildinpublic':      'EXP-20',
       'sinyu1998-eng.github.io/a2a':               'EXP-21',
+      'sinyu1998-eng.github.io/fde-community':    'EXP-22',
+      'sinyu1998-eng.github.io/delivery':         'EXP-23',
       'sinyu1998-eng.github.io/qianru-huang-bio':  'EXP-02',
       'sinyu1998-eng.github.io/cloudsail-products':'EXP-03',
       'sinyu1998-eng.github.io/pay':               'EXP-04',
