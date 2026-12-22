@@ -1,14 +1,14 @@
 /* =========================================================================
  * CPK 统一配置源 · Contact / Pay / Agent / A-B Test
  * 唯一需要改的文件。改完推到 GitHub Pages 后，所有接入站点同时生效。
- * 最后更新：2026-12-22  GMT+8（v1.0.15：新增 CloudSail Lab 门户与 EXP-24）
+ * 最后更新：2026-12-22  GMT+8（v1.0.16：登记对公电汇收款通道，按订单提供）
  *
  * 标记说明：
  *   null + TODO  = 必须由你（Qianru）提供，AI 不得编造、不得占位成假链接
  *   已填值        = 来自已上线页面 / 注册局核验的可验证事实
  * ========================================================================= */
 window.CPK_CONFIG = {
-  version: '1.0.15',
+  version: '1.0.16',
   kitBase: 'https://sinyu1998-eng.github.io/pay/kit/',
 
   brand: {
@@ -47,7 +47,7 @@ window.CPK_CONFIG = {
     domainEmailReady: false                    // A 记录/证书/邮箱测试信全绿后由大管家改为 true
   },
 
-  /* ---------- 收款方式：当前全部缺失，这是第一优先阻塞项 ---------- */
+  /* ---------- 收款方式：对公电汇已具备（按订单提供）；二维码/国际链接仍缺 ---------- */
   pay: {
     /* 中资客户：微信 / 支付宝收款码图片，放进 pay/assets/ 后填文件名 */
     wechatQr: null,        // TODO_需你提供：微信收款码 PNG/JPG（建议 800x800 以上，去掉个人头像可打码）
@@ -56,7 +56,20 @@ window.CPK_CONFIG = {
     paypal: null,          // TODO_需你提供：paypal.me/xxx 或 PayPal 收款链接
     stripe: null,          // TODO_需你提供：Stripe Payment Link (buy.stripe.com/...)
     wise: null,            // TODO_需你提供：Wise 收款链接
-    bank: null,            // TODO_需你提供：对公账户（户名/开户行/账号/SWIFT），用于合同与形式发票
+    /* 该字段由浮标按「可点链接」渲染，故只接受 https 链接，不填文字账号。
+       完整账号按订单/合同以文字提供，不写入公开前端；状态见下方 corporateBank。 */
+    bank: null,
+    corporateBank: {
+      available: true,                        // 2026-12-22 收到真实对公账户信息，非编造
+      accountName: '杭州青袖科技有限公司',    // 与 brand.entity / entityCode 一致
+      bankName: '中国工商银行杭州开元支行',   // 开户行全称待银行回单最终确认
+      accountNo: null,                      // 完整 19 位账号不写入公开前端，按订单/合同提供
+      swift: null,                          // 未提供，跨境电汇需银行凭证后补
+      cnaps: null,                          // 未提供
+      channel: 'bank_transfer_cn',
+      providedAt: '2026-12-22',
+      note: 'Full account details are issued per order or contract / 为保障订单安全，完整账号按订单或合同提供'
+    },
     /* 未配齐时的兜底：绝不显示假二维码，改为「按订单索取安全收款信息」 */
     fallback: {
       enabled: true,
