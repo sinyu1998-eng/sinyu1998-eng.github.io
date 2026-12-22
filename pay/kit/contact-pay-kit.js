@@ -71,7 +71,7 @@
     email: '邮件', phone: '电话 / 微信', copy: '复制', copied: '已复制',
     gh: 'GitHub', store: '产品货架', coursework: '课程与训练', research: '研究档案', sdk: 'SDK 接入台', compute: '算力价格台', opensilicon: '裸金属对标', film: '眼镜宣传片', repro: '复现台', buildlog: '公开构建', a2a: 'A2A 柜台', community: 'FDE 社区', delivery: '交付总台', lab: 'Lab 门户',
     payPending: '按订单提供安全收款信息',
-    payPendingDesc: '为避免错付，微信/支付宝/对公/国际收款通道按订单与合同发放。点下方按钮，我会在 1 个工作日内回复完整收款信息。',
+    payPendingDesc: '为避免错付，收款通道按订单与合同发放；对公电汇已可用（按订单提供）。点下方按钮，我会在 1 个工作日内回复完整收款信息。',
     requestPay: '索取收款方式',
     agentPending: 'AI 助手接入中，先直接留言给我',
     send: '发送', ask: '输入你的问题…',
@@ -84,7 +84,7 @@
     email: 'Email', phone: 'Phone / WeChat', copy: 'Copy', copied: 'Copied',
     gh: 'GitHub', store: 'Product shelf', coursework: 'Coursework', research: 'Research', sdk: 'SDK console', compute: 'Compute desk', opensilicon: 'OpenSilicon', film: 'Glasses film', repro: 'Repro lab', buildlog: 'Build log', a2a: 'A2A counter', community: 'FDE community', delivery: 'Delivery index', lab: 'CloudSail Lab',
     payPending: 'Secure payment details, issued per order',
-    payPendingDesc: 'To protect your order, WeChat / Alipay / bank / international rails are issued against a confirmed order or contract. Request them below and I will reply within one business day.',
+    payPendingDesc: 'To protect your order, payment rails are issued against a confirmed order or contract; corporate bank transfer is available on request. Request details below and I will reply within one business day.',
     requestPay: 'Request payment details',
     agentPending: 'Assistant is being connected — message me directly',
     send: 'Send', ask: 'Type your question…',
@@ -271,7 +271,7 @@
     if(!P.wechatQr) miss.push('微信收款码图片');
     if(!P.alipayQr) miss.push('支付宝收款码图片');
     if(!P.paypal && !P.stripe) miss.push('PayPal / Stripe 收款链接（国际客户）');
-    if(!P.bank) miss.push('对公账户信息（合同 / 形式发票）');
+    if(!P.bank && !(P.corporateBank && P.corporateBank.available)) miss.push('对公账户信息（合同 / 形式发票）');
     if(!C.whatsapp) miss.push('WhatsApp Business 号码');
     if(!C.booking) miss.push('预约/会议链接');
     if(!A.endpoint) miss.push('AI Agent chat webhook');
